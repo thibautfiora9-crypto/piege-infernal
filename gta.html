@@ -493,7 +493,7 @@ body.cine #hud,body.cine #touch,body.cine #hitf,body.cine #dlg,body.cine #mpHud,
  <h1 style="font-size:26px;margin-top:6px">PROFILS SUR CET APPAREIL</h1>
  <p>Chaque profil garde sa propre progression (argent, armes, voitures, histoire) sur cet appareil. Le PIN est un simple verrou, pas une vraie sécurité.</p>
  <div id="profList"></div>
- <div class="row"><input id="profName" maxlength="14" placeholder="Nouveau pseudo" autocomplete="off"><input id="profPin" maxlength="4" inputmode="numeric" placeholder="PIN (option)" style="width:120px"><button class="btn g" id="profNew">Créer</button></div>
+ <div class="row" style="display:none"><input id="profName" maxlength="14" placeholder="Nouveau pseudo" autocomplete="off"><input id="profPin" maxlength="4" inputmode="numeric" placeholder="PIN (option)" style="width:120px"><button class="btn g" id="profNew">Créer</button></div><p style="opacity:.8">🔒 Le nom de profil ne peut pas être changé.</p>
  <p>Changer d’appareil : exporte un code, puis importe-le sur l’autre.</p>
  <div class="row"><textarea id="profCode" rows="3" placeholder="Code de sauvegarde" style="width:min(80vw,420px)"></textarea></div>
  <div class="row"><button class="btn g" id="profExp">Exporter</button><button class="btn g" id="profImp">Importer</button></div>
@@ -501,7 +501,7 @@ body.cine #hud,body.cine #touch,body.cine #hitf,body.cine #dlg,body.cine #mpHud,
  <div class="row"><button class="btn" id="profBack">Fermer</button></div></div></div>
 <div class="ov" id="mp"><div class="pbox mpbox"><h1>MULTIJOUEUR</h1>
  <p>Tous les joueurs en ligne sont dans la même ville ! Choisis ton pseudo. 💬 Chat avec Y (ou le bouton 💬) : ne donne jamais d’infos perso.</p>
- <div class="row"><input id="mpNick" maxlength="14" placeholder="Ton pseudo" autocomplete="off" spellcheck="false"><button class="btn g" id="mpDice">🎲 Au hasard</button></div><div class="row"><input id="mpCrew" maxlength="5" placeholder="Crew (ex : ROI)" autocomplete="off" spellcheck="false" style="max-width:160px;text-transform:uppercase"><small style="opacity:.8">ton gang : 2 à 5 lettres, affiché devant ton pseudo</small></div>
+ <div class="row"><input id="mpNick" maxlength="14" placeholder="Ton pseudo" autocomplete="off" spellcheck="false" readonly style="opacity:.85;cursor:default"><button class="btn g" id="mpDice" style="display:none">🎲 Au hasard</button></div><div class="row"><input id="mpCrew" maxlength="5" placeholder="Crew (ex : ROI)" autocomplete="off" spellcheck="false" style="max-width:160px;text-transform:uppercase"><small style="opacity:.8">ton gang : 2 à 5 lettres, affiché devant ton pseudo</small></div>
  <div id="mpMsg"></div>
  <div class="row"><button class="btn" id="mpJoin">Jouer en ligne</button><button class="btn g" id="mpBack">Retour</button></div></div></div>
 <div id="cine"><div class="cbar t"></div><div class="cbar b"></div><div id="cfade"></div><div id="ctitle"></div><div id="ctap"></div><div id="csub"><b id="cwho"></b><span id="ctxt"></span></div><button id="cskip">Passer ⏭</button></div>
@@ -6260,6 +6260,7 @@ const MP_ANI=['Renard','Panda','Lynx','Tigre','Hibou','Dauphin','Koala','Faucon'
 const MP_MSGS=['Salut !','Bien joué !','Suis-moi !','Attention !','Merci !','Aïe !','Rendez-vous ici !','On fait une course ?'];
 const MP={pvp:'boss',pvpT:0,ride:null,on:false,ws:null,room:'',id:'',a:0,b:0,ref:1,hb:0,players:new Map(),sendT:0,ready:false,onClose:null,lastRx:0};
 function mpNameOf(a,b){return MP_ANI[b%MP_ANI.length]+' '+MP_ADJ[a%MP_ADJ.length]}
+function fixedNick(){const a=ACC();if(a&&a.p)return a.p;let n='';try{n=localStorage.getItem('vf-nick')||''}catch(e){}return n}
 function mpRandomName(){MP.a=rint(0,MP_ADJ.length-1);MP.b=rint(0,MP_ANI.length-1);$('mpNick').value=mpNameOf(MP.a,MP.b)}
 function mpCleanName(v){return String(v||'').replace(/[^A-Za-zÀ-ÖØ-öø-ÿ0-9 _\-]/g,'').replace(/\s+/g,' ').trim().slice(0,14)}
 const pN=p=>(p.crew?'['+p.crew+'] ':'')+(p.n||mpNameOf(p.a|0,p.b|0));
@@ -6461,7 +6462,7 @@ addEventListener('pagehide',()=>{if(MP.on)mpSend('bye',{i:MP.id})});
 // ---------- panneau du titre ----------
 $('mpDice').onclick=mpRandomName;try{$('mpCrew').value=localStorage.getItem('vf-crew')||''}catch(e){}
 $('mpBack').onclick=()=>{$('mp').style.display='none';$('title').style.display='flex'};
-$('mpJoin').onclick=()=>{const code=MP_ROOM,nick=mpCleanName($('mpNick').value);
+$('mpJoin').onclick=()=>{const code=MP_ROOM,nick=mpCleanName(fixedNick()||$('mpNick').value);
   if(nick.toLowerCase()==='bigboss'&&!isBoss()){$('mpMsg').textContent='Ce pseudo est réservé : connecte-toi avec le compte BIGBOSS.';return}
   if(nick.length<2){$('mpMsg').textContent='Choisis un pseudo de 2 à 14 caractères (lettres, chiffres, espace, - ou _).';return}
   $('mpNick').value=nick;MP.nick=nick;try{localStorage.setItem('vf-nick',nick)}catch(e){}
@@ -6471,7 +6472,7 @@ $('mpJoin').onclick=()=>{const code=MP_ROOM,nick=mpCleanName($('mpNick').value);
     if(!ok){$('mpMsg').textContent='Connexion impossible pour le moment (réseau ?). Tu peux jouer en solo.';try{MP.ws&&MP.ws.close()}catch(e){}MP.ws=null;return}
     MP.on=true;if(ACC()&&!CLOUD.pulled)vfCloudPull().then(pvpLabel);MP.onClose=()=>{if(MP.on){MP.on=false;say('Connexion multijoueur perdue — tu continues en solo.',4);document.body.classList.remove('mp');MP.players.clear()}};
     $('mp').style.display='none';document.body.classList.add('mp');startGame('multi');mpSend('hi',{i:MP.id,a:MP.a,b:MP.b,n:MP.nick})})};
-$('goMulti').onclick=()=>{if($('goMulti').disabled)return;$('title').style.display='none';$('mp').style.display='flex';let n='';try{n=localStorage.getItem('vf-nick')||''}catch(e){}{const a=ACC();if(a)n=a.p}if(n)$('mpNick').value=mpCleanName(n);else mpRandomName()};
+$('goMulti').onclick=()=>{if($('goMulti').disabled)return;$('title').style.display='none';$('mp').style.display='flex';let n=fixedNick();if(n)$('mpNick').value=mpCleanName(n);else mpRandomName()};
 
 // =====================================================================
 //  MISSIONS v3 : des dizaines de variantes (lieux, ennemis, véhicules, récits différents)
@@ -7378,7 +7379,7 @@ addEventListener('error',e=>{reportErr(e.error||e.message)});
 // ---------- titre / démarrage ----------
 function titleCam(dt){const a=game.t*.07,r=70;CAM.x=SPAWN.x+cos(a)*r;CAM.z=SPAWN.z+sin(a)*r;CAM.y=30;CAM.tx=SPAWN.x;CAM.ty=7;CAM.tz=SPAWN.z;CAM.fov=1.0}
 // ---------- version du jeu + mise à jour obligatoire ----------
-const GAME_VER='1.1.0',GAME_DATE='30/11/2026';
+const GAME_VER='1.1.1',GAME_DATE='30/11/2026';
 (function(){const t=document.createElement('div');t.id='verTag';t.textContent='Ville Folle 3D · v'+GAME_VER+' · '+GAME_DATE;t.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(2px + env(safe-area-inset-bottom));z-index:9999;font:600 10.5px system-ui,sans-serif;color:#fff;opacity:.55;text-shadow:0 1px 2px #000;pointer-events:none;white-space:nowrap';(document.body?Promise.resolve():new Promise(r=>addEventListener('DOMContentLoaded',r))).then(()=>document.body.appendChild(t))})();
 const verNum=v=>String(v||'0').split('.').map(n=>parseInt(n,10)||0);
 function verNewer(a,b){const A=verNum(a),B=verNum(b);for(let i=0;i<Math.max(A.length,B.length);i++){if((A[i]||0)>(B[i]||0))return true;if((A[i]||0)<(B[i]||0))return false}return false}
@@ -7616,7 +7617,7 @@ setTimeout(()=>{try{boot()}catch(e){reportErr(e);console.error(e)}},50);
   $('profBtn').onclick=()=>{$('prof').style.display='flex';render();accRender();svRender();show('');ashow('')};
   setTimeout(accRender,0);
   $('profBack').onclick=()=>{$('prof').style.display='none'};
-  $('profNew').onclick=()=>{const n=clean($('profName').value),pin=$('profPin').value.replace(/\D/g,'').slice(0,4);
+  $('profNew').onclick=()=>{return;const n=clean($('profName').value),pin=$('profPin').value.replace(/\D/g,'').slice(0,4);
     if(n.length<2){show('Pseudo trop court',1);return}
     if(PROF.list.some(p=>p.n.toLowerCase()===n.toLowerCase())){show('Ce pseudo existe déjà',1);return}
     saveGame();PROF.list.push({n,pin});PROF.cur=n;try{localStorage.removeItem(saveKey(n))}catch(e){}reload()};
