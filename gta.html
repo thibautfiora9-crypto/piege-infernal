@@ -1045,7 +1045,7 @@ function deckH(x,z){for(const D of DECKS){const u=D.ax==='x'?x:z,v=D.ax==='x'?z:
     if(u<D.r1){const t=(u-D.r0)/(D.r1-D.r0);return D.H*t*t*(3-2*t)}if(u<=D.r2)return D.H;const t=(u-D.r2)/(D.r3-D.r2);const w=1-t;return D.H*w*w*(3-2*w)}return-1}
 const BUMPS=[];
 function bumpH(x,z){for(const b of BUMPS){if(x<b.x0||x>b.x1||z<b.z0||z>b.z1)continue;const d=b.ax?(x-(b.x0+b.x1)/2):(z-(b.z0+b.z1)/2),c=cos(clamp(d/1.6,-1,1)*PI/2);return .17*c*c}return 0}
-function groundH(x,z,y){if(x>INTZ.x0&&x<INTZ.x1&&z>INTZ.z0&&z<INTZ.z1)return CURB;if(x<0&&x>-97&&pierAt(x,z))return .45;if(x<0||z<0||x>=SIZE||z>=SIZE){const o=outerH(x,z);if(y!==undefined&&x<0){const d=deckH(x,z);if(d>0&&y>d-2.2)return max(o,d)}return o}
+function groundH(x,z,y){if(x>INTZ.x0&&x<INTZ.x1&&z>INTZ.z0&&z<INTZ.z1)return CURB;if(x<0&&x>-140&&pierAt(x,z))return .45;if(x<0||z<0||x>=SIZE||z>=SIZE){const o=outerH(x,z);if(y!==undefined&&x<0){const d=deckH(x,z);if(d>0&&y>d-2.2)return max(o,d)}return o}
   const base=(inBlockCoord(x)&&inBlockCoord(z))?CURB:bumpH(x,z);
   if(y!==undefined){const d=deckH(x,z);if(d>0&&y>d-2.2)return max(base,d)}
   return base}
@@ -1652,13 +1652,15 @@ function segOK(ax,az,bx,bz){
 const WEXT=[];
 const WATER_RECTS=[],PIERS=[];
 // ---------- archipel à l'ouest de la ville ----------
-const ISL=[{id:'par',n:'Île Paradis',x:-540,z:640,R:185},{id:'car',n:'Île du Cartel',x:-330,z:1120,R:95},{id:'pha',n:'Rocher du Phare',x:-230,z:250,R:48},
-  {id:'pir',n:'Île aux Pirates',x:-640,z:180,R:80},{id:'mou',n:'Îlot des Mouettes',x:-260,z:880,R:30},{id:'cor',n:'Îlot Corail',x:-740,z:1000,R:45}];
-function islandH(x,z){if(x>-150||x<-860)return -9;for(const I of ISL){const dx=x-I.x,dz=z-I.z;if(abs(dx)>I.R||abs(dz)>I.R)continue;const d=Math.sqrt(dx*dx+dz*dz);if(d>=I.R)continue;const t=d/I.R,top=1.3+.9*Math.sin(x*.031+I.R)*Math.cos(z*.027)*(1-t)*(I.R>60?1:.3);
+const ISL=[{id:'par',n:'Île Paradis',x:-540,z:640,R:185,hills:[[-115,-50,58,30],[-60,-125,30,9],[62,42,36,13],[-35,130,30,8]]},{id:'car',n:'Île du Cartel',x:-330,z:1120,R:95,hills:[[-55,-45,26,11],[-50,52,22,9]]},{id:'pha',n:'Rocher du Phare',x:-230,z:250,R:48,hills:[[0,0,40,9]]},
+  {id:'pir',n:'Île aux Pirates',x:-640,z:180,R:80,hills:[[-35,25,36,18],[30,-35,20,6]]},{id:'mou',n:'Îlot des Mouettes',x:-260,z:880,R:30,hills:[[0,0,24,6]]},{id:'cor',n:'Îlot Corail',x:-740,z:1000,R:45,hills:[[10,-10,30,5]]}];
+function islR(I,a){return I.R*(1+.12*Math.sin(3*a+I.R)+.07*Math.sin(5*a+I.R*1.7)+.04*Math.sin(9*a+2))}
+function islandH(x,z){if(x>-140||x<-900)return -9;for(const I of ISL){const dx=x-I.x,dz=z-I.z;if(abs(dx)>I.R*1.25||abs(dz)>I.R*1.25)continue;const d=Math.sqrt(dx*dx+dz*dz),Ra=islR(I,Math.atan2(dz,dx));if(d>=Ra)continue;const t=d/Ra;let top=1.3+.9*Math.sin(x*.031+I.R)*Math.cos(z*.027)*(1-t)*(I.R>60?1:.3);
+    if(I.hills)for(const q of I.hills){const hx2=dx-q[0],hz2=dz-q[1],hd=Math.sqrt(hx2*hx2+hz2*hz2);if(hd<q[2]){const u=hd/q[2];top+=q[3]*.5*(1+Math.cos(PI*u))*(1+.12*Math.sin(x*.21)*Math.cos(z*.19))}}
     if(t<.72)return top;const s=(t-.72)/.28;return top*(1-s)+(-.7)*s}return -9}
-function islandOf(x,z){for(const I of ISL)if(hyp(x-I.x,z-I.z)<I.R)return I;return null}
+function islandOf(x,z){for(const I of ISL)if(hyp(x-I.x,z-I.z)<islR(I,Math.atan2(z-I.z,x-I.x)))return I;return null}
 const islandLand=(x,z)=>islandH(x,z)>-.1;
-function pierAt(x,z){if(x<-97||x>2)return false;for(const r of PIERS)if(x>r.x0&&x<r.x1&&z>r.z0-.15&&z<r.z1+.15)return true;return false}
+function pierAt(x,z){if(x<-140||x>2)return false;for(const r of PIERS)if(x>r.x0&&x<r.x1&&z>r.z0-.15&&z<r.z1+.15)return true;return false}
 function waterRect(x0,z0,x1,z1){S.sea.mb((x0+x1)/2,(z0+z1)/2).top(x0,z0,x1,z1,.07,[1,1,1]);const it=addAABB(x0,z0,x1,z1,60);it.water=true;WATER_RECTS.push({x0,z0,x1,z1})}
 const SPAWN={x:0,z:0,yaw:0},HOSP={x:0,z:0,yaw:0},POLS={x:0,z:0,yaw:0};
 const HIDE=[],STORES=[],BANKS=[];
@@ -1871,9 +1873,9 @@ GEN.port=c=>{const{bx,bz,X0,Z0,X1,Z1,cx,cz}=c;
     else{const nx=floor((L[2]-L[0]-2)/6.4),nz=floor((L[3]-L[1]-2)/2.8);for(let i=0;i<nx;i++)for(let j=0;j<nz;j++){const st=wint(0,2);for(let y=0;y<=st;y++)container(L[0]+2+i*6.4+3.2,L[1]+2+j*2.8+1.4,6.1,2.44,true,y===0?CURB:CURB+y*2.6,wpick([[.78,.2,.15],[.15,.4,.7],[.9,.65,.1],[.2,.55,.3],[.55,.55,.58],[.8,.4,.1]]))}}}
   if(bz%3===0){const f=S.flat.mb(cx,cz),x=cx,z=cz;for(const sx of[-1,1])for(const sz of[-1,1])f.box(x+sx*6-.4,0,z+sz*5-.4,x+sx*6+.4,16,z+sz*5+.4,[.85,.55,.1],{ao:.9});f.box(x-7,16,z-6,x+7,17.2,z+6,[.85,.55,.1],{ao:.9});f.box(x-.5,15.5,z-26,x+.5,16.6,z+6,[.78,.2,.15],{ao:.9});addAABB(x-6.6,z-5.6,x+6.6,z+5.6,16)}
   if(bx===0){ // ponton + bateaux
-    for(let i=0;i<2;i++){const z=Z0+10+i*28;PIERS.push({x0:-96,x1:2,z0:z-2,z1:z+2,z});S.wood.mb(0,z).topUV(-96,z-2,2,z+2,.45,[1,1,1],0,0,25,1);
-      for(let k=0;k<8;k++){S.flat.mb(-k*12,z).box(-k*12-.15,-.5,z-2,-k*12+.15,.45,z-1.8,hexc(0x5a3c24),{ao:1});S.flat.mb(-k*12,z).box(-k*12-.15,-.5,z+1.8,-k*12+.15,.45,z+2,hexc(0x5a3c24),{ao:1})}
-      boat(-30,z+5,.2,wpick([[.95,.95,.95],[.2,.4,.8],[.9,.8,.3]]));boat(-62,z-5.5,-.15,wpick([[.9,.3,.3],[.95,.95,.95]]));boat(-80,z+5,.1,[.95,.95,.95])}}};
+    for(let i=0;i<2;i++){const z=Z0+10+i*28,cx0=Math.min(coastX(z-6),coastX(z),coastX(z+6)),pe=Math.min(-96,Math.round(cx0-26));PIERS.push({x0:pe,x1:2,z0:z-2,z1:z+2,z,cx:cx0});S.wood.mb(pe/2,z).topUV(pe,z-2,2,z+2,.45,[1,1,1],0,0,(2-pe)/4,1);
+      for(let k=0;k<Math.ceil(-pe/12);k++){S.flat.mb(-k*12,z).box(-k*12-.15,-.5,z-2,-k*12+.15,.45,z-1.8,hexc(0x5a3c24),{ao:1});S.flat.mb(-k*12,z).box(-k*12-.15,-.5,z+1.8,-k*12+.15,.45,z+2,hexc(0x5a3c24),{ao:1})}
+      const bx0=Math.min(-30,cx0-6);boat(bx0,z+5,.2,wpick([[.95,.95,.95],[.2,.4,.8],[.9,.8,.3]]));boat(bx0-32,z-5.5,-.15,wpick([[.9,.3,.3],[.95,.95,.95]]));boat(bx0-50,z+5,.1,[.95,.95,.95])}}};
 GEN.indus=c=>{const{X0,Z0,X1,Z1,cx,cz}=c,lots=splitLots(c.I0x,c.I0z,c.I1x,c.I1z,wint(2,3));
   S.dirt.mb(cx,cz).topUV(X0+2,Z0+2,X1-2,Z1-2,CURB+.03,[1,1,1],0,0,12,12);
   for(const L of lots){const h=wr(8,13),col=wpick(PAL_WARE);building(L[0],L[1],L[2],L[3],h,{kind:'wareh',tint:col,gable:true,roof:mulc(col,.7),rise:wr(1.6,2.6)});
@@ -1938,8 +1940,9 @@ function blockGen(bx,bz){
 function vnoise(x,z,s){const f=(i,j)=>{const t=Math.sin(i*127.1+j*311.7+s*17.3)*43758.5453;return t-Math.floor(t)},ix=Math.floor(x),iz=Math.floor(z),fx=x-ix,fz=z-iz,ux=fx*fx*(3-2*fx),uz=fz*fz*(3-2*fz);
   return lerp(lerp(f(ix,iz),f(ix+1,iz),ux),lerp(f(ix,iz+1),f(ix+1,iz+1),ux),uz)}
 function fbm2(x,z,s){return .5*vnoise(x,z,s)+.25*vnoise(x*2.03,z*2.03,s+1)+.125*vnoise(x*4.1,z*4.1,s+2)+.0625*vnoise(x*8.3,z*8.3,s+3)}
+function coastX(z){return -76+17*Math.sin(z*.0105+.6)+9*Math.sin(z*.029+2.1)+4*Math.sin(z*.071+.3)}
 function terrBase(x,z){
-  if(x<-70){const dw=-70-x;return dw<1300?-3-min(dw,30)*.1:max(-3,(dw-1300)*.18*fbm2(x/300,z/300,5)*2.2-3)}
+  if(x<-40&&x<coastX(z)+3){const dw=coastX(z)+3-x;return dw<1300?-3-min(dw,30)*.1:max(-3,(dw-1300)*.18*fbm2(x/300,z/300,5)*2.2-3)}
   const ex=max(-x,x-SIZE,0),ez=max(-z,z-SIZE,0),d=hyp(ex,ez);if(d<120)return 0;
   const k=sstep(120,1100,d),n=fbm2(x/420,z/420,1),r=1-abs(2*fbm2(x/300+9,z/300+4,2)-1);
   return k*(30+330*n*n+160*r*r)*(.6+.4*sstep(300,1600,d))+(1-k)*3*fbm2(x/60,z/60,3)*sstep(120,300,d)}
@@ -2256,8 +2259,8 @@ function indoorUpdate(){if(P.sit){if(!game.shopOpen)P.sit=null;else{P.x=P.sit.x;
 // ---------- monde ----------
 function worldGenSteps(){
   const st=[()=>{S.ground.mb(SIZE/2,SIZE/2).topUV(0,0,SIZE,SIZE,0,[1,1,1],0,0,SIZE/14,SIZE/14);
-    S.sand.mb(0,SIZE/2).topUV(-70,-1.5,-1.5,SIZE+1.5,-.05,[1,1,1],0,0,12,SIZE/6);
-    S.sea.mb(0,0).top(-4000,-4000,-70,SIZE+4000,-.12,[1,1,1]);terrainGen()}];
+    for(let z=-130;z<SIZE+130;z+=6){const a=coastX(z)-2,b=coastX(z+6)-2,m=S.sand.mb(-40,z+3);m.qd([a,-.05,z],[-1.5,-.05,z],[-1.5,-.05,z+6],[b,-.05,z+6],[1,1,1],[-40,-20,z+3],[[a/6,z/6],[-1.5/6,z/6],[-1.5/6,(z+6)/6],[b/6,(z+6)/6]])}
+    S.sea.mb(0,0).top(-4000,-4000,-20,SIZE+4000,-.12,[1,1,1]);terrainGen()}];
   for(let bz=0;bz<NB;bz++)st.push(()=>{for(let bx=0;bx<NB;bx++)blockGen(bx,bz)});
   st.push(()=>{for(const e of EXTRA_SHOPS)buildStore(e.side,e.bx,e.bz,e.kind)});st.push(hideGen);if(GFX.ultra)st.push(streetLife);
   st.push(outerGen);st.push(islandGen);
@@ -2269,11 +2272,11 @@ function islandGen(){const R=mulb(4242);
   const rock=(x,z,s)=>{const g=islandH(x,z);S.flat.mb(x,z).addMesh(coneMB(s,s*1.2,6),sMat(x,g-.3,z,1,.7,1),[.45,.43,.4]);addCirc(x,z,s*.8,s)};
   const hut=(x,z,w,d,hh,col,roof)=>{const g=islandH(x,z),f=S.flat.mb(x,z);f.box(x-w/2,g-.5,z-d/2,x+w/2,g+hh,z+d/2,col,{ao:.85});f.box(x-w/2-.4,g+hh,z-d/2-.4,x+w/2+.4,g+hh+.35,z+d/2+.4,roof,{ao:.9});
     for(const s of[-1,1])f.box(x-w/2+.8,g+hh*.45,z+s*(d/2+.02)-.03,x+w/2-.8,g+hh*.8,z+s*(d/2+.02)+.03,[.25,.45,.7],{ao:1});addAABB(x-w/2,z-d/2,x+w/2,z+d/2,g+hh+.4)};
-  for(const I of ISL){const NR=Math.max(8,Math.round(I.R/9)),NS=Math.max(24,Math.round(I.R*.45));
-    for(let r=0;r<NR;r++)for(let s=0;s<NS;s++){const t0=r/NR,t1=(r+1)/NR,a0=s/NS*TAU,a1=(s+1)/NS*TAU,pt=(t,a)=>{const x=I.x+cos(a)*t*I.R*.999,z=I.z+sin(a)*t*I.R*.999;return[x,islandH(x,z),z]};
-      const tm=(t0+t1)/2,col=tm<.66?[.33+.04*Math.sin(s*1.7),.56+.05*Math.cos(r*2.1),.28]:tm<.76?[.62,.64,.4]:[.88,.82,.62],c=pt(tm,(a0+a1)/2);
+  for(const I of ISL){const NR=Math.max(10,Math.round(I.R/5.5)),NS=Math.max(32,Math.round(I.R*.7));
+    for(let r=0;r<NR;r++)for(let s=0;s<NS;s++){const t0=r/NR,t1=(r+1)/NR,a0=s/NS*TAU,a1=(s+1)/NS*TAU,pt=(t,a)=>{const Ra=islR(I,a)*.999,x=I.x+cos(a)*t*Ra,z=I.z+sin(a)*t*Ra;return[x,islandH(x,z),z]};
+      const tm=(t0+t1)/2,c=pt(tm,(a0+a1)/2),hh2=c[1],col=hh2>14?[.52,.5,.46]:hh2>8?[.36,.46,.28]:tm<.66?[.33+.04*Math.sin(s*1.7),.56+.05*Math.cos(r*2.1),.28]:tm<.76?[.62,.64,.4]:[.88,.82,.62];
       S.flat.mb(c[0],c[2]).qd(pt(t0,a0),pt(t1,a0),pt(t1,a1),pt(t0,a1),col,[c[0],c[1]-20,c[2]])}
-    const n=Math.round(I.R*I.R/260);for(let k=0;k<n;k++){const a=R()*TAU,d=Math.sqrt(R())*I.R*.82,x=I.x+cos(a)*d,z=I.z+sin(a)*d;if(abs(z-(8*CELL+HALF))<14&&x>I.x)continue;R()<.75?palm(x,z,.8+R()*.5):rock(x,z,.8+R()*1.2)}}
+    const n=Math.round(I.R*I.R/260);for(let k=0;k<n;k++){const a=R()*TAU,d=Math.sqrt(R())*islR(I,a)*.8,x=I.x+cos(a)*d,z=I.z+sin(a)*d;if(abs(z-(8*CELL+HALF))<14&&x>I.x)continue;R()<.75?palm(x,z,.8+R()*.5):rock(x,z,.8+R()*1.2)}}
   // Île Paradis : villas, bar de plage, piscine, héliport
   const P0=ISL[0];for(const[dx,dz]of[[-60,-80],[-10,-110],[50,-75],[-80,40],[-30,90],[40,85]]){const x=P0.x+dx,z=P0.z+dz;hut(x,z,13,9,5.5,[.96,.95,.92],[.75,.45,.3]);const g=islandH(x,z+9);S.flat.mb(x,z).box(x-4,g-.1,z+5.5,x+4,g+.12,z+9.5,[.2,.6,.9],{ao:1})}
   {const x=P0.x+95,z=P0.z-30,g=islandH(x,z),f=S.flat.mb(x,z);f.box(x-4,g,z-3,x+4,g+1.1,z+3,[.55,.38,.22],{ao:.9});f.addMesh(coneMB(6,2.4,8),sMat(x,g+3,z,1,1,1),[.85,.75,.45]);for(const s of[-1,1])f.box(x+s*3.6-.15,g,z-.15,x+s*3.6+.15,g+3,z+.15,[.5,.35,.2],{ao:1});addAABB(x-4,z-3,x+4,z+3,1.1)}
@@ -2293,13 +2296,13 @@ function islandGen(){const R=mulb(4242);
   {const Q=ISL[3],x=Q.x+28,z=Q.z+40,g=islandH(x,z),f=S.flat.mb(x,z);f.box(x-9,g-1,z-2.6,x+9,g+2.4,z+2.6,[.4,.27,.15],{ao:.85});f.box(x-9,g+2.4,z-2.6,x+3,g+2.7,z+2.6,[.5,.35,.2],{ao:.9});f.box(x+5,g,z-.2,x+5.4,g+11,z+.2,[.35,.22,.12],{ao:1});f.box(x+2,g+7,z-.05,x+8.5,g+10,z+.05,[.85,.82,.72],{ao:1});addAABB(x-9,z-2.6,x+9,z+2.6,g+2.7);
     const cx=Q.x-15,cz=Q.z-10,cg=islandH(cx,cz),cf=S.flat.mb(cx,cz);cf.box(cx-.7,cg,cz-.45,cx+.7,cg+.7,cz+.45,[.5,.32,.15],{ao:.85});cf.box(cx-.72,cg+.7,cz-.47,cx+.72,cg+.95,cz+.47,[.85,.65,.2],{ao:1})}
 }
-function islLand(I){const a=Math.atan2(I.z-(8*CELL+HALF),I.x+60)+PI;for(let k=0;k<24;k++){const b=a+(k%2?1:-1)*Math.ceil(k/2)*.26;for(const f of[.78,.72,.66]){const x=I.x+cos(b)*I.R*f,z=I.z+sin(b)*I.R*f;if(islandH(x,z)>.3&&!queryNear(x,z,.8).some(it=>!it.water&&circHit(it,x,z,.6)))return{x,z}}}return{x:I.x+I.R*.5,z:I.z}}
+function islLand(I){const a=Math.atan2(I.z-(8*CELL+HALF),I.x+60)+PI;for(let k=0;k<24;k++){const b=a+(k%2?1:-1)*Math.ceil(k/2)*.26;for(const f of[.78,.72,.66]){const x=I.x+cos(b)*islR(I,b)*f,z=I.z+sin(b)*islR(I,b)*f;if(islandH(x,z)>.3&&!queryNear(x,z,.8).some(it=>!it.water&&circHit(it,x,z,.6)))return{x,z}}}return{x:I.x+I.R*.5,z:I.z}}
 function taxiGo(i){closeShop();if(wantedLevel()>0){refuseWanted();return}if(game.money<300){say('Le bateau-taxi coûte 300 $',2.2);sfx('fail');return}
   let t;if(i==='city'){const pr=PIERS.reduce((a,b)=>abs(b.z-P.z)<abs(a.z-P.z)?b:a);t={x:-40,z:pr.z};}else{const I=ISL[i|0];if(!I)return;t=islLand(I)}
   game.money-=300;sfx('cash');const f=document.createElement('div');f.style.cssText='position:fixed;inset:0;background:#000;z-index:70;opacity:0;transition:opacity .5s';document.body.appendChild(f);requestAnimationFrame(()=>f.style.opacity='1');
   setTimeout(()=>{tpTo(t.x,t.z,-PI/2);f.style.opacity='0';say(i==='city'?'⛴️ Retour en ville !':'⛴️ Bienvenue sur '+ISL[i|0].n+' !',2.6);setTimeout(()=>f.remove(),600)},700)}
 function islandsInit(){
-  for(const pr of PIERS)POIS.push({id:'taxi',x:-52,z:pr.z,r:2.2,y:1.2,l:-1,prompt:'⛴️ Bateau-taxi vers les îles (300 $)',act:()=>openShopForce('taxi')});
+  for(const pr of PIERS)POIS.push({id:'taxi',x:Math.min(-40,pr.cx+8),z:pr.z,r:2.2,y:1.2,l:-1,prompt:'⛴️ Bateau-taxi vers les îles (300 $)',act:()=>openShopForce('taxi')});
   for(const I of ISL){const p=islLand(I);POIS.push({id:'taxiback',x:p.x,z:p.z,r:2.4,y:1.2,l:-1,prompt:'⛴️ Bateau-taxi : retour en ville (300 $)',act:()=>taxiGo('city')})}
   const P0=ISL[0],C=ISL[1],Q=ISL[3];
   POIS.push({id:'isl_bar',x:P0.x+95,z:P0.z-24,r:2.2,y:1.4,l:-1,prompt:'🍹 Bar de plage : cocktail (+50 PV · 50 $)',act:()=>{if(game.money<50){say('Il te faut 50 $',2);return}game.money-=50;P.hp=min(100,P.hp+50);sfx('pick');say('🍹 « Un cocktail des îles pour toi ! » +50 PV',2.5)}});
@@ -2493,7 +2496,9 @@ function buyMed(k){if(wantedLevel()>0){refuseWanted();return}if(!P.med)P.med={b:
 function useMed(){if(!P.med||P.dead||game.state!=='play')return;if(P.car&&useKit())return;if(P.hp>=100){say('Ta vie est déjà au max',1.4);return}if(game.medT&&game.t-game.medT<2.5)return;
   const need=100-P.hp,k=(need>=45&&P.med.k>0)||P.med.b<=0?'k':'b';if(P.med[k]<=0){say('Plus de soins ! Achètes-en à la pharmacie ou à la supérette',2.2);sfx('fail');return}
   P.med[k]--;game.medT=game.t;const g=k==='k'?60:25;P.hp=min(100,P.hp+g);sfx('pick');say((k==='k'?'🧰 Trousse de soin':'🩹 Pansement')+' : +'+g+' de vie',1.8);medUI()}
-function medUI(){const el=document.getElementById('medB');if(!el)return;const m=P.med||{b:0,k:0,v:0},n=m.b+m.k+(m.v|0)+(m.r|0);el.style.display=n>0&&game.state==='play'?'flex':'none';const h='<span data-m="h">🩹'+m.b+' 🧰'+m.k+'</span>'+((m.v|0)?'<span data-m="v" style="margin-left:10px;padding-left:10px;border-left:1px solid #fff4">🦺'+(m.v|0)+'</span>':'')+((m.r|0)?'<span data-m="r" style="margin-left:10px;padding-left:10px;border-left:1px solid #fff4">🔧'+(m.r|0)+'</span>':'');if(el.innerHTML!==h)el.innerHTML=h}
+function medPos(){const el=document.getElementById('medB'),b=document.getElementById('bars');if(!el||!b)return;const y=b.getBoundingClientRect().bottom;if(y>0)el.style.top=Math.round(y+8)+'px'}
+setInterval(medPos,700);
+function medUI(){const el=document.getElementById('medB');if(!el)return;setTimeout(medPos,0);const m=P.med||{b:0,k:0,v:0},n=m.b+m.k+(m.v|0)+(m.r|0);el.style.display=n>0&&game.state==='play'?'flex':'none';const h='<span data-m="h">🩹'+m.b+' 🧰'+m.k+'</span>'+((m.v|0)?'<span data-m="v" style="margin-left:10px;padding-left:10px;border-left:1px solid #fff4">🦺'+(m.v|0)+'</span>':'')+((m.r|0)?'<span data-m="r" style="margin-left:10px;padding-left:10px;border-left:1px solid #fff4">🔧'+(m.r|0)+'</span>':'');if(el.innerHTML!==h)el.innerHTML=h}
 function eatAt(r){if(wantedLevel()>0){refuseWanted();return}
   const f=r.food;if(P.hp>=100){say('Tu n’as plus faim, ta vie est au max !',2);return}
   if(game.money<f.p){say(f.n+' : '+f.p+' $. Pas assez d’argent !',2.2);sfx('fail');return}
@@ -3047,6 +3052,11 @@ function boatGeo(type){
   D.box(-.55,.82,.2,.55,1.35,.85,cop?[.85,.86,.9]:wh,{ao:.85});D.box(-.18,1.35,.25,.18,1.42,.45,dark,{ao:1});
   loftZ(D,[[.82,.62,1.3,1.32,.02,.02],[.98,.6,1.3,1.72,.1,.02],[1.02,.6,1.3,1.72,.1,.02]],glass,{k:2});
   if(cop){D.box(-.7,.82,-.6,.7,1.95,.15,[.9,.91,.94],{ao:.85});D.box(-.72,1.4,-.62,.72,1.75,.17,glass,{ao:1});D.box(-.75,1.95,-.65,.75,2.02,.2,[.2,.22,.6],{ao:1})}
+  if(type==='boat'||sp){const ch=[.85,.86,.9];
+    for(const s of[-1,1]){for(let k=0;k<5;k++){const z=-hl+.8+k*(hl*.9)/4,w=hw*(k<4?.9:.55);D.box(s*w-.03,.82,z-.03,s*w+.03,1.25,z+.03,ch,{ao:1})}D.box(s*hw*.9-.035,1.22,-hl+.8,s*hw*.9+.035,1.27,hl*.1,ch,{ao:1});D.box(s*hw*.55-.035,1.22,hl*.1,s*hw*.9+.035,1.27,hl*.12,ch,{ao:1})}
+    D.box(-hw*.6,.82,hl-1.9,hw*.6,1.05,hl-1.15,[.95,.93,.88],{ao:.9});D.box(-hw*.35,.82,hl-1.15,hw*.35,1.0,hl-.7,[.95,.93,.88],{ao:.9});
+    for(const s of[-1,1])D.box(s*hw*.7-.05,.82,-.2,s*hw*.7+.05,2.35,-.1,ch,{ao:1});D.box(-hw*.7,2.3,-.25,hw*.7,2.4,-.05,ch,{ao:1});D.box(-.25,2.4,-.2,.25,2.5,-.1,[.15,.15,.17],{ao:1});
+    D.box(-hw*.85,.38,-hl-.55,hw*.85,.46,-hl+.02,wood,{ao:.95});for(let k=0;k<3;k++)D.box(.5-.03,.46,-hl-.5+k*.15,.5+.03,.9,-hl-.47+k*.15,ch,{ao:1})}
   if(type==='yacht'){D.box(-hw*.72,.82,-hl+2.2,hw*.72,2.3,hl-3.6,cream,{ao:.85});D.box(-hw*.74,1.45,-hl+2.4,hw*.74,1.95,hl-3.8,glass,{ao:1});D.box(-hw*.5,2.3,-1.6,hw*.5,3.25,hl-4.6,wh,{ao:.85});D.box(-hw*.52,2.6,-1.4,hw*.52,3.0,hl-4.8,glass,{ao:1});
     D.box(-hw*.6,3.25,-2.2,hw*.6,3.32,hl-4.4,[.25,.25,.28],{ao:1});D.box(-.08,3.3,.2,.08,4.8,.36,[.85,.85,.88],{ao:1});D.box(-hw*.85,.82,-hl+.3,hw*.85,.86,-hl+2.2,wood,{ao:1})}
   // moteur hors-bord
@@ -3716,7 +3726,7 @@ let onPlayerDead=()=>{};
 function moveCollide(o,r,dt){
   o.x+=o.vx*dt;o.z+=o.vz*dt;
   const it=queryNear(o.x,o.z,r+.3);let hit=false;
-  for(let i=0;i<it.length;i++){const w=it[i];if(o.y!==undefined&&w.h!==undefined&&o.y>w.h-.25)continue;if(w.water&&o.x<-60){if(pierAt(o.x,o.z)||(o.y||0)>2.5)continue;const ox=o.x-o.vx*dt,oz=o.z-o.vz*dt;if(pierAt(ox,oz)){o.x=ox;o.z=oz;o.vx=o.vz=0;hit=true;continue}}if(!circHit(w,o.x,o.z,r))continue;o.x+=HIT.nx*HIT.pen;o.z+=HIT.nz*HIT.pen;const vn=o.vx*HIT.nx+o.vz*HIT.nz;if(vn<0){o.vx-=vn*HIT.nx;o.vz-=vn*HIT.nz}hit=true}
+  for(let i=0;i<it.length;i++){const w=it[i];if(o.y!==undefined&&w.h!==undefined&&o.y>w.h-.25)continue;if(w.water&&o.x<-30){if(pierAt(o.x,o.z)||(o.y||0)>2.5||!isWaterAt(o.x,o.z))continue;const ox=o.x-o.vx*dt,oz=o.z-o.vz*dt;if(pierAt(ox,oz)){o.x=ox;o.z=oz;o.vx=o.vz=0;hit=true;continue}}if(!circHit(w,o.x,o.z,r))continue;o.x+=HIT.nx*HIT.pen;o.z+=HIT.nz*HIT.pen;const vn=o.vx*HIT.nx+o.vz*HIT.nz;if(vn<0){o.vx-=vn*HIT.nx;o.vz-=vn*HIT.nz}hit=true}
   return hit}
 function groundAt(x,z){return groundH(x,z)}
 // voiture contre personne : renvoie true si la personne est écrasée
@@ -3949,7 +3959,7 @@ function armorUpdate(dt){if(game.state!=='play')return;
 const FISH=[['🥾 Vieille botte',0,8],['🐟 Sardine',40,30],['🐟 Maquereau',80,24],['🐠 Bar',150,16],['🐠 Dorade',220,10],['🐡 Poisson-globe',350,5],['🍾 Bouteille avec un message',500,3],['🐟 Thon',600,3],['🗡️ Espadon',1500,1.2],['🦈 Requin',3000,.5]];
 function fishRoll(){let s=0;for(const f of FISH)s+=f[2];let r=Math.random()*s;for(const f of FISH){r-=f[2];if(r<=0)return f}return FISH[1]}
 const FISH_POI={id:'fish',r:1.2,y:1,l:-1,get x(){return fishOK()?P.x:1e9},get z(){return fishOK()?P.z:1e9},prompt:'🎣 Pêcher ici',act:()=>{game.fishS={st:'idle'};openShopForce('fish')}};
-function fishOK(){if(P.car||game.inside||!pierAt(P.x,P.z)||P.x>-68)return false;const p=yachtPt();return !p||hyp(p.x-P.x,p.z-P.z)>4.5}
+function fishOK(){if(P.car||game.inside||!pierAt(P.x,P.z)||P.x>coastX(P.z)-3)return false;const p=yachtPt();return !p||hyp(p.x-P.x,p.z-P.z)>4.5}
 POIS.push(FISH_POI);
 function fishCast(){const F=game.fishS;if(!F||F.st==='wait'||F.st==='bite')return;F.st='wait';F.msg='🎣 Ligne lancée… attends que ça morde';sfx('pick');const id=F.id=(F.id|0)+1;
   setTimeout(()=>{if(game.fishS!==F||F.id!==id||F.st!=='wait')return;F.st='bite';F.msg='❗ ÇA MORD ! TIRE VITE !';sfx('fail');if(game.shopOpen==='fish')shopRender();
@@ -4336,7 +4346,7 @@ function carWater(c,dt){const w=isWaterAt(c.x,c.z)&&c.y<2.5;
 function playerWater(){if(P.car||P.dead||game.state!=='play'||MP.ride)return;if(!isWaterAt(P.x,P.z)||P.y>2.5)return;
   let best=null;out:for(let r=2;r<=60;r+=2)for(let k=0;k<24;k++){const a=k/24*TAU,x=P.x+cos(a)*r,z=P.z+sin(a)*r;if(isWaterAt(x,z)||queryNear(x,z,.6).some(it=>!it.water&&circHit(it,x,z,.5)))continue;best={x,z};break out}
   if(!best){respawnAt(HOSP,0,true);return}tpTo(best.x,best.z,P.yaw);P.hp=Math.max(5,P.hp-15);sfx('hit');say('🏊 Tu as nagé jusqu’au bord (−15 PV)',2.5)}
-function seaAt(x,z){return x<-73&&x>-1850&&z>-1850&&z<SIZE+1850&&!(x>INTZ.x0&&x<INTZ.x1&&z>INTZ.z0&&z<INTZ.z1)&&!islandLand(x,z)}
+function seaAt(x,z){return x<-40&&x<coastX(z)&&x>-1850&&z>-1850&&z<SIZE+1850&&!(x>INTZ.x0&&x<INTZ.x1&&z>INTZ.z0&&z<INTZ.z1)&&!islandLand(x,z)}
 function isWaterAt(x,z){if(seaAt(x,z))return !pierAt(x,z);for(const r of WATER_RECTS)if(x>r.x0+.6&&x<r.x1-.6&&z>r.z0+.6&&z<r.z1-.6)return true;return false}
 function waterY(x,z){return seaAt(x,z)?-.12:.07}
 function boatBlocked(c){circlesOf(c,_pc);for(let k=0;k<3;k++){const x=_pc[k*2],z=_pc[k*2+1];if(!isWaterAt(x,z))return true;
@@ -4345,8 +4355,11 @@ function stepBoat(c,inp,dt){const ox=c.x,oz=c.z,oy=c.yaw;stepCar(c,inp,dt);
   if(boatBlocked(c)){const sp=hyp(c.vx,c.vz);c.x=ox;c.z=oz;c.yaw=oy;c.vx*=-.25;c.vz*=-.25;c.vf=(c.vf||0)*-.25;c.yawRate=0;if(sp>9&&c===P.car){shake=max(shake,.5);hurtCar(c,sp*4)}}
   const t=gtime.t+c.id*1.7,sp=abs(c.vf||0);c.y=waterY(c.x,c.z)-.22+sin(t*1.6)*.05;
   c.pitch=lerp(c.pitch,sin(t*1.3)*.025-clamp(sp/40,0,.09)+(c.vf>3?0:0),min(1,dt*3));c.roll=lerp(c.roll,sin(t*1.1)*.035+clamp(c.yawRate*sp*.01,-.12,.12),min(1,dt*3));
-  if(sp>4&&Math.random()<.6){const fx=sin(c.yaw),fz=cos(c.yaw);fxDust(c.x-fx*c.s.L*.55+rnd(-.4,.4),c.y+.3,c.z-fz*c.s.L*.55+rnd(-.4,.4),1,[.92,.96,1])}}
-function boatLand(c){let best=null,bd=1e9;for(let r=1.5;r<=16;r+=1)for(let k=0;k<20;k++){const a=k/20*TAU,x=c.x+cos(a)*(c.s.W/2+r),z=c.z+sin(a)*(c.s.W/2+r);if(isWaterAt(x,z)||(x<-72&&!pierAt(x,z)&&!islandLand(x,z)))continue;
+  if(sp>4){const fx=sin(c.yaw),fz=cos(c.yaw),rx=fz,rz=-fx,L=c.s.L,W=c.s.W,k=clamp(sp/25,0,1.4);
+    if(Math.random()<.7)fxDust(c.x-fx*L*.55+rnd(-.4,.4),c.y+.3,c.z-fz*L*.55+rnd(-.4,.4),1,[.92,.96,1]);
+    for(const s of[-1,1]){if(Math.random()<.45*k)PT.add(c.x+fx*L*.32+rx*s*W*.5,c.y+.35,c.z+fz*L*.32+rz*s*W*.5,rx*s*rnd(1.5,3)*k-fx*.5,rnd(1,2.6)*k,rz*s*rnd(1.5,3)*k-fz*.5,.95,.98,1,.8,.35,.12,rnd(.35,.7),-1,.6);
+      if(Math.random()<.5*k)PT.add(c.x-fx*L*.5+rx*s*W*.55,c.y+.12,c.z-fz*L*.5+rz*s*W*.55,rx*s*1.4-fx*1.2,.1,rz*s*1.4-fz*1.2,.95,.98,1,.75,.6,.05,rnd(1.6,2.6),0,.8)}}}
+function boatLand(c){let best=null,bd=1e9;for(let r=1.5;r<=16;r+=1)for(let k=0;k<20;k++){const a=k/20*TAU,x=c.x+cos(a)*(c.s.W/2+r),z=c.z+sin(a)*(c.s.W/2+r);if(isWaterAt(x,z)||(x<coastX(z)&&!pierAt(x,z)&&!islandLand(x,z)))continue;
     let ok=true;const onP=pierAt(x,z);for(const it of queryNear(x,z,.5))if(!(onP&&it.water)&&circHit(it,x,z,.4)){ok=false;break}if(ok){const d=hyp(x-c.x,z-c.z)-(onP?3:0);if(d<bd){bd=d;best={x,z}}}}return best}
 function exitCar(emergency){
   const c=P.car;if(!c)return;
@@ -5259,8 +5272,8 @@ function garageSpot(L){
   return first}
 function spotFor(type,sp){if(!VT[type].boat)return sp;
   const pr=PIERS.length?PIERS.reduce((a,b)=>abs(b.z-P.z)<abs(a.z-P.z)?b:a):null;if(!pr)return{x:-84,z:clamp(P.z,200,1160),yaw:-PI/2};
-  for(const c of cars)if(c!==OWN[type]&&!c.owned&&c.s.boat&&hyp(c.x+86,c.z-(pr.z-4.5))<12)c.x+=40; // dégage la place au quai
-  return type==='yacht'?{x:-86,z:pr.z-4.5,yaw:-PI/2}:{x:-90,z:pr.z+4,yaw:-PI/2}}
+  for(const c of cars)if(c!==OWN[type]&&!c.owned&&c.s.boat&&hyp(c.x-Math.min(-86,(pr.cx||-76)-12),c.z-(pr.z-4.5))<12)c.x-=40; // dégage la place au quai
+  const bx=Math.min(-86,(pr.cx||-76)-12);return type==='yacht'?{x:bx,z:pr.z-4.5,yaw:-PI/2}:{x:bx-4,z:pr.z+4,yaw:-PI/2}}
 function yachtDock(){const c=OWN.yacht;if(!c||carLost(c)||c===P.car)return;const s=spotFor('yacht');c.x=s.x;c.z=s.z;c.yaw=s.yaw;c.vx=c.vz=c.vf=0;ownFix(c)}
 function ownFix(c){if(c&&c.s.boat){c.y=waterY(c.x,c.z)-.22}return c}
 function spawnOwned(type){
@@ -6799,7 +6812,9 @@ function drawOuterWorld(g,land){
   g.save();
   if(land){g.fillStyle='#2b4430';g.fillRect(SIZE,0,EXTW-SIZE,EXTH);g.fillRect(0,SIZE,SIZE,EXTH-SIZE)}
   g.fillStyle='#2a6a9a';for(const r of WEXT)g.fillRect(r[0],r[1],r[2]-r[0],r[3]-r[1]);
-  for(const I of ISL){g.fillStyle='#d9c98e';g.beginPath();g.arc(I.x,I.z,I.R,0,TAU);g.fill();g.fillStyle='#3f6b3a';g.beginPath();g.arc(I.x,I.z,I.R*.72,0,TAU);g.fill()}
+  {const shp=(I,f)=>{g.beginPath();for(let a=0;a<=TAU+.01;a+=.12){const r=islR(I,a)*f;a?g.lineTo(I.x+cos(a)*r,I.z+sin(a)*r):g.moveTo(I.x+r,I.z)}g.closePath();g.fill()};
+    g.fillStyle='#d9c98e';g.beginPath();g.moveTo(0,-130);for(let z=-130;z<=SIZE+130;z+=10)g.lineTo(coastX(z),z);g.lineTo(0,SIZE+130);g.closePath();g.fill();
+    for(const I of ISL){g.fillStyle='#d9c98e';shp(I,1);g.fillStyle='#3f6b3a';shp(I,.72);if(I.hills)for(const q of I.hills){g.fillStyle='rgba(120,110,90,.55)';g.beginPath();g.arc(I.x+q[0],I.z+q[1],q[2]*.55,0,TAU);g.fill()}}}
   g.fillStyle='#8d8d8d';g.fillRect(-404,8*CELL+HALF-6,392,12);g.fillStyle='#e7dfc0';g.fillRect(-404,8*CELL+HALF-.8,392,1.6);
   g.fillStyle='rgba(140,120,70,.45)';for(const b of HILLS){g.beginPath();g.arc(b.x,b.z,b.r*.8,0,TAU);g.fill()}
   g.fillStyle='#ffd23f';for(const q of RAMPS){g.fillRect(q.x-4,q.z-4,8,8)}
