@@ -47,7 +47,10 @@ const dur=(a,b)=>{const s=Math.max(0,(new Date(b)-new Date(a))/1000);return s<60
 const hm=t=>new Date(t).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
 const whoH=x=>x.p?'<b>'+esc(x.p)+'</b>':'<span class="mut">Invité · '+esc(String(x.did||'').slice(0,6))+'</span>';
 const pgH=p=>esc(PGN[p]||p||'?');
+const isHome=p=>!p||p==='index'||p==='potes'||p==='admin';
+function dropHome(L,tk){return L.filter(x=>{if(!isHome(x.pg))return true;const t=new Date(x[tk]).getTime();return!L.some(y=>y!==x&&y.did===x.did&&!isHome(y.pg)&&Math.abs(new Date(y[tk]).getTime()-t)<1800000)})}
 async function loadOnline(){if(!CR)return;const r=await rpc('adm_online',{p_pseudo:CR.p,p_pin:CR.pin}).catch(()=>null);if(!r||!r.ok){$('onNow').innerHTML='<div class="mut">Indisponible</div>';return}
+  r.now=dropHome(r.now,'s');r.recent=dropHome(r.recent,'s');{const seen=new Set();r.now=r.now.filter(x=>{const k=x.did+'|'+x.pg;if(seen.has(k))return false;seen.add(k);return true})}
   $('onN').textContent=r.now.length+' en ligne';
   $('onNow').innerHTML=r.now.length?'<table><tr><th>Qui</th><th>Où</th><th>Depuis</th><th>Temps</th><th>Appareil</th></tr>'+r.now.map(x=>'<tr><td>🟢 '+whoH(x)+'</td><td>'+pgH(x.pg)+'</td><td>'+hm(x.s)+'</td><td>'+dur(x.s,x.l)+'</td><td>'+esc(x.ua||'?')+'</td></tr>').join('')+'</table>':'<div class="mut">Personne en ligne pour l’instant 😴</div>';
   const on=new Set(r.now.map(x=>x.s+x.did));
@@ -73,7 +76,7 @@ function draw(){const r=D;
     r.bans.filter(b=>!b.who||!r.list.some(p=>p.p===b.who&&p.b)).map(b=>'<div class="row"><span>📱 appareil '+esc(b.did.slice(0,6))+(b.who?' ('+esc(b.who)+')':'')+'<br><small class="mut">'+esc(b.r||'')+' · '+until(b.u)+'</small></span><span><button class="g" data-und="'+esc(b.did)+'">Lever</button></span></div>').join(''))||'<div class="mut">Personne 😇</div>';
   drawTbl()}
 function drawTbl(){const q=$('q').value.trim().toLowerCase(),r=D;let h='';
-  if(tab==='recent'){h='<table><tr><th>Quand</th><th>Qui</th><th>Page</th><th>Appareil</th><th></th></tr>'+r.recent.filter(v=>!q||(v.p||'').toLowerCase().includes(q)).map(v=>'<tr><td>'+ago(v.at)+'</td><td>'+(v.p?'<b>'+esc(v.p)+'</b>':'<span class="mut">anonyme #'+esc(v.did.slice(0,6))+'</span>')+'</td><td>'+esc(v.pg)+'</td><td>'+esc(v.ua)+'</td><td>'+(v.p&&v.p.toLowerCase()==='bigboss'?'':'<button class="r" data-bd="'+esc(v.did)+'" data-who="'+esc(v.p||'')+'">Bannir</button>')+'</td></tr>').join('')+'</table>'}
+  if(tab==='recent'){r.recent=dropHome(r.recent.map(v=>Object.assign(v,{pg:v.pg})),'at');h='<table><tr><th>Quand</th><th>Qui</th><th>Page</th><th>Appareil</th><th></th></tr>'+r.recent.filter(v=>!q||(v.p||'').toLowerCase().includes(q)).map(v=>'<tr><td>'+ago(v.at)+'</td><td>'+(v.p?'<b>'+esc(v.p)+'</b>':'<span class="mut">anonyme #'+esc(v.did.slice(0,6))+'</span>')+'</td><td>'+esc(v.pg)+'</td><td>'+esc(v.ua)+'</td><td>'+(v.p&&v.p.toLowerCase()==='bigboss'?'':'<button class="r" data-bd="'+esc(v.did)+'" data-who="'+esc(v.p||'')+'">Bannir</button>')+'</td></tr>').join('')+'</table>'}
   else{h='<table><tr><th>Pseudo</th><th>Inscrit</th><th>Vu</th><th>Statut</th><th></th></tr>'+r.list.filter(p=>!q||p.p.toLowerCase().includes(q)).map(p=>{const ban=p.b&&new Date(p.b)>new Date();return'<tr><td><b>'+esc(p.p)+'</b></td><td>'+dt(p.c)+'</td><td>'+ago(p.l)+'</td><td>'+(ban?'<span class="tag b">banni · '+until(p.b)+'</span>':'<span class="tag ok">actif</span>')+'</td><td>'+(p.p.toLowerCase()==='bigboss'?'':ban?'<button class="g" data-unp="'+esc(p.p)+'">Débannir</button>':'<button class="r" data-bp="'+esc(p.p)+'">Bannir</button>')+' <button class="g" data-gift="'+esc(p.p)+'">🎁 $</button></td></tr>'}).join('')+'</table>'}
   $('tbl').innerHTML=h}
 let pend=null;
