@@ -20,4 +20,9 @@
   if(location.hostname==='localhost'||location.hostname==='127.0.0.1')return; // pas de statistiques en test local
   fetch(URL+'/rest/v1/rpc/site_hello',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({p_did:did,p_pseudo:acct&&acct.p||null,p_page:page,p_ua:dev})})
     .then(function(r){return r.json()}).then(function(r){if(!r||!r.ok)return;if(r.banned){set('pi-ban',JSON.stringify({reason:r.reason,until:r.until}));banScreen(r)}else if(cached){try{localStorage.removeItem('pi-ban')}catch(e){};var o=document.getElementById('pi-ban');if(o)location.reload()}}).catch(function(){});
+  // présence : un battement toutes les 30 s tant que la page est visible (pour « qui est en ligne » et le statut des potes)
+  var sid='';for(var j=0;j<14;j++)sid+='abcdefghijkmnpqrstuvwxyz23456789'[Math.floor(Math.random()*32)];
+  function ping(){if(document.visibilityState&&document.visibilityState!=='visible')return;var a=null;try{a=JSON.parse(get('piege-cu')||'null')}catch(e){}
+    fetch(URL+'/rest/v1/rpc/site_ping',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({p_sid:sid,p_did:did,p_pseudo:a&&a.p||null,p_page:page,p_ua:dev}),keepalive:true}).catch(function(){})}
+  ping();setInterval(ping,30000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')ping()});
 })();

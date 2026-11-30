@@ -29,6 +29,8 @@ input,select{background:#0d0f1a;color:var(--txt);border:1px solid var(--line);bo
 <div id="login"><div style="font-size:46px">🛡️</div><b style="font-size:20px">Espace réservé à BIGBOSS</b><input id="lp" placeholder="Pseudo" autocomplete="username"><input id="lpin" type="password" placeholder="Code PIN" autocomplete="current-password"><button class="p" id="lgo">Entrer</button><div class="mut" id="lmsg"></div></div>
 <main id="app">
  <div class="kpi" id="kpi"></div>
+ <div class="card" style="margin-bottom:14px;border-color:#4aa3ff66"><h2>🟢 En ligne maintenant <span id="onN" class="tag ok">…</span></h2><div class="scroll" id="onNow" style="max-height:340px"></div>
+  <h2 style="margin-top:16px">🕑 Qui est venu ces dernières 24 h (heure, durée, où)</h2><div class="scroll" id="onRecent" style="max-height:420px"></div></div>
  <div class="card" style="margin-bottom:14px;border-color:#39d98a66"><h2>🎁 Donner de l’argent dans Ville Folle 3D</h2><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input id="gP" placeholder="Pseudo du joueur" value="BIGBOSS" style="flex:1;min-width:140px"><input id="gN" type="number" min="1" placeholder="Montant $" value="10000" style="width:140px"><button class="g" id="gGo" style="font-weight:800">🎁 Envoyer</button></div><div class="mut" id="gMsg" style="margin-top:8px">Le joueur reçoit l’argent la prochaine fois qu’il ouvre Ville Folle 3D connecté à son compte.</div></div>
  <div class="grid"><div class="card"><h2>Visiteurs par jour (14 jours)</h2><div class="bars" id="bars"></div></div><div class="card"><h2>Appareils (7 jours)</h2><div id="ua"></div></div></div>
  <div class="grid"><div class="card"><h2>Jeux et pages les plus visités (7 jours)</h2><div id="pages"></div></div><div class="card"><h2>Bannis en ce moment</h2><div id="bans" class="scroll"></div></div></div>
@@ -41,21 +43,31 @@ const URL='https://sbnkndyvmhmfyijilmqd.supabase.co',KEY='sb_publishable_aXvh-KE
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.addEventListener('click',e=>{if(e.target.id!=='gGo')return;const p=$('gP').value.trim(),n=parseInt($('gN').value,10);if(!p||!(n>0)){$('gMsg').textContent='⚠️ Mets un pseudo et un montant';return}
   $('gMsg').textContent='Envoi…';rpc('adm_gift',{p_pseudo:CR.p,p_pin:CR.pin,p_target:p,p_amount:n,p_reason:'Cadeau de BIGBOSS'}).then(r=>{$('gMsg').textContent=r&&r.ok?'✅ '+n.toLocaleString('fr-FR')+' $ envoyés à '+p+' ! Il les reçoit à sa prochaine connexion à Ville Folle 3D.':'❌ Erreur : '+(r&&(r.err||r.error||r.message)||'joueur introuvable ?')}).catch(()=>{$('gMsg').textContent='❌ Pas de connexion'})});
+const dur=(a,b)=>{const s=Math.max(0,(new Date(b)-new Date(a))/1000);return s<60?'< 1 min':s<3600?Math.round(s/60)+' min':Math.floor(s/3600)+' h '+String(Math.round(s%3600/60)).padStart(2,'0')};
+const hm=t=>new Date(t).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+const whoH=x=>x.p?'<b>'+esc(x.p)+'</b>':'<span class="mut">Invité · '+esc(String(x.did||'').slice(0,6))+'</span>';
+const pgH=p=>esc(PGN[p]||p||'?');
+async function loadOnline(){if(!CR)return;const r=await rpc('adm_online',{p_pseudo:CR.p,p_pin:CR.pin}).catch(()=>null);if(!r||!r.ok){$('onNow').innerHTML='<div class="mut">Indisponible</div>';return}
+  $('onN').textContent=r.now.length+' en ligne';
+  $('onNow').innerHTML=r.now.length?'<table><tr><th>Qui</th><th>Où</th><th>Depuis</th><th>Temps</th><th>Appareil</th></tr>'+r.now.map(x=>'<tr><td>🟢 '+whoH(x)+'</td><td>'+pgH(x.pg)+'</td><td>'+hm(x.s)+'</td><td>'+dur(x.s,x.l)+'</td><td>'+esc(x.ua||'?')+'</td></tr>').join('')+'</table>':'<div class="mut">Personne en ligne pour l’instant 😴</div>';
+  const on=new Set(r.now.map(x=>x.s+x.did));
+  $('onRecent').innerHTML=r.recent.length?'<table><tr><th>Qui</th><th>Où</th><th>Arrivé à</th><th>Parti à</th><th>Temps</th><th>Appareil</th></tr>'+r.recent.map(x=>{const live=on.has(x.s+x.did);return'<tr><td>'+(live?'🟢 ':'')+whoH(x)+'</td><td>'+pgH(x.pg)+'</td><td>'+dt(x.s)+'</td><td>'+(live?'<span class="tag ok">en ligne</span>':hm(x.l))+'</td><td>'+dur(x.s,x.l)+'</td><td>'+esc(x.ua||'?')+'</td></tr>'}).join('')+'</table>':'<div class="mut">Pas encore de données (ça se remplit à partir de maintenant)</div>'}
+setInterval(()=>{if(CR&&!document.hidden)loadOnline()},30000);
 async function rpc(fn,a){const r=await fetch(URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(a)});return r.json()}
-let CR=null,D=null,tab='recent';
+let CR=null,D=null,tab='recent',PGN={};
 function acct(){try{const a=JSON.parse(localStorage.getItem('piege-cu')||'null');return a&&a.p&&a.pin?a:null}catch(e){return null}}
 const ago=t=>{if(!t)return'—';const s=(Date.now()-new Date(t))/1000;return s<60?'à l’instant':s<3600?Math.floor(s/60)+' min':s<86400?Math.floor(s/3600)+' h':Math.floor(s/86400)+' j'};
 const dt=t=>t?new Date(t).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}):'—';
 const until=t=>!t||new Date(t).getFullYear()>9000?'définitif':'jusqu’au '+dt(t);
 async function load(){const r=await rpc('adm_stats',{p_pseudo:CR.p,p_pin:CR.pin});if(!r||!r.ok){CR=null;$('app').classList.remove('on');$('login').classList.add('on');$('lmsg').textContent='Accès refusé : seul le compte BIGBOSS peut entrer.';return}
-  D=r;$('login').classList.remove('on');$('app').classList.add('on');$('who').textContent='connecté : '+CR.p;draw()}
+  D=r;$('login').classList.remove('on');$('app').classList.add('on');$('who').textContent='connecté : '+CR.p;draw();loadOnline()}
 function draw(){const r=D;
   $('kpi').innerHTML=[['Visiteurs aujourd’hui',r.uniq_today],['Pages vues aujourd’hui',r.today],['Visiteurs 7 jours',r.uniq7],['Visiteurs 30 jours',r.uniq30],['Joueurs inscrits',r.players],['Nouveaux (7 j)',r.new7]].map(([a,b])=>'<div class="k"><small>'+a+'</small><b>'+(b||0).toLocaleString('fr-FR')+'</b></div>').join('');
   // 14 derniers jours (jours sans visite compris)
   const m={};for(const d of r.days)m[d.d]=d;const days=[];for(let i=13;i>=0;i--){const d=new Date(Date.now()-i*864e5).toISOString().slice(0,10);days.push(m[d]||{d,u:0,v:0})}const mx=Math.max(1,...days.map(d=>d.u));
   $('bars').innerHTML=days.map(d=>'<div class="bar" title="'+d.v+' pages vues"><em>'+d.u+'</em><i style="height:'+Math.round(d.u/mx*100)+'%"></i><small>'+d.d.slice(8)+'/'+d.d.slice(5,7)+'</small></div>').join('');
   const um=Math.max(1,...r.ua.map(x=>x.u));$('ua').innerHTML=r.ua.map(x=>'<div class="row"><span>'+esc(x.t||'?')+'<div class="hb" style="width:'+Math.round(x.u/um*100)+'%"></div></span><span>'+x.u+'</span></div>').join('')||'<div class="mut">Pas encore de données</div>';
-  const NM={index:'🏠 Accueil',gta:'🚓 Ville Folle 3D',cubia:'⛏️ Cubia',jeu:'🔥 Piège Infernal',piege:'🔥 Piège Infernal (présentation)','g-fps':'🎯 Opération Zéro','g-beat':'🎧 Beat Party','g-hockey':'🏒 Air Hockey','g-stack':'🏗️ Sky Stack','g-zone':'🧟 Zone Rouge','g-nitro':'🏎️ Nitro Rush','g-galaxy':'🚀 Galaxy Strike','g-penalty':'⚽ Penalty King','g-snake-io':'🐍 Serpent.io','g-dash':'🟦 Néon Dash','g-brick':'🧱 Brick Breaker','g-2048':'🔢 2048',admin:'🛡️ Admin'};
+  const NM={index:'🏠 Accueil',gta:'🚓 Ville Folle 3D',cubia:'⛏️ Cubia',jeu:'🔥 Piège Infernal',piege:'🔥 Piège Infernal (présentation)','g-fps':'🎯 Opération Zéro','g-beat':'🎧 Beat Party','g-hockey':'🏒 Air Hockey','g-stack':'🏗️ Sky Stack','g-zone':'🧟 Zone Rouge','g-nitro':'🏎️ Nitro Rush','g-galaxy':'🚀 Galaxy Strike','g-penalty':'⚽ Penalty King','g-snake-io':'🐍 Serpent.io','g-dash':'🟦 Néon Dash','g-brick':'🧱 Brick Breaker','g-2048':'🔢 2048',admin:'🛡️ Admin'};PGN=NM;
   const pm=Math.max(1,...r.pages.map(x=>x.u));$('pages').innerHTML=r.pages.map(x=>'<div class="row"><span>'+esc(NM[x.p]||x.p)+'<div class="hb" style="width:'+Math.round(x.u/pm*100)+'%;background:var(--acc)"></div></span><span>'+x.u+' visiteurs · '+x.v+' vues</span></div>').join('')||'<div class="mut">Pas encore de données</div>';
   $('bans').innerHTML=(r.list.filter(p=>p.b&&new Date(p.b)>new Date()).map(p=>'<div class="row"><span>👤 <b>'+esc(p.p)+'</b><br><small class="mut">'+esc(p.r||'')+' · '+until(p.b)+'</small></span><span><button class="g" data-unp="'+esc(p.p)+'">Lever</button></span></div>').join('')+
     r.bans.filter(b=>!b.who||!r.list.some(p=>p.p===b.who&&p.b)).map(b=>'<div class="row"><span>📱 appareil '+esc(b.did.slice(0,6))+(b.who?' ('+esc(b.who)+')':'')+'<br><small class="mut">'+esc(b.r||'')+' · '+until(b.u)+'</small></span><span><button class="g" data-und="'+esc(b.did)+'">Lever</button></span></div>').join(''))||'<div class="mut">Personne 😇</div>';

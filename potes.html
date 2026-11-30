@@ -1,0 +1,87 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mes potes · Piège Infernal Games</title><meta name="robots" content="noindex"><meta name="theme-color" content="#14122b">
+<style>
+:root{--bg:#0c0a1a;--card:#18152e;--card2:#211d3d;--ac:#ffb703;--tx:#fff;--mu:#a7a3c4;--ok:#39d98a;--line:#ffffff14}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}#chBox{display:flex;flex-direction:column;flex:1}
+body{margin:0;background:radial-gradient(1000px 500px at 50% -200px,#2a1a5e,transparent),var(--bg);color:var(--tx);font-family:-apple-system,system-ui,"Segoe UI",sans-serif;min-height:100vh}
+header{position:sticky;top:0;z-index:5;background:#0c0a1ae6;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;gap:10px;align-items:center;padding:12px 16px;box-shadow:0 2px 12px #0003}
+header b{font-size:20px;font-weight:900}header b span{color:var(--ac)}.sp{flex:1}
+a.btn,button{font:inherit;font-weight:800;border:0;border-radius:12px;padding:9px 14px;cursor:pointer;background:var(--card2);color:var(--tx);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button.p{background:var(--ac);color:#1a0d00}button.g{background:#39d98a26;color:#b6ffd9}button.r{background:#ff4d6d26;color:#ffb3c1}button:disabled{opacity:.45}
+main{max-width:1000px;margin:0 auto;padding:16px;display:grid;grid-template-columns:330px 1fr;gap:14px}
+@media(max-width:760px){main{grid-template-columns:1fr}#chat{min-height:70vh}main.inchat #side{display:none}main:not(.inchat) #chat{display:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+h2{margin:0 0 10px;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--mu)}
+input{font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:2px solid transparent;background:#0f0c22;color:#fff;outline:none;min-width:0}input:focus{border-color:var(--ac)}
+.row{display:flex;gap:8px;align-items:center}.row input{flex:1}
+.fr{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;cursor:pointer;margin:0 -4px}.fr:hover,.fr.on{background:var(--card2)}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:17px;flex:none;position:relative}
+.av i{position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;border-radius:50%;border:2px solid var(--card);background:#5b5776}.av i.on{background:var(--ok)}
+.fr .tx{flex:1;min-width:0}.fr .tx b{display:block}.fr .tx small{color:var(--mu);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{background:#ff3d5a;color:#fff;border-radius:10px;padding:1px 7px;font-size:12px;font-weight:900}
+.mut{color:var(--mu);font-size:14px}.msg{margin-top:8px;font-size:14px;min-height:18px}
+#chat{display:flex;flex-direction:column;min-height:520px}
+#chHead{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+#list{flex:1;overflow:auto;padding:12px 2px;display:flex;flex-direction:column;gap:6px;max-height:58vh}
+.m{max-width:78%;padding:9px 12px;border-radius:16px;background:var(--card2);align-self:flex-start;word-wrap:break-word;line-height:1.35}
+.m.me{align-self:flex-end;background:#ffb70326;border:1px solid #ffb70355}.m small{display:block;color:var(--mu);font-size:11px;margin-top:3px}
+.m.inv{border:2px solid var(--ok);background:#39d98a1a}.m.inv a{margin-top:8px}
+.quick{display:flex;gap:6px;flex-wrap:wrap;padding:8px 0}.quick button{font-size:13px;padding:7px 10px}
+.empty{flex:1;display:grid;place-items:center;text-align:center;color:var(--mu);padding:30px}
+#login{max-width:460px;margin:60px auto;text-align:center}
+</style></head><body>
+<header><a class="btn" href="index.html" target="_top" id="back">← Jeux</a><b>💬 MES <span>POTES</span></b><span class="sp"></span><span class="mut" id="me"></span></header>
+<div id="login" class="card" hidden><div style="font-size:48px">🔒</div><h1 style="margin:6px 0">Connecte-toi d’abord</h1><p class="mut">Pour écrire à tes potes, il faut un compte (pseudo + code PIN). Connecte-toi sur l’accueil avec le bouton « 👤 Se connecter », puis reviens ici.</p><a class="btn" style="background:var(--ac);color:#1a0d00" href="index.html" target="_top">Aller à l’accueil</a></div>
+<main id="app" hidden>
+ <div id="side">
+  <div class="card"><h2>➕ Ajouter un pote</h2><div class="row"><input id="add" maxlength="20" placeholder="Son pseudo" autocomplete="off" spellcheck="false"><button class="p" id="addB">Ajouter</button></div><div class="msg" id="addM"></div></div>
+  <div class="card" id="reqC" style="margin-top:14px" hidden><h2>📩 Demandes reçues</h2><div id="req"></div></div>
+  <div class="card" style="margin-top:14px"><h2>👥 Mes potes <span id="nOn" class="mut"></span></h2><div id="frs"><div class="mut">Chargement…</div></div><div id="outC" class="mut" style="margin-top:8px"></div></div>
+ </div>
+ <div class="card" id="chat"><div class="empty" id="noChat"><div><div style="font-size:50px">💬</div><b>Choisis un pote pour lui écrire</b><p>Invite-le à jouer avec toi en un clic 🎮</p></div></div>
+  <div id="chBox" hidden>
+   <div id="chHead"><button id="chBack" class="r" style="padding:7px 10px">←</button><div class="av" id="chAv"></div><div style="flex:1"><b id="chName"></b><br><small class="mut" id="chSt"></small></div><button class="r" id="rmB" title="Retirer ce pote">🗑️</button></div>
+   <div id="list"></div>
+   <div class="quick" id="quick"></div>
+   <div class="row"><input id="txt" maxlength="300" placeholder="Écris un message… (jamais d’infos perso !)" autocomplete="off"><button class="p" id="send">Envoyer</button></div>
+  </div></div>
+</main>
+<script src="guard.js"></script>
+<script>
+'use strict';
+const URL='https://sbnkndyvmhmfyijilmqd.supabase.co',KEY='sb_publishable_aXvh-KEaBdyCWFpHaWI0IQ_g2rKlVAd',$=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let A=null;try{A=JSON.parse(localStorage.getItem('piege-cu')||'null')}catch(e){}if(!A||!A.p||!A.pin)A=null;
+const INV={vf:['🎮 Viens jouer avec moi à Ville Folle 3D en ligne !','gta.html?mp=1','🚓 Ville Folle'],pi:['🔥 Viens jouer à Piège Infernal avec moi !','jeu.html','🔥 Piège Infernal'],oz:['🎯 Viens faire un match en ligne sur Opération Zéro !','g-fps.html','🎯 Opération Zéro']};
+const COLS=['#ff6b6b','#ffb703','#39d98a','#4aa3ff','#c77dff','#ff8fab','#2ec4b6','#f4a261'];
+const col=n=>COLS[[...String(n).toLowerCase()].reduce((a,c)=>a+c.charCodeAt(0),0)%COLS.length];
+const avH=(n,on)=>'<div class="av" style="background:'+col(n)+'33;color:'+col(n)+'">'+esc(String(n).charAt(0).toUpperCase())+(on===undefined?'':'<i class="'+(on?'on':'')+'"></i>')+'</div>';
+async function rpc(fn,a){const r=await fetch(URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(Object.assign({p_pseudo:A.p,p_pin:A.pin},a||{}))});if(!r.ok)throw new Error(r.status);return r.json()}
+const ERR={auth:'Connexion refusée : reconnecte-toi sur l’accueil',notfound:'Ce pseudo n’existe pas',self:'C’est toi ça 😄',already:'Demande déjà envoyée',toomany:'Trop de demandes en attente',notfriend:'Vous n’êtes pas encore potes',slow:'Doucement ! Attends quelques secondes',len:'Message vide ou trop long'};
+let S={fr:[],inc:[],out:[]},WITH=null,lastIds='';
+const inFrame=window.top!==window.self;if(inFrame)$('back').textContent='✕ Fermer',$('back').onclick=e=>{e.preventDefault();try{parent.postMessage('potes-close','*')}catch(_){} };
+async function social(){try{const r=await rpc('gp_social');if(!r||!r.ok){if(r&&r.err==='auth'){$('app').hidden=true;$('login').hidden=false}return}S={fr:r.friends||r.fr||[],inc:r.incoming||r.inc||[],out:r.outgoing||r.out||[]};drawSide()}catch(e){}}
+function drawSide(){const on=S.fr.filter(f=>f.on).length;$('nOn').textContent=S.fr.length?'· '+on+' en ligne':'';
+  $('frs').innerHTML=S.fr.length?S.fr.map(f=>'<div class="fr'+(WITH&&WITH.toLowerCase()===f.n.toLowerCase()?' on':'')+'" data-n="'+esc(f.n)+'">'+avH(f.n,f.on)+'<div class="tx"><b>'+esc(f.n)+'</b><small>'+(f.u?'💬 '+esc(f.lm||'Nouveau message'):f.on?'🟢 En ligne':'Hors ligne')+'</small></div>'+(f.u?'<span class="badge">'+f.u+'</span>':'')+'</div>').join(''):'<div class="mut">Pas encore de potes. Ajoute-les avec leur pseudo 👆</div>';
+  $('reqC').hidden=!S.inc.length;$('req').innerHTML=S.inc.map(n=>'<div class="fr" style="cursor:default">'+avH(n)+'<div class="tx"><b>'+esc(n)+'</b><small>veut être ton pote</small></div><button class="g" data-ok="'+esc(n)+'">✅</button><button class="r" data-no="'+esc(n)+'">❌</button></div>').join('');
+  $('outC').textContent=S.out.length?'⏳ En attente : '+S.out.join(', '):'';
+  if(WITH){const f=S.fr.find(f=>f.n.toLowerCase()===WITH.toLowerCase());$('chSt').textContent=f?(f.on?'🟢 En ligne':'Hors ligne'):''}}
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-n],[data-ok],[data-no],[data-q]');if(!t)return;
+  if(t.dataset.n)openChat(t.dataset.n);
+  else if(t.dataset.ok||t.dataset.no){const n=t.dataset.ok||t.dataset.no;t.disabled=true;try{await rpc('gp_friend_answer',{p_from:n,p_accept:!!t.dataset.ok})}catch(_){}social()}
+  else if(t.dataset.q){const q=t.dataset.q;send(INV[q]?INV[q][0]:q)}});
+$('addB').onclick=async()=>{const v=$('add').value.trim();if(!v)return;$('addM').textContent='…';try{const r=await rpc('gp_friend_add',{p_target:v});$('addM').textContent=r.ok?(r.accepted?'🎉 Vous êtes potes maintenant !':'📩 Demande envoyée à '+v+' !'):(ERR[r.err]||'Erreur');if(r.ok)$('add').value='';social()}catch(_){$('addM').textContent='Pas de connexion'}};
+$('add').onkeydown=e=>{if(e.key==='Enter')$('addB').click()};
+function openChat(n){WITH=n;lastIds='';$('noChat').hidden=true;$('chBox').hidden=false;$('app').classList.add('inchat');$('chName').textContent=n;$('chAv').outerHTML='<div class="av" id="chAv" style="background:'+col(n)+'33;color:'+col(n)+'">'+esc(n.charAt(0).toUpperCase())+'</div>';$('list').innerHTML='<div class="mut">Chargement…</div>';
+  $('quick').innerHTML=Object.entries(INV).map(([k,v])=>'<button class="g" data-q="'+k+'">Inviter · '+v[2]+'</button>').join('')+'<button data-q="👋 T’es là ?">👋 T’es là ?</button>';drawSide();loadChat();$('txt').focus()}
+$('chBack').onclick=()=>{WITH=null;$('app').classList.remove('inchat');$('chBox').hidden=true;$('noChat').hidden=false;drawSide()};
+$('rmB').onclick=async()=>{if(!WITH||!confirm('Retirer '+WITH+' de tes potes ?'))return;try{await rpc('gp_friend_remove',{p_target:WITH})}catch(_){}$('chBack').click();social()};
+function msgH(m){const inv=Object.values(INV).find(v=>m.b===v[0]);const t=new Date(m.t).toLocaleString('fr-FR',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'});
+  return'<div class="m'+(m.me?' me':'')+(inv?' inv':'')+'">'+esc(m.b)+(inv?'<br><a class="btn" style="background:var(--ok);color:#06210f" href="'+inv[1]+'" target="_top">▶ '+(m.me?'Y aller':'Rejoindre')+'</a>':'')+'<small>'+t+'</small></div>'}
+async function loadChat(){if(!WITH)return;const w=WITH;try{const r=await rpc('gp_chat_get',{p_with:w});if(w!==WITH||!r||!r.ok)return;const ids=r.msgs.map(m=>m.id).join(',');if(ids===lastIds)return;lastIds=ids;
+  const L=$('list'),bottom=L.scrollHeight-L.scrollTop-L.clientHeight<60;L.innerHTML=r.msgs.length?r.msgs.map(msgH).join(''):'<div class="mut" style="text-align:center;margin:auto">Dis bonjour à '+esc(w)+' 👋</div>';if(bottom||true)L.scrollTop=L.scrollHeight}catch(_){}}
+async function send(b){if(!WITH||!b)return;$('send').disabled=true;try{const r=await rpc('gp_chat_send',{p_to:WITH,p_body:b});if(!r.ok)alert(ERR[r.err]||'Erreur');else{$('txt').value='';lastIds='';await loadChat()}}catch(_){alert('Pas de connexion')}$('send').disabled=false}
+$('send').onclick=()=>send($('txt').value.trim());$('txt').onkeydown=e=>{if(e.key==='Enter')$('send').click()};
+if(!A){$('login').hidden=false}else{$('app').hidden=false;$('me').textContent='👤 '+A.p;social();setInterval(()=>{if(!document.hidden)social()},8000);setInterval(()=>{if(!document.hidden)loadChat()},3000);
+  const w=new URLSearchParams(location.search).get('with');if(w)openChat(w)}
+</script></body></html>

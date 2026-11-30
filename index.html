@@ -150,7 +150,7 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:20px}</style><st
 </style>
 <script src="cbcloud.js"></script><script src="site-sync.js"></script>
 <script src="guard.js" defer></script></head><body>
-<header><div class="lg">PIÈGE <span>INFERNAL</span> GAMES</div><input id="q" type="search" placeholder="Chercher un jeu…" autocomplete="off"><a id="adm" href="admin.html" style="display:none;margin-right:8px;background:#ff3d5a;color:#fff;padding:8px 12px;border-radius:12px;font-weight:800;text-decoration:none;font-size:14px;white-space:nowrap">🛡️ Admin</a><a id="me" href="#" role="button">👤 Se connecter</a></header>
+<header><div class="lg">PIÈGE <span>INFERNAL</span> GAMES</div><input id="q" type="search" placeholder="Chercher un jeu…" autocomplete="off"><a id="pot" href="potes.html" style="display:none;margin-right:8px;background:#4aa3ff;color:#fff;padding:8px 12px;border-radius:12px;font-weight:800;text-decoration:none;font-size:14px;white-space:nowrap;position:relative">💬 Potes<b id="potN" style="display:none;position:absolute;top:-7px;right:-7px;background:#ff3d5a;color:#fff;border-radius:10px;padding:1px 6px;font-size:11px"></b></a><a id="adm" href="admin.html" style="display:none;margin-right:8px;background:#ff3d5a;color:#fff;padding:8px 12px;border-radius:12px;font-weight:800;text-decoration:none;font-size:14px;white-space:nowrap">🛡️ Admin</a><a id="me" href="#" role="button">👤 Se connecter</a></header>
 <div class="tabs" id="tabs"><button class="on" data-c="">Tous</button><button data-c="aventure">Aventure</button><button data-c="arcade">Arcade</button><button data-c="reflexion">Réflexion</button></div>
 <main>
 <div class="hero"><a class="big im" href="gta.html" style="background-image:url(img/gta.webp)"><span class="tag">🔥 POPULAIRE</span><span class="em">🚓</span><h2>Ville Folle 3D</h2><p>Ville ouverte : voitures, police, braquages, casino, multijoueur</p></a>
@@ -192,7 +192,9 @@ function draw(){gr.innerHTML='';let n=0;J.forEach(j=>{if(cat&&j[3]!=cat)return;i
 document.getElementById('q').oninput=e=>{txt=e.target.value.trim().toLowerCase();draw()};
 document.getElementById('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;[...e.currentTarget.children].forEach(x=>x.classList.toggle('on',x===b));draw()};
 accInit();
-function accInit(){const a=SITE.acct(),me=document.getElementById('me');me.textContent=a?'👤 '+a.p:'👤 Se connecter';me.classList.toggle('on',!!a);document.getElementById('adm').style.display=a&&String(a.p).toLowerCase()==='bigboss'?'inline-block':'none'}
+async function potCheck(){const a=SITE.acct(),b=document.getElementById('potN');if(!a||!b)return;try{const r=await(await fetch('https://sbnkndyvmhmfyijilmqd.supabase.co/rest/v1/rpc/gp_social',{method:'POST',headers:{apikey:'sb_publishable_aXvh-KEaBdyCWFpHaWI0IQ_g2rKlVAd','Content-Type':'application/json'},body:JSON.stringify({p_pseudo:a.p,p_pin:a.pin})})).json();if(!r||!r.ok)return;const n=(r.friends||[]).reduce((s,f)=>s+(f.u|0),0)+(r.incoming||[]).length;b.textContent=n;b.style.display=n?'block':'none'}catch(e){}}
+setInterval(()=>{if(!document.hidden)potCheck()},30000);
+function accInit(){const a=SITE.acct(),me=document.getElementById('me');document.getElementById('pot').style.display=a?'inline-block':'none';if(a)potCheck();me.textContent=a?'👤 '+a.p:'👤 Se connecter';me.classList.toggle('on',!!a);document.getElementById('adm').style.display=a&&String(a.p).toLowerCase()==='bigboss'?'inline-block':'none'}
 function accShow(){const a=SITE.acct(),$=id=>document.getElementById(id);$('accOut').style.display=a?'none':'flex';$('accIn').style.display=a?'flex':'none';if(a)$('accName').textContent=a.p;$('accMsg').textContent='';$('accMsg2').textContent='';$('acc').classList.add('on')}
 function amsg(id,t,ok){const e=document.getElementById(id);e.textContent=t;e.className=ok?'ok':'bad'}
 document.getElementById('me').onclick=e=>{e.preventDefault();accShow()};
