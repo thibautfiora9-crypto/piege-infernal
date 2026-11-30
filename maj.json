@@ -1,5 +1,15 @@
 {
   "next": "dimanche 6 décembre au soir",
   "status": {},
-  "updates": []
+  "updates": [
+    {
+      "t": "2026-11-30T15:00:00Z",
+      "title": "Version 1.1.0",
+      "items": [
+        "La version du jeu est écrite en bas de l'écran de Ville Folle 3D.",
+        "Quand une nouvelle version sort, le jeu demande de faire la mise à jour avant de jouer.",
+        "Plus de mode libre : on choisit entre Histoire et Multijoueur."
+      ]
+    }
+  ]
 }
