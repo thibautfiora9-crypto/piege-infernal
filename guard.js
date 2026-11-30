@@ -17,12 +17,23 @@
     ['keydown','keyup','mousedown','touchstart','pointerdown','click'].forEach(function(ev){addEventListener(ev,function(e){if(!d.contains(e.target)){e.stopImmediatePropagation();e.preventDefault()}},true)})}
   var cached=null;try{cached=JSON.parse(get('pi-ban')||'null')}catch(e){}
   if(cached&&(!cached.until||new Date(cached.until)>new Date()))document.readyState==='loading'?addEventListener('DOMContentLoaded',function(){banScreen(cached)}):banScreen(cached);
-  if(location.hostname==='localhost'||location.hostname==='127.0.0.1')return; // pas de statistiques en test local
-  fetch(URL+'/rest/v1/rpc/site_hello',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({p_did:did,p_pseudo:acct&&acct.p||null,p_page:page,p_ua:dev})})
+  var LOCAL=location.hostname==='localhost'||location.hostname==='127.0.0.1'; // pas de statistiques en test local
+  if(!LOCAL)fetch(URL+'/rest/v1/rpc/site_hello',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({p_did:did,p_pseudo:acct&&acct.p||null,p_page:page,p_ua:dev})})
     .then(function(r){return r.json()}).then(function(r){if(!r||!r.ok)return;if(r.banned){set('pi-ban',JSON.stringify({reason:r.reason,until:r.until}));banScreen(r)}else if(cached){try{localStorage.removeItem('pi-ban')}catch(e){};var o=document.getElementById('pi-ban');if(o)location.reload()}}).catch(function(){});
   // présence : un battement toutes les 30 s tant que la page est visible (pour « qui est en ligne » et le statut des potes)
   var sid='';for(var j=0;j<14;j++)sid+='abcdefghijkmnpqrstuvwxyz23456789'[Math.floor(Math.random()*32)];
-  function ping(){if(document.visibilityState&&document.visibilityState!=='visible')return;var a=null;try{a=JSON.parse(get('piege-cu')||'null')}catch(e){}
+  function ping(){if(LOCAL)return;if(document.visibilityState&&document.visibilityState!=='visible')return;var a=null;try{a=JSON.parse(get('piege-cu')||'null')}catch(e){}
     fetch(URL+'/rest/v1/rpc/site_ping',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({p_sid:sid,p_did:did,p_pseudo:a&&a.p||null,p_page:page,p_ua:dev}),keepalive:true}).catch(function(){})}
-  ping();setInterval(ping,30000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')ping()});
+  ping();setInterval(ping,30000);
+  // alertes « nouveau message » / « demande de pote » sur toutes les pages (sauf la page potes elle-même)
+  var seenU=null;function toast(t,go){var d=document.createElement('div');d.style.cssText='position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);z-index:2147483646;background:#18152ef2;color:#fff;border:2px solid #4aa3ff;border-radius:16px;padding:12px 18px;font:700 15px -apple-system,system-ui,sans-serif;box-shadow:0 8px 30px #0008;max-width:88vw;cursor:pointer;transition:opacity .4s';d.textContent=t;
+    d.onclick=function(){d.remove();go()};document.body.appendChild(d);setTimeout(function(){d.style.opacity='0'},6000);setTimeout(function(){d.remove()},6500);
+    try{var A=window.AudioContext||window.webkitAudioContext,c=new A(),o=c.createOscillator(),gn=c.createGain();o.frequency.value=880;gn.gain.value=.06;o.connect(gn);gn.connect(c.destination);o.start();o.frequency.setValueAtTime(1320,c.currentTime+.09);o.stop(c.currentTime+.2)}catch(e){}
+    try{if(document.hidden&&window.Notification&&Notification.permission==='granted')new Notification('Piège Infernal Games',{body:t,icon:'icon-192.png'})}catch(e){}}
+  function social(){if(page==='potes'||document.hidden)return;var a=null;try{a=JSON.parse(get('piege-cu')||'null')}catch(e){}if(!a||!a.p||!a.pin)return;
+    fetch(URL+'/rest/v1/rpc/gp_social',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({p_pseudo:a.p,p_pin:a.pin})}).then(function(r){return r.json()}).then(function(r){if(!r||!r.ok)return;
+      var cur={};(r.friends||[]).forEach(function(f){cur['m:'+f.n]=f.u|0;if(seenU&&(f.u|0)>(seenU['m:'+f.n]|0))toast('💬 '+f.n+' : '+(f.lm||'nouveau message'),function(){open(f.n)})});
+      (r.incoming||[]).forEach(function(n){cur['r:'+n]=1;if(seenU&&!seenU['r:'+n])toast('📩 '+n+' veut être ton pote',function(){open()})});seenU=cur}).catch(function(){})}
+  function open(w){if(typeof window.potesOpen==='function'){window.potesOpen(w);return}location.href='potes.html'+(w?'?with='+encodeURIComponent(w):'')}
+  setTimeout(social,2500);setInterval(social,20000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')ping()});
 })();

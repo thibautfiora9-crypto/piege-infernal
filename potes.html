@@ -34,6 +34,7 @@ input{font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:2p
 <div id="login" class="card" hidden><div style="font-size:48px">🔒</div><h1 style="margin:6px 0">Connecte-toi d’abord</h1><p class="mut">Pour écrire à tes potes, il faut un compte (pseudo + code PIN). Connecte-toi sur l’accueil avec le bouton « 👤 Se connecter », puis reviens ici.</p><a class="btn" style="background:var(--ac);color:#1a0d00" href="index.html" target="_top">Aller à l’accueil</a></div>
 <main id="app" hidden>
  <div id="side">
+  <div class="card" id="notC" style="margin-bottom:14px;border-color:#4aa3ff66"><h2>🔔 Notifications</h2><div class="mut" id="notT">…</div><button class="p" id="notB" style="margin-top:10px" hidden>🔔 Activer les notifications</button></div>
   <div class="card"><h2>➕ Ajouter un pote</h2><div class="row"><input id="add" maxlength="20" placeholder="Son pseudo" autocomplete="off" spellcheck="false"><button class="p" id="addB">Ajouter</button></div><div class="msg" id="addM"></div></div>
   <div class="card" id="reqC" style="margin-top:14px" hidden><h2>📩 Demandes reçues</h2><div id="req"></div></div>
   <div class="card" style="margin-top:14px"><h2>👥 Mes potes <span id="nOn" class="mut"></span></h2><div id="frs"><div class="mut">Chargement…</div></div><div id="outC" class="mut" style="margin-top:8px"></div></div>
@@ -46,6 +47,7 @@ input{font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:2p
    <div class="row"><input id="txt" maxlength="300" placeholder="Écris un message… (jamais d’infos perso !)" autocomplete="off"><button class="p" id="send">Envoyer</button></div>
   </div></div>
 </main>
+<link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="icon-192.png">
 <script src="guard.js"></script>
 <script>
 'use strict';
@@ -82,6 +84,20 @@ async function loadChat(){if(!WITH)return;const w=WITH;try{const r=await rpc('gp
   const L=$('list'),bottom=L.scrollHeight-L.scrollTop-L.clientHeight<60;L.innerHTML=r.msgs.length?r.msgs.map(msgH).join(''):'<div class="mut" style="text-align:center;margin:auto">Dis bonjour à '+esc(w)+' 👋</div>';if(bottom||true)L.scrollTop=L.scrollHeight}catch(_){}}
 async function send(b){if(!WITH||!b)return;$('send').disabled=true;try{const r=await rpc('gp_chat_send',{p_to:WITH,p_body:b});if(!r.ok)alert(ERR[r.err]||'Erreur');else{$('txt').value='';lastIds='';await loadChat()}}catch(_){alert('Pas de connexion')}$('send').disabled=false}
 $('send').onclick=()=>send($('txt').value.trim());$('txt').onkeydown=e=>{if(e.key==='Enter')$('send').click()};
+// ----- notifications push (même système que Piège Infernal) -----
+const VAPID_PUB='BJA-qnefKjgWoPdZfqREW_psX52Z9hgxC8rJYQOI8wNceS9j2apibw25N1g786rGJUPvGYH78ALjWMqmXVWO60E';
+const b64u=s=>{const p='='.repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0))};
+const pushOk=()=>'serviceWorker' in navigator&&'PushManager' in window&&!!window.Notification;
+const isApp=()=>navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+const apple=/iPad|iPhone|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+let pushOn=false;try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+async function pushEnable(){const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(VAPID_PUB)});const r=await rpc('gp_push_sub',{p_sub:sub.toJSON()});pushOn=!!(r&&r.ok)}
+function notUi(){const b=$('notB'),t=$('notT');
+  if(!pushOk()){b.hidden=true;t.innerHTML=apple&&!isApp()?'<b>Sur iPad / iPhone</b>, Apple autorise les notifications seulement si le site est installé :<br>1. Dans Safari, touche le bouton <b>Partager</b> (carré avec une flèche ↑)<br>2. Choisis <b>« Sur l’écran d’accueil »</b> puis <b>Ajouter</b><br>3. Ouvre le site depuis la nouvelle icône, reviens ici et touche « Activer »<br><small>(il faut iPadOS 16.4 ou plus récent)</small>':'Notifications indisponibles sur ce navigateur : tu verras quand même une alerte dès que t’es sur le site.';return}
+  const g=Notification.permission==='granted';b.hidden=g&&pushOn;
+  t.textContent=g&&pushOn?'✅ Activées : tu es prévenu des messages et des demandes de potes, même site fermé.':Notification.permission==='denied'?'Notifications bloquées : autorise-les dans les Réglages de ton appareil pour ce site.':'Active-les pour être prévenu quand un pote t’écrit, même quand le site est fermé.'}
+$('notB').onclick=async()=>{try{const p=await Notification.requestPermission();if(p==='granted')await pushEnable()}catch(e){alert('Activation impossible, réessaie.')}notUi()};
+if(A){notUi();(async()=>{try{if(pushOk()&&Notification.permission==='granted'){await pushEnable();notUi()}}catch(e){}})()}
 if(!A){$('login').hidden=false}else{$('app').hidden=false;$('me').textContent='👤 '+A.p;social();setInterval(()=>{if(!document.hidden)social()},8000);setInterval(()=>{if(!document.hidden)loadChat()},3000);
   const w=new URLSearchParams(location.search).get('with');if(w)openChat(w)}
 </script></body></html>
