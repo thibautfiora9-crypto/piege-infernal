@@ -1,5 +1,18 @@
 {
   "info": "Demandes de BIGBOSS (le propriétaire du site). Elles sont traitées en priorité à la mise à jour du dimanche soir. Les demandes faites sont déplacées dans « faites ».",
-  "demandes": [],
+  "demandes": [
+    {
+      "date": "2026-11-30",
+      "texte": "Ville Folle 3D : afficher en bas de l'écran du jeu le numéro de version (ex. « v1.0 · 30/11/2026 »)."
+    },
+    {
+      "date": "2026-11-30",
+      "texte": "Ville Folle 3D : si une nouvelle mise à jour est disponible (version en ligne plus récente que celle chargée), bloquer le jeu avec un écran « Nouvelle mise à jour disponible » et un bouton pour recharger avant de pouvoir jouer (vérifier aussi pendant la partie, par exemple toutes les quelques minutes, avec un fichier version.json)."
+    },
+    {
+      "date": "2026-11-30",
+      "texte": "Ville Folle 3D : enlever le mode libre de l'écran titre. Il ne reste que deux choix : Multijoueur ou Histoire."
+    }
+  ],
   "faites": []
 }
