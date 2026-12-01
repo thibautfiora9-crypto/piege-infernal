@@ -1,6 +1,6 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Boîte à idées · Piège Infernal Games</title><meta name="theme-color" content="#14122b">
-<meta name="description" content="Propose tes idées pour améliorer les jeux de Piège Infernal Games, vote pour les meilleures : une mise à jour sort chaque soir.">
+<meta name="description" content="Propose tes idées pour améliorer les jeux de Piège Infernal Games, vote pour les meilleures : deux mises à jour sortent chaque jour (vers 8 h et 11 h 30).">
 <style>
 :root{--bg:#0c0a1a;--card:#18152e;--card2:#211d3d;--ac:#ffb703;--tx:#fff;--mu:#a7a3c4;--ok:#39d98a;--line:#ffffff14}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
@@ -26,13 +26,13 @@ textarea{min-height:96px;resize:vertical}
 </style></head><body>
 <header><a class="btn" href="index.html" target="_top" id="back">← Jeux</a><b>💡 BOÎTE À <span>IDÉES</span></b><span class="sp"></span></header>
 <main>
- <div class="card hero"><h1>Tes idées font le jeu 🎮</h1><p>Propose une amélioration, vote pour celles des autres. <b>Chaque soir</b>, les idées sont étudiées (le pour et le contre) et une <b>mise à jour</b> sort avec les meilleures. Prochaine mise à jour : <b id="next">ce soir</b>.</p></div>
+ <div class="card hero"><h1>Tes idées font le jeu 🎮</h1><p>Propose une amélioration, vote pour celles des autres. <b>Deux fois par jour (vers 8 h et 11 h 30)</b>, les idées sont étudiées (le pour et le contre) et une <b>mise à jour</b> sort avec les meilleures. Prochaine mise à jour : <b id="next">bientôt</b>.</p></div>
  <div class="card"><h2>✍️ Proposer une idée</h2>
   <select id="game"><option>Ville Folle 3D</option><option>Piège Infernal</option><option>Opération Zéro</option><option>Un autre jeu du site</option><option>Le site</option><option>Un nouveau jeu</option></select>
   <textarea id="body" maxlength="400" placeholder="Décris ton idée en quelques phrases… (pas d’insultes, pas d’infos perso)"></textarea>
   <div class="row"><button class="p" id="send">💡 Envoyer mon idée</button><span class="mut" id="cnt">0 / 400</span></div><div class="mut" style="margin-top:6px">🔒 Les autres joueurs ne voient pas qui a écrit l’idée. Seul l’admin du site voit ton pseudo, pour la modération.</div><div class="msg" id="msg"></div></div>
  <div class="card"><h2>🗳️ Les idées</h2><div class="tabs" id="tabs"><button data-f="top" class="on">🔥 Populaires</button><button data-f="new">🆕 Nouvelles</button><button data-f="prevu">🛠️ Prévues</button><button data-f="fait">✅ Faites</button><button data-f="refuse">❌ Pas retenues</button></div><div id="list"><div class="mut">Chargement…</div></div></div>
- <div class="card"><h2>📰 Les mises à jour du soir</h2><div id="upds"><div class="mut">Chargement…</div></div></div>
+ <div class="card"><h2>📰 Les dernières mises à jour</h2><div id="upds"><div class="mut">Chargement…</div></div></div>
 </main>
 <script src="guard.js"></script>
 <script>
@@ -51,12 +51,12 @@ async function load(){try{MAJ=await (await fetch('maj.json?'+Date.now())).json()
   for(const i of IDEAS){const o=MAJ.status&&MAJ.status[i.id];if(o){if(o.s)i.s=o.s;if(o.n)i.n=o.n}}draw();drawUpd()}
 function draw(){let L=IDEAS.slice();if(F==='top')L=L.filter(i=>i.s==='new'||i.s==='prevu').sort((a,b)=>b.v-a.v||new Date(b.t)-new Date(a.t));else if(F==='new')L=L.filter(i=>i.s==='new').sort((a,b)=>new Date(b.t)-new Date(a.t));else L=L.filter(i=>i.s===F);
   $('list').innerHTML=L.length?L.map(i=>{const st=ST[i.s]||ST.new;return'<div class="idea"><div class="vote"><button data-v="'+i.id+'" class="'+(i.me?'on':'')+'" title="Je veux ça !">👍</button><b>'+(i.v|0)+'</b></div><div class="tx"><p>'+esc(i.b)+'</p><div class="meta"><span class="tag '+st[1]+'">'+st[0]+'</span><span>🎮 '+esc(i.g||'?')+'</span><span>'+new Date(i.t).toLocaleDateString('fr-FR')+'</span></div>'+(i.n?'<div class="note">💬 '+esc(i.n)+'</div>':'')+'</div></div>'}).join(''):'<div class="mut">Rien ici pour l’instant.'+(F==='top'||F==='new'?' Sois le premier à proposer une idée ! 👆':'')+'</div>'}
-function drawUpd(){const U=(MAJ.updates||[]).slice().sort((a,b)=>new Date(b.t)-new Date(a.t));$('upds').innerHTML=U.length?U.slice(0,10).map(u=>'<div class="upd"><b>'+esc(u.title||'Mise à jour')+'</b><span class="mut">'+new Date(u.t).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})+'</span><ul>'+(u.items||[]).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>').join(''):'<div class="mut">La prochaine mise à jour arrive ce soir. Propose tes idées d’ici là !</div>'}
+function drawUpd(){const U=(MAJ.updates||[]).slice().sort((a,b)=>new Date(b.t)-new Date(a.t));$('upds').innerHTML=U.length?U.slice(0,10).map(u=>'<div class="upd"><b>'+esc(u.title||'Mise à jour')+'</b><span class="mut">'+new Date(u.t).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})+'</span><ul>'+(u.items||[]).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>').join(''):'<div class="mut">La prochaine mise à jour arrive bientôt. Propose tes idées d’ici là !</div>'}
 $('tabs').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;F=b.dataset.f;for(const x of $('tabs').children)x.classList.toggle('on',x===b);draw()};
 $('list').onclick=async e=>{const b=e.target.closest('[data-v]');if(!b)return;b.disabled=true;try{const r=await rpc('idea_vote',{p_did:did,p_id:+b.dataset.v});if(r&&r.ok){const i=IDEAS.find(q=>q.id==b.dataset.v);if(i){i.me=r.on;i.v=Math.max(0,(i.v|0)+(r.on?1:-1))}draw()}}catch(_){b.disabled=false}};
 $('body').oninput=()=>{$('cnt').textContent=$('body').value.length+' / 400'};
 const ERR={len:'Ton idée doit faire entre 8 et 400 caractères',slow:'Tu as déjà envoyé 5 idées aujourd’hui, reviens demain 😉',ban:'Tu ne peux pas envoyer d’idées',did:'Erreur, recharge la page'};
 $('send').onclick=async()=>{const b=$('body').value.trim();if(b.length<8){$('msg').textContent=ERR.len;return}if(BAD.test(b)){$('msg').textContent='Pas d’insultes s’il te plaît 🙏';return}
-  $('send').disabled=true;$('msg').textContent='Envoi…';try{const r=await rpc('idea_add',{p_did:did,p_pseudo:A&&A.p||null,p_game:$('game').value,p_body:b});if(r&&r.ok){$('msg').textContent='✅ Merci ! Ton idée est dans la boîte, elle sera étudiée ce soir.';$('body').value='';$('cnt').textContent='0 / 400';F='new';for(const x of $('tabs').children)x.classList.toggle('on',x.dataset.f==='new');await load()}else $('msg').textContent=ERR[r&&r.err]||'Erreur'}catch(_){$('msg').textContent='Le serveur ne répond pas, réessaie plus tard.'}$('send').disabled=false};
+  $('send').disabled=true;$('msg').textContent='Envoi…';try{const r=await rpc('idea_add',{p_did:did,p_pseudo:A&&A.p||null,p_game:$('game').value,p_body:b});if(r&&r.ok){$('msg').textContent='✅ Merci ! Ton idée est dans la boîte, elle sera étudiée à la prochaine mise à jour.';$('body').value='';$('cnt').textContent='0 / 400';F='new';for(const x of $('tabs').children)x.classList.toggle('on',x.dataset.f==='new');await load()}else $('msg').textContent=ERR[r&&r.err]||'Erreur'}catch(_){$('msg').textContent='Le serveur ne répond pas, réessaie plus tard.'}$('send').disabled=false};
 load();
 </script></body></html>
