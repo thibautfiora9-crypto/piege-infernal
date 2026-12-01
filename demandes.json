@@ -1,6 +1,19 @@
 {
   "info": "Demandes de BIGBOSS (le propriétaire du site). Elles sont traitées en priorité à la mise à jour de chaque soir. Les demandes faites sont déplacées dans « faites ».",
-  "demandes": [],
+  "demandes": [
+    {
+      "date": "2026-12-01",
+      "texte": "Ville Folle 3D : le casse de l'Île du Cartel est trop facile, le rendre nettement plus dur (plus de gardes et mieux armés, renforts qui arrivent en bateau pendant le vol, alarme, et/ou délai pour s'enfuir), tout en restant faisable ; garder une récompense en rapport."
+    },
+    {
+      "date": "2026-12-01",
+      "texte": "Ville Folle 3D — BUG : BIGBOSS n'arrive pas à faire apparaître son avion de chasse (jet acheté) depuis le téléphone (Mes voitures → faire venir). Reproduire, trouver la cause et corriger (le jet doit apparaître à l'aéroport militaire, prêt à décoller, et le joueur doit pouvoir y aller facilement : GPS réglé dessus)."
+    },
+    {
+      "date": "2026-12-01",
+      "texte": "Ville Folle 3D — BUG : impossible de viser les hélicoptères de police avec les armes à pied (pistolet, mitraillette, fusil…) : l'aide à la visée et le réticule doivent pouvoir prendre les hélicos pour cible, et les tirs doivent les toucher et les abîmer."
+    }
+  ],
   "faites": [
     {
       "date": "2026-11-30",
