@@ -3,6 +3,16 @@
   "status": {},
   "updates": [
     {
+      "t": "2026-12-01T14:30:00Z",
+      "title": "Version 1.1.8",
+      "items": [
+        "Banque : si tu entres avec une arme sortie, les caissiers lèvent les mains et paniquent. Tu peux maintenant les toucher, mais tuer un caissier déclenche l'alarme et la police.",
+        "Commissariat : les policiers t'ordonnent de ranger ton arme. Si tu la gardes, si tu les vises ou si tu tires, ils ouvrent le feu et tu es recherché.",
+        "Les PNJ de la banque et du commissariat peuvent être blessés et tués (armes et poings). Ils reviennent quand tu t'éloignes.",
+        "Les enfants n'appellent plus la police."
+      ]
+    },
+    {
       "t": "2026-12-01T13:30:00Z",
       "title": "Version 1.1.7",
       "items": [
