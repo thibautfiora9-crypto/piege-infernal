@@ -162,10 +162,12 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:20px}</style><st
 <h3>Tous les jeux</h3><div class="grid" id="gr"></div><div class="none" id="no">Aucun jeu trouvé 🤷</div>
 </main>
 <div class="mod" id="acc"><div class="mbox"><button id="accX">✕</button><h2>👤 Mon compte</h2>
+ <div id="accGate" style="display:none;background:linear-gradient(135deg,#ff3d5a33,#ffb70333);border:1px solid #ffb70388;border-radius:12px;padding:10px 12px;margin-bottom:10px"><b style="font-size:17px">🔒 Crée ton compte pour jouer</b><br><small>C’est gratuit et ça prend 10 secondes : choisis un pseudo et un code PIN. Ta progression sera sauvegardée sur tous tes appareils.</small></div>
  <div id="accOut" style="display:flex;flex-direction:column;gap:12px"><p>Un seul compte pour <b>tous les jeux</b> : ta progression et tes records sont sauvegardés en ligne et te suivent sur tous tes appareils (iPad, téléphone, ordi).</p>
   <input id="accP" placeholder="Pseudo" maxlength="16" autocomplete="username" autocapitalize="off" spellcheck="false"><input id="accPin" placeholder="Code PIN (4 à 12 chiffres)" inputmode="numeric" type="password" maxlength="12" autocomplete="current-password">
   <div class="row"><button id="accLogin">Se connecter</button><button id="accReg" class="g">Créer un compte</button></div><small id="accMsg"></small>
-  <p style="font-size:12px">⚠️ Ne mets jamais ton vrai nom, et ne donne ton PIN à personne.</p></div>
+  <p style="font-size:12px">⚠️ Ne mets jamais ton vrai nom, et ne donne ton PIN à personne.</p>
+  <a href="#" id="accGuest" style="display:none;font-size:12px;opacity:.6;text-align:center;color:inherit">Jouer quand même sans compte (rien ne sera sauvegardé)</a></div>
  <div id="accIn" style="display:none;flex-direction:column;gap:12px"><p>Connecté en tant que <b id="accName"></b></p><p>Sauvegardé en ligne avec ce compte :</p>
   <ul><li>🚓 Ville Folle 3D (argent, armes, voitures, histoire…)</li><li>⛏️ Cubia (tes mondes)</li><li>🔥 Piège Infernal (niveaux, étoiles)</li><li>🎮 Tous les jeux d'arcade (records, skins)</li></ul>
   <div class="row"><button id="accSync">🔄 Synchroniser</button><button id="accLogout" class="g">Se déconnecter</button></div><small id="accMsg2"></small></div>
@@ -208,9 +210,15 @@ accInit();
 async function potCheck(){const a=SITE.acct(),b=document.getElementById('potN');if(!a||!b)return;try{const r=await(await fetch('https://sbnkndyvmhmfyijilmqd.supabase.co/rest/v1/rpc/gp_social',{method:'POST',headers:{apikey:'sb_publishable_aXvh-KEaBdyCWFpHaWI0IQ_g2rKlVAd','Content-Type':'application/json'},body:JSON.stringify({p_pseudo:a.p,p_pin:a.pin})})).json();if(!r||!r.ok)return;const n=(r.friends||[]).reduce((s,f)=>s+(f.u|0),0)+(r.incoming||[]).length;b.textContent=n;b.style.display=n?'block':'none'}catch(e){}}
 setInterval(()=>{if(!document.hidden)potCheck()},30000);
 function accInit(){const a=SITE.acct(),me=document.getElementById('me');document.getElementById('pot').style.display=a?'inline-block':'none';if(a)potCheck();me.textContent=a?'👤 '+a.p:'👤 Se connecter';me.classList.toggle('on',!!a);document.getElementById('adm').style.display=a&&String(a.p).toLowerCase()==='bigboss'?'inline-block':'none'}
-function accShow(){const a=SITE.acct(),$=id=>document.getElementById(id);$('accOut').style.display=a?'none':'flex';$('accIn').style.display=a?'flex':'none';if(a)$('accName').textContent=a.p;$('accMsg').textContent='';$('accMsg2').textContent='';$('acc').classList.add('on')}
+function accShow(){const a=SITE.acct(),$=id=>document.getElementById(id);$('accOut').style.display=a?'none':'flex';$('accIn').style.display=a?'flex':'none';if(a)$('accName').textContent=a.p;$('accMsg').textContent='';$('accMsg2').textContent='';$('accGate').style.display=GATE&&!a?'block':'none';$('accGuest').style.display=GATE&&!a?'block':'none';$('acc').classList.add('on')}
 function amsg(id,t,ok){const e=document.getElementById(id);e.textContent=t;e.className=ok?'ok':'bad'}
-document.getElementById('me').onclick=e=>{e.preventDefault();accShow()};
+document.getElementById('me').onclick=e=>{e.preventDefault();GATE=null;accShow()};
+// compte quasi obligatoire : sans compte, cliquer sur un jeu ouvre d'abord la création de compte
+let GATE=null;const guestOK=()=>{try{return sessionStorage.getItem('pi-guest')==='1'}catch(e){return false}};
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||!a.closest('.hero,#gr'))return;const h=a.getAttribute('href');if(!/\.html($|[?#])/.test(h))return;
+  if(SITE.acct()||guestOK())return;e.preventDefault();GATE=h;accShow()},true);
+document.getElementById('accGuest').onclick=e=>{e.preventDefault();try{sessionStorage.setItem('pi-guest','1')}catch(_){}if(GATE)location.href=GATE};
+if(location.hash==='#compte')setTimeout(accShow,50);
 document.getElementById('accX').onclick=()=>document.getElementById('acc').classList.remove('on');
 document.getElementById('acc').onclick=e=>{if(e.target.id==='acc')e.currentTarget.classList.remove('on')};
 async function accGo(reg){const p=document.getElementById('accP').value.trim(),pin=document.getElementById('accPin').value.trim();
@@ -218,7 +226,7 @@ async function accGo(reg){const p=document.getElementById('accP').value.trim(),p
   amsg('accMsg','Connexion…',true);
   try{const r=reg?await CB.register(p,pin):await CB.login(p,pin);
     if(!r.ok)return amsg('accMsg',reg?(r.err==='taken'||r.err==='exists'?'Ce pseudo est déjà pris.':'Impossible de créer le compte.'):'Pseudo ou PIN incorrect.');
-    amsg('accMsg','Connecté ! Récupération de ta progression…',true);const st=await SITE.sync();accInit();accShow();amsg('accMsg2',st==='ok'?'✅ Progression synchronisée':'⚠️ Connecté, mais la synchro a échoué (réseau ?)',st==='ok')}
+    amsg('accMsg','Connecté ! Récupération de ta progression…',true);const st=await SITE.sync();accInit();accShow();amsg('accMsg2',st==='ok'?'✅ Progression synchronisée':'⚠️ Connecté, mais la synchro a échoué (réseau ?)',st==='ok');if(GATE){const g=GATE;GATE=null;setTimeout(()=>location.href=g,700)}}
   catch(e){amsg('accMsg','Impossible de joindre le serveur.')}}
 document.getElementById('accLogin').onclick=()=>accGo(false);document.getElementById('accReg').onclick=()=>accGo(true);
 document.getElementById('accPin').addEventListener('keydown',e=>{if(e.key==='Enter')accGo(false)});

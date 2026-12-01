@@ -1,7 +1,18 @@
 {
-  "next": "aujourd’hui vers 11 h 30",
+  "next": "demain vers 8 h",
   "status": {},
   "updates": [
+    {
+      "t": "2026-12-01T15:30:00Z",
+      "title": "Version 1.1.9",
+      "items": [
+        "Militaires beaucoup plus agressifs : ils tirent plus vite, de plus loin et plus fort, courent plus vite et sont plus résistants. Ils ouvrent le feu direct si tu entres sur la base en étant recherché, si tu vises un soldat ou si tu tires sur la base.",
+        "Casino : le poker devient un vrai Texas Hold'em contre 3 joueurs (2 cartes privées, flop, turn, river, parole, mise, suivre ou se coucher).",
+        "Correctif : plus de feux tricolores plantés dans l'eau, et la mer ne passe plus sous les hangars de l'aéroport militaire.",
+        "Il faut maintenant un compte pour jouer (gratuit : pseudo + code PIN). Ta progression est sauvegardée sur tous tes appareils.",
+        "Les bonnes idées des joueurs sont faites dès la mise à jour suivante au lieu d'être reportées."
+      ]
+    },
     {
       "t": "2026-12-01T14:30:00Z",
       "title": "Version 1.1.8",
