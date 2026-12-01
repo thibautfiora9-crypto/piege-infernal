@@ -1,11 +1,6 @@
 {
   "info": "Demandes de BIGBOSS (le propriétaire du site). Elles sont traitées en priorité à la mise à jour de chaque soir. Les demandes faites sont déplacées dans « faites ».",
-  "demandes": [
-    {
-      "date": "2026-12-01",
-      "texte": "Ville Folle 3D : dédicace à « samsam », le premier joueur à avoir atteint 1 million de dollars. Créer un véhicule ultra puissant à son nom (par exemple « La Samsam », une supercar très rapide et très résistante, à acheter cher chez le concessionnaire, avec une petite description qui rend hommage au premier millionnaire). Garder le jeu équilibré (prix élevé), et la tester avec le test de non-régression."
-    }
-  ],
+  "demandes": [],
   "faites": [
     {
       "date": "2026-11-30",
@@ -21,6 +16,11 @@
       "date": "2026-11-30",
       "texte": "Ville Folle 3D : enlever le mode libre de l'écran titre. Il ne reste que deux choix : Multijoueur ou Histoire.",
       "resultat": "Fait tout de suite (version 1.1.0)."
+    },
+    {
+      "date": "2026-12-01",
+      "texte": "Ville Folle 3D : dédicace à « samsam », le premier joueur à avoir atteint 1 million de dollars. Créer un véhicule ultra puissant à son nom (par exemple « La Samsam », une supercar très rapide et très résistante, à acheter cher chez le concessionnaire, avec une petite description qui rend hommage au premier millionnaire). Garder le jeu équilibré (prix élevé), et la tester avec le test de non-régression.",
+      "resultat": "Fait tout de suite : La Samsam 👑, supercar à 2 500 000 $ (version 1.1.5)."
     }
   ]
 }
