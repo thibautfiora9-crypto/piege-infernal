@@ -1,15 +1,6 @@
 {
   "info": "Demandes de BIGBOSS (le propriétaire du site). Elles sont traitées en priorité à la mise à jour de chaque soir. Les demandes faites sont déplacées dans « faites ».",
-  "demandes": [
-    {
-      "date": "2026-12-01",
-      "texte": "Ville Folle 3D : ajouter des animations quand on tire (recul de l'arme et des bras, flash plus visible, douilles éjectées, petit tremblement de caméra selon l'arme, animation de rechargement), sans faire ramer l'iPad."
-    },
-    {
-      "date": "2026-12-01",
-      "texte": "Page d'accueil (index.html) : les boutons « 💬 Potes » et « 🛡️ Admin » sont trop en haut et difficiles à toucher sur iPad. Les descendre (par exemple sur une deuxième ligne sous la barre du haut, ou dans une barre de boutons bien visible sous l'en-tête), avec des zones de clic plus grandes."
-    }
-  ],
+  "demandes": [],
   "faites": [
     {
       "date": "2026-11-30",
@@ -45,6 +36,16 @@
       "date": "2026-12-01",
       "texte": "Ville Folle 3D — BUG : impossible de viser les hélicoptères de police avec les armes à pied (pistolet, mitraillette, fusil…) : l'aide à la visée et le réticule doivent pouvoir prendre les hélicos pour cible, et les tirs doivent les toucher et les abîmer.",
       "resultat": "Fait tout de suite (version 1.1.6)."
+    },
+    {
+      "date": "2026-12-01",
+      "texte": "Ville Folle 3D : ajouter des animations quand on tire (recul de l'arme et des bras, flash plus visible, douilles éjectées, petit tremblement de caméra selon l'arme, animation de rechargement), sans faire ramer l'iPad.",
+      "resultat": "Fait tout de suite (version 1.1.7)."
+    },
+    {
+      "date": "2026-12-01",
+      "texte": "Page d'accueil (index.html) : les boutons « 💬 Potes » et « 🛡️ Admin » sont trop en haut et difficiles à toucher sur iPad. Les descendre (par exemple sur une deuxième ligne sous la barre du haut, ou dans une barre de boutons bien visible sous l'en-tête), avec des zones de clic plus grandes.",
+      "resultat": "Fait tout de suite (version 1.1.7)."
     }
   ]
 }

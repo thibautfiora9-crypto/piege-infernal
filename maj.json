@@ -3,6 +3,14 @@
   "status": {},
   "updates": [
     {
+      "t": "2026-12-01T13:30:00Z",
+      "title": "Version 1.1.7",
+      "items": [
+        "Animations de tir : recul des bras et du corps, gros flash, douilles éjectées, petit tremblement de l'écran selon l'arme, mains qui s'activent pendant le rechargement.",
+        "Accueil : les boutons Idées, Potes et Admin sont plus gros et sur leur propre ligne, plus faciles à toucher sur iPad."
+      ]
+    },
+    {
       "t": "2026-12-01T12:30:00Z",
       "title": "Version 1.1.6",
       "items": [
