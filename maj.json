@@ -3,6 +3,15 @@
   "status": {},
   "updates": [
     {
+      "t": "2026-12-01T12:30:00Z",
+      "title": "Version 1.1.6",
+      "items": [
+        "Le casse de l'Île du Cartel est beaucoup plus dur : 12 tueurs plus résistants, 15 secondes pour forcer la caisse avec 2 vagues de renforts, mais 25 000 à 38 000 $ à la clé.",
+        "Correctif : quand tu fais venir ton avion de chasse, tu es emmené à côté de lui sur la piste de l'aéroport militaire.",
+        "Correctif : on peut enfin viser et toucher les hélicoptères de police avec les armes à pied, même de loin."
+      ]
+    },
+    {
       "t": "2026-12-01T10:15:00Z",
       "title": "Version 1.1.5 · La Samsam 👑",
       "items": [
