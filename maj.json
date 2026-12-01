@@ -3,6 +3,20 @@
   "status": {},
   "updates": [
     {
+      "t": "2026-12-01T17:30:00Z",
+      "title": "Version 1.1.11 · Les milliardaires",
+      "items": [
+        "Nouveau : le Jet privé (6 000 000 $), livrable partout sur la carte.",
+        "Le yacht est 2 fois plus grand : 3 ponts, jacuzzi, piscine, hélipad et une cabine plus spacieuse.",
+        "Menu Luxe : Île privée (15 000 000 $) avec villa, piscine, héliport et bar à champagne, Aura de diamant, Couronne en or et Feu d'artifice géant.",
+        "Nouveau coup : le Casse des Égouts. Infiltre-toi sans te faire voir pour voler 100 000 $. Si un garde te repère, tu perds tout !",
+        "Nouveau coup : le Casse Mythique du Volcan. Le Gardien (5 000 PV) et son armée d'élite, réservé à ceux qui ont le meilleur équipement du jeu (3 000 000 $).",
+        "Au sommet du Mont Folle : une statue en or géante de samsam, le premier millionnaire de Ville Folle 👑",
+        "Idées illimitées : plus de limite de 5 idées par jour.",
+        "Correctif : l'écran titre défile sur les petits écrans, et monter dans ton propre avion à la base militaire ne déclenche plus l'alarme."
+      ]
+    },
+    {
       "t": "2026-12-01T16:30:00Z",
       "title": "Version 1.1.10",
       "items": [
@@ -87,5 +101,6 @@
         "Plus de mode libre : on choisit entre Histoire et Multijoueur."
       ]
     }
-  ]
+  ],
+  "defauts": {}
 }
