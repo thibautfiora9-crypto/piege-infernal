@@ -3,6 +3,15 @@
   "status": {},
   "updates": [
     {
+      "t": "2026-12-02T12:30:00+01:00",
+      "title": "Version 1.1.16 · plus réaliste : portes et bouche d’égout",
+      "items": [
+        "Quand tu entres dans un bâtiment, la porte s’ouvre et ton perso avance dedans. Quand tu ressors, la porte se referme derrière toi.",
+        "Casse des égouts : une vraie bouche d’égout dans la rue. Reste dessus pour soulever la plaque, puis tu descends par le trou.",
+        "Une échelle dans les égouts, à l’entrée. En ressortant, la plaque se remet en place."
+      ]
+    },
+    {
       "t": "2026-12-02T12:00:00+01:00",
       "title": "Version 1.1.15 · révision complète des graphismes et du terrain",
       "items": [

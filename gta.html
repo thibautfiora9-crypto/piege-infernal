@@ -2183,6 +2183,8 @@ function buildLoft(){const hw=12,D=24,H=5.5,R=freeRoom(INTZ.x0+150,INTZ.z0+70,hw
 function buildSewer(){const hw=4.5,D=104,H=4.2,R=freeRoom(INTZ.x0+105,INTZ.z0+8,hw,D,H);R.label='Égouts de la ville';R.type='egout';INTS.egout=R;
   shell(R,{out:[.3,.3,.3],trim:[.2,.2,.2],roof:[.3,.3,.3],inCb:[.3,.32,.28],inCt:[.4,.42,.38],floor:[.26,.28,.25],du:1.1,dh:2.2,wins:[]});
   const I=R.I;R.box(I,-1.1,3,1.1,D-12,.02,.1,[.12,.24,.2]);
+  // échelle de la bouche d'égout (à l'entrée)
+  for(const s of[-.32,.32])R.box(I,s-.04,.12,s+.04,.22,.1,H,[.45,.45,.48]);for(let y=.45;y<H;y+=.38)R.box(I,-.32,.14,.32,.2,y,y+.05,[.5,.5,.53]);
   for(const sd of[-1,1]){R.box(I,sd*(hw-.45),1,sd*(hw-.1),D-1,2.9,3.25,[.42,.3,.2]);R.box(I,sd*(hw-.35),1,sd*(hw-.1),D-1,1.6,1.8,[.3,.34,.3])}
   for(let v=8;v<D-6;v+=12)lightPanel(R,0,v,.8,.4,[1,.78,.45]);
   // caisses et piliers pour se cacher
@@ -2294,12 +2296,13 @@ const ROOF_POI={id:'roof',r:1.8,prompt:'Redescendre dans la rue',act:()=>roofDow
 // sol du joueur : sur un toit, on reste sur le toit (barrière invisible au bord)
 function pGround(){if(!P.roof&&!P.car&&P.y<2.5&&isWaterAt(P.x,P.z))return -.42;let r=P.roof;if(r&&(P.x<r.x0-3||P.x>r.x1+3||P.z<r.z0-3||P.z>r.z1+3)){P.roof=null;r=null}if(r){P.x=clamp(P.x,r.x0+.45,r.x1-.45);P.z=clamp(P.z,r.z0+.45,r.z1-.45);return r.h}return groundH(P.x,P.z,P.y+.6)}
 function tpTo(x,z,yaw){P.roof=null;P.x=x;P.z=z;P.y=groundH(x,z);P.vx=P.vz=P.vy=0;P.yaw=yaw;P.ground=true;CAM.yaw=yaw;CAM.free=0;CAM.curD=1}
-function enterBuilding(b){const R=INTS[b.type];if(!R||P.car)return;game.inside={b};const p=R.pt(0,2.2);tpTo(p.x,p.z,atan2(R.vx,R.vz));say(R.label+(b.roof?' · un ascenseur mène au toit (porte grise)':''),2.6)}
+function enterBuilding(b){const R=INTS[b.type];if(!R||P.car||game.enterB)return;game.enterB={b,t:0};doorFx(b,'in')}
+function enterBuildingNow(b){const R=INTS[b.type];if(!R||P.car)return;game.inside={b};const p=R.pt(0,2.2);tpTo(p.x,p.z,atan2(R.vx,R.vz));say(R.label+(b.roof?' · un ascenseur mène au toit (porte grise)':''),2.6)}
 function indoorUpdate(){if(P.sit){if(!game.shopOpen)P.sit=null;else{P.x=P.sit.x;P.z=P.sit.z;P.yaw=P.sit.yaw;P.vx=P.vz=0}}if(!game.inside)return;const R=INTS[game.inside.b.type];
   if(!R||P.car||P.dead){game.inside=null;return}
   if(!(P.x>INTZ.x0&&P.x<INTZ.x1&&P.z>INTZ.z0&&P.z<INTZ.z1)){game.inside=null;return} // réapparition ailleurs
   const v=(P.x-R.ox)*R.vx+(P.z-R.oz)*R.vz;
-  if(v<.2){const d=game.inside.b.door;game.inside=null;tpTo(d.x,d.z,d.yaw)}}
+  if(v<.2){const B=game.inside.b,d=B.door;game.inside=null;tpTo(d.x,d.z,d.yaw);if(BLDS.includes(B))doorFx(B,'out');else if(B.type==='egout'&&MH.on){MH.open=1;MH.want=0;sfx('door')}}}
 // ---------- monde ----------
 function worldGenSteps(){
   const st=[()=>{S.ground.mb(SIZE/2,SIZE/2).topUV(0,0,SIZE,SIZE,0,[1,1,1],0,0,SIZE/14,SIZE/14);
@@ -2984,7 +2987,7 @@ function driftUpdate(dt){const c=P.car;jumpUpdate(dt);
   const D=game.drift;if(!D)return;D.t-=dt;if(D.t>0)return;const pts=Math.round(D.s);game.drift=null;
   game.bestDrift=max(game.bestDrift|0,pts);game.dayDrift=max(game.dayDrift|0,pts);
   if(pts>=15){const m=min(600,Math.round(pts/3));game.money+=m;sfx('cash');bigMsg('Drift '+pts+' pts','<small>+'+m+' $</small>',1.8,'#ffb703')}}
-function airportUpdate(dt){indoorUpdate();jobsUpdate(dt);playerWater();repUpdate(dt);callsUpdate(dt);turfUpdate(dt);twUpdate(dt);armorUpdate(dt);islandUpdate(dt);driftUpdate(dt);bankUpdate();lootUpdate();weatherUpdate(dt);gangWarUpdate(dt);gangAmbient(dt);eventsUpdate(dt);sprayUpdate();bizUpdate(dt);
+function airportUpdate(dt){doorUpdate(dt);indoorUpdate();jobsUpdate(dt);playerWater();repUpdate(dt);callsUpdate(dt);turfUpdate(dt);twUpdate(dt);armorUpdate(dt);islandUpdate(dt);driftUpdate(dt);bankUpdate();lootUpdate();weatherUpdate(dt);gangWarUpdate(dt);gangAmbient(dt);eventsUpdate(dt);sprayUpdate();bizUpdate(dt);
   if((game.mpAlert||0)>0){game.mpAlert-=dt;if(wantedLevel()===0)game.mpAlert=0}
   const alarm=(game.mpAlert||0)>0;
   for(const p of peds)if(p.mp){p.hot=alarm&&p.state!=='dead'}
@@ -4270,7 +4273,22 @@ function cowShoot(p,px,pz,d){
   tracers.push({a:[mx,1.35,mz],b:[hx,hy,hz],t:0});fxSpark(mx,1.35,mz,2);gunSound(p.x,p.z,.7);
   if(hit){const mk=p.mp?1.6:1;if(P.car){const c=P.car;hurtCar(c,(16+wantedLevel()*5)*mk);P.hp-=(3.2+wantedLevel()*1)*mk;P.hitFlash=.6;if(P.hp<=0)killPlayer()}else hurtPlayer((6.5+wantedLevel()*2.2)*mk)}}
 let gunSound=()=>{};
-function drawPeds(){
+// ---------- portes qui s'ouvrent + plaque d'égout (réalisme) ----------
+const DOORM=(()=>{const m=new MB();m.box(0,0,0,1.7,2.35,.08,[.36,.23,.14],{ao:1});m.box(1.45,1.05,.08,1.55,1.15,.16,[.85,.75,.3],{ao:1});m.box(.15,1.5,.081,1.55,2.15,.09,[.42,.28,.17],{ao:1});m.box(.15,.2,.081,1.55,1.35,.09,[.42,.28,.17],{ao:1});return new GMesh(m)})();
+const HOLEM=(()=>{const m=new MB();m.box(0,0,.125,1.7,2.35,.135,[.03,.03,.035],{ao:1});return new GMesh(m)})();
+const MHM=(()=>{const m=cylMB(.62,.62,.06,16);for(let i=-2;i<=2;i++)m.box(-.5,.06,i*.2-.03,.5,.075,i*.2+.03,[.18,.18,.2],{ao:1});return new GMesh(m)})();
+const MHHOLE=(()=>{const m=cylMB(.6,.6,.02,16);return new GMesh(m)})();
+const mhMat=mkMat({tint:[.3,.3,.32],spec:.3,shin:30}),holeMat=mkMat({tint:[.01,.01,.01]}),doorMat=mkMat({spec:.2,shin:20});
+const DOORS_A=[],MH={on:null,open:0,want:0};
+function doorFx(b,mode){const d=b.door,fx=sin(d.yaw),fz=cos(d.yaw),cx=d.x-fx*1.1,cz=d.z-fz*1.1;let D=DOORS_A.find(q=>q.b===b);if(!D){D={b,cx,cz,yaw:d.yaw,a:0};DOORS_A.push(D)}D.t=0;D.mode=mode;if(mode==='out')D.a=1.35;sfx('door')}
+function doorUpdate(dt){for(let i=DOORS_A.length-1;i>=0;i--){const D=DOORS_A[i];D.t+=dt;if(D.mode==='in')D.a=Math.min(1.35,D.a+dt*4.5);else if(D.t>.35)D.a=Math.max(0,D.a-dt*2.2);if(D.t>3&&D.a<=0)DOORS_A.splice(i,1)}
+  if(game.enterB){const E=game.enterB;E.t+=dt;P.vx=P.vz=0;const d=E.b.door,fx=sin(d.yaw),fz=cos(d.yaw);P.yaw=d.yaw+PI;if(E.t>.25){P.x-=fx*dt*2.2;P.z-=fz*dt*2.2}
+    if(E.t>=.62){game.enterB=null;enterBuildingNow(E.b)}}
+  MH.open+=(MH.want-MH.open)*Math.min(1,dt*3.2)}
+function drawDoors(){for(const D of DOORS_A){if(D.a<=.01||!farOK(D.cx,1,D.cz,3,200))continue;const hx=D.cx-cos(D.yaw)*.85,hz=D.cz+sin(D.yaw)*.85;
+    mtrs(_L,hx,0,hz,D.yaw,0,0);drawMesh(HOLEM,holeMat,_L);mtrs(_L,hx+sin(D.yaw)*.13,0,hz+cos(D.yaw)*.13,D.yaw-D.a,0,0);drawMesh(DOORM,doorMat,_L)}
+  if(MH.on&&farOK(MH.on.x,0,MH.on.z,2,180)){const g=groundH(MH.on.x,MH.on.z);mtrs(_L,MH.on.x,g+.005,MH.on.z,0,0,0);drawMesh(MHHOLE,holeMat,_L);mtrs(_L,MH.on.x+MH.open*1.25,g+.01,MH.on.z+MH.open*.2,MH.open*.9,0,0);drawMesh(MHM,mhMat,_L)}}
+function drawPeds(){drawDoors();
   DM.n=0;
   for(const p of peds){if(!farOK(p.x,p.y+1,p.z,1.4,230*LOD)||!visSphere(p.x,p.y+1,p.z,1.4))continue;
     const sc=p.look.sc||1;addChar(p.x,p.y,p.z,p.yaw,{stag:p.stag>0?p.stag/.45:0,lean:p.stag>0?-p.stag*.7:0,roll:p.stag>0?Math.sin(p.stag*20)*.08:0,guard:p.fight&&!p.pk,ptype:p.ptype|0,phone:p.calling?1:0,kneel:(p.crip&&p.state!=='dead'&&p.state!=='ko')?1:0,ph:p.ph,sp:p.sp,fall:p.fall,aim:p.aim,gun:p.gun?(p.gunK||1):0,flash:p.flash>0?p.flash*2:0,punch:p.pk>0?1-p.pk/.28:0},p.look);if(p.stag>0)p.stag=Math.max(0,p.stag-1/60);
@@ -5770,7 +5788,7 @@ function legStart(id){closeShop();const Lg=LEGS.find(q=>q.id===id);if(!Lg)return
   const crew=[],guard=(m,dt)=>{if(P.dead||game.state==='wasted'||game.state==='busted'){failMission('Tu es tombé… le coup légendaire est raté');return true}return false},
     lock=s=>{if(game.wanted<s)setWanted(s)},clean=()=>{for(const p of crew)p.keep=false;for(const c of LEG.cars||[])c.keep=false;LEG.cars=[]},win=()=>{game.legWins=(game.legWins|0)+1;setTimeout(()=>bigMsg('👑 LÉGENDE !','<small>'+Lg.t+' réussi · '+fmt$(Lg.r)+'</small>',4,'#ffd84a'),3300);return Lg.r/(1+min(game.done,40)*.02)};
   LEG.src.cool=0;
-  if(id==='egout'){const A=randIntersection(60,220),MH={x:A.x,z:A.z},R=INTS.egout,G=[];let sus=0,shot0=game.lastShot||0,cr=0,looted=false;
+  if(id==='egout'){const A=randIntersection(60,220),MHp={x:A.x+6.5,z:A.z+6.5},R=INTS.egout,G=[];MH.on=MHp;MH.open=0;MH.want=0;let lift=0;let sus=0,shot0=game.lastShot||0,cr=0,looted=false;
     const spotted=why=>{for(const g of G)if(pAlive(g.p)){g.p.hot=true;g.p.alert=10}game.hotLoot=0;failMission('🚨 '+why+' Le casse est raté : tu perds tout (butin et préparation)');};
     const spawnG=()=>{for(const[u,v0,v1]of[[-1.6,16,40],[1.6,44,30],[-1.6,52,76],[1.8,84,62],[0,R.D-8,R.D-20]]){const a=R.pt(u,v0),b=R.pt(u,v1),p=mkPed('gang',a.x,a.z);p.y=.14;p.look=mkLook({shirt:hexc(0x2b3020),pants:hexc(0x1a1d16),cap:hexc(0x111111)});p.hp=p.hp0=90;p.keep=true;p.amb=true;p.hot=false;p.gunK=3;p.home=[b.x,b.z];G.push({p,a,b,to:1});crew.push(p)}};
     const stealth=(m,dt)=>{if(!game.inside||game.inside.b.type!=='egout')return;
@@ -5781,10 +5799,12 @@ function legStart(id){closeShop();const Lg=LEGS.find(q=>q.id===id);if(!Lg)return
         if(Math.random()<.5){const a=p.yaw+rnd(-.5,.5),r=rnd(1,10);PT.add(p.x+sin(a)*r,.2,p.z+cos(a)*r,0,0,0,1,.92,.55,.35,.5,.5,.12,0,0)}
         if(d<10.5&&d>.2&&(dx*fx+dz*fz)/d>.55&&losClear(p.x,p.z,P.x,P.z))see=max(see,1.7-d/9)}
       if(see>0)sus+=dt*see;else sus=max(0,sus-dt*.35);if(sus>=1)spotted('Un garde t’a repéré !')};
-    startM(LEG.src,{title:Lg.t,limit:600,reward:()=>{game.legWins=(game.legWins|0)+1;setTimeout(()=>bigMsg('🕳️ Fantôme des égouts','<small>Personne ne t’a vu · aucune étoile</small>',3.5,'#7df9ff'),3300);return 100000},timeMsg:'La relève des gardes est arrivée : trop tard',cleanup:()=>{for(const g of G)g.p.keep=false;clean()},
+    startM(LEG.src,{title:Lg.t,limit:600,reward:()=>{game.legWins=(game.legWins|0)+1;setTimeout(()=>bigMsg('🕳️ Fantôme des égouts','<small>Personne ne t’a vu · aucune étoile</small>',3.5,'#7df9ff'),3300);return 100000},timeMsg:'La relève des gardes est arrivée : trop tard',cleanup:()=>{for(const g of G)g.p.keep=false;clean();setTimeout(()=>{if(!game.mission)MH.on=null},8000)},
       tick:(m,dt)=>{if(guard(m))return;stealth(m,dt)},stages:[
-      m=>({hint:'',targets:()=>[{x:MH.x,z:MH.z,c:C_Y,r:3}],hintF:()=>wantedLevel()>0?'🚓 Sème la police avant de descendre !':'🕳️ Va à la bouche d’égout (à pied)',done:()=>!P.car&&wantedLevel()===0&&hyp(P.x-MH.x,P.z-MH.z)<3,
-        after:()=>{game.inside={b:{type:'egout',door:{x:MH.x+2,z:MH.z+2,yaw:P.yaw},id:'egout'}};const p=R.pt(0,2.2);tpTo(p.x,p.z,atan2(R.vx,R.vz));spawnG();sfx('door');bigMsg('🕳️ Dans les égouts','<small>Ne te fais pas voir : reste hors des faisceaux jaunes des lampes</small>',3.2,'#7df9ff')}}),
+      m=>({hint:'',targets:()=>[{x:MHp.x,z:MHp.z,c:C_Y,r:2}],hintF:()=>wantedLevel()>0?'🚓 Sème la police avant de descendre !':lift>0?'🕳️ Tu soulèves la plaque d’égout… '+Math.min(100,Math.round(lift/1.6*100))+' %':'🕳️ Va à la bouche d’égout (à pied) et reste dessus',
+        tick:(m,dt)=>{const near=!P.car&&wantedLevel()===0&&hyp(P.x-MHp.x,P.z-MHp.z)<1.8;if(near){if(lift===0)sfx('door');lift+=dt;MH.want=Math.min(1,lift/1.2)}else{lift=0;MH.want=0}},
+        done:()=>lift>=1.6,
+        after:()=>{game.inside={b:{type:'egout',door:{x:MHp.x+1.6,z:MHp.z+1.6,yaw:P.yaw},id:'egout'}};const p=R.pt(0,2.2);tpTo(p.x,p.z,atan2(R.vx,R.vz));spawnG();sfx('door');bigMsg('🕳️ Dans les égouts','<small>Ne te fais pas voir : reste hors des faisceaux jaunes des lampes</small>',3.2,'#7df9ff')}}),
       m=>({hint:'',targets:()=>{const v=R.pt(0,R.D-3.2);return[{x:v.x,z:v.z,c:C_R,r:2.2}]},hintF:()=>{const v=R.pt(0,R.D-3.2);return hyp(P.x-v.x,P.z-v.z)<2.4?'🔓 Ouverture du coffre : '+Math.round(cr/8*100)+' % · 👁️ suspicion '+Math.round(sus*100)+' %':'🤫 Infiltre-toi jusqu’au coffre au fond · 👁️ suspicion '+Math.round(sus*100)+' %'},
         tick:(m,dt)=>{const v=R.pt(0,R.D-3.2);if(hyp(P.x-v.x,P.z-v.z)<2.4)cr+=dt;else cr=max(0,cr-dt*.5)},done:()=>cr>=8,after:()=>{looted=true;sfx('cash');say('💰 100 000 $ dans le sac ! Ressors par où tu es entré sans te faire voir',3.4)}}),
       m=>({hint:'',targets:()=>{const p=R.pt(0,1);return[{x:p.x,z:p.z,c:C_G,r:2}]},hintF:()=>'🚪 Ressors par l’entrée des égouts · 👁️ suspicion '+Math.round(sus*100)+' %',done:()=>!game.inside})]});return}
@@ -7734,7 +7754,7 @@ function titleCam(dt){const a=game.t*.07,r=70;CAM.x=SPAWN.x+cos(a)*r;CAM.z=SPAWN
     catch(e){m.textContent='Impossible de joindre le serveur'}b.disabled=false}};
   document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go()})();
 // ---------- version du jeu + mise à jour obligatoire ----------
-const GAME_VER='1.1.15',GAME_DATE='02/12/2026';
+const GAME_VER='1.1.16',GAME_DATE='02/12/2026';
 (function(){const t=document.createElement('div');t.id='verTag';t.textContent='Ville Folle 3D · v'+GAME_VER+' · '+GAME_DATE;t.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(2px + env(safe-area-inset-bottom));z-index:9999;font:600 10.5px system-ui,sans-serif;color:#fff;opacity:.55;text-shadow:0 1px 2px #000;pointer-events:none;white-space:nowrap';(document.body?Promise.resolve():new Promise(r=>addEventListener('DOMContentLoaded',r))).then(()=>document.body.appendChild(t))})();
 const verNum=v=>String(v||'0').split('.').map(n=>parseInt(n,10)||0);
 function verNewer(a,b){const A=verNum(a),B=verNum(b);for(let i=0;i<Math.max(A.length,B.length);i++){if((A[i]||0)>(B[i]||0))return true;if((A[i]||0)<(B[i]||0))return false}return false}
