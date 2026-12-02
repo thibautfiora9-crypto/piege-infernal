@@ -24,20 +24,45 @@ input,select{background:#0d0f1a;color:var(--txt);border:1px solid var(--line);bo
 #login.on{display:flex}#app{display:none}#app.on{display:block}
 .dlg{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:9;padding:16px}.dlg.on{display:flex}.dlg .box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;width:min(420px,100%);display:flex;flex-direction:column;gap:10px}
 .mut{color:var(--mut);font-size:13px}.scroll{max-height:520px;overflow:auto}
+#nav{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;position:sticky;top:58px;z-index:4;background:var(--bg);padding-top:6px}
+#nav button{flex:none;font-size:15px;padding:10px 16px;border-radius:12px;position:relative}#nav button.on{background:var(--acc);color:#1a0d00;border-color:var(--acc)}
+#nav i{font-style:normal;margin-left:6px;background:var(--bad);color:#fff;border-radius:9px;padding:1px 7px;font-size:12px}#nav i:empty{display:none}
+.sec{display:none}.sec.on{display:block}.help{color:var(--mut);font-size:14px;margin:0 0 12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:left;display:flex;flex-direction:column;gap:4px}.tile:hover{border-color:var(--acc)}
+.tile b{font:900 34px Impact,Oswald,sans-serif}
+@media(max-width:600px){header{position:static;padding:10px 12px;gap:8px}header b{font-size:15px}#who{display:none}#nav{top:0}main{padding:12px}.tile b{font-size:28px}}.tile small{color:var(--mut);font-size:13px;font-weight:600}
 </style></head><body>
 <header><b>PIÈGE <span>INFERNAL</span> · ADMIN</b><span class="sp"></span><span class="mut" id="who"></span><button id="refresh">↻ Actualiser</button><a class="btn" href="index.html">← Site</a></header>
 <div id="login"><div style="font-size:46px">🛡️</div><b style="font-size:20px">Espace réservé à BIGBOSS</b><input id="lp" placeholder="Pseudo" autocomplete="username"><input id="lpin" type="password" placeholder="Code PIN" autocomplete="current-password"><button class="p" id="lgo">Entrer</button><div class="mut" id="lmsg"></div></div>
 <main id="app">
- <div class="kpi" id="kpi"></div>
- <div class="card" style="margin-bottom:14px;border-color:#4aa3ff66"><h2>🟢 En ligne maintenant <span id="onN" class="tag ok">…</span></h2><div class="scroll" id="onNow" style="max-height:340px"></div>
-  <h2 style="margin-top:16px">🕑 Qui est venu ces dernières 24 h (heure, durée, où)</h2><div class="scroll" id="onRecent" style="max-height:420px"></div></div>
- <div class="card" style="margin-bottom:14px;border-color:#00e0ff66"><h2>⏱️ Temps de jeu des joueurs</h2><div id="playT" style="font-size:20px;font-weight:900;margin-bottom:8px"></div><div class="scroll" id="play" style="max-height:300px"><div class="mut">Chargement…</div></div></div>
- <div class="card" style="margin-bottom:14px;border-color:#ffc30066"><h2>🛠️ Défauts signalés par samsam</h2><div class="scroll" id="defs" style="max-height:260px"><div class="mut">Chargement…</div></div></div>
- <div class="card" style="margin-bottom:14px;border-color:#ffb70366"><h2>💡 Boîte à idées <a href="idees.html" style="color:#ffd166;font-size:12px">voir la page</a></h2><div class="scroll" id="ideas" style="max-height:380px"><div class="mut">Chargement…</div></div></div>
- <div class="card" style="margin-bottom:14px;border-color:#39d98a66"><h2>🎁 Donner de l’argent dans Ville Folle 3D</h2><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input id="gP" placeholder="Pseudo du joueur" value="BIGBOSS" style="flex:1;min-width:140px"><input id="gN" type="number" min="1" placeholder="Montant $" value="10000" style="width:140px"><button class="g" id="gGo" style="font-weight:800">🎁 Envoyer</button></div><div class="mut" id="gMsg" style="margin-top:8px">Le joueur reçoit l’argent la prochaine fois qu’il ouvre Ville Folle 3D connecté à son compte.</div></div>
- <div class="grid"><div class="card"><h2>Visiteurs par jour (14 jours)</h2><div class="bars" id="bars"></div></div><div class="card"><h2>Appareils (7 jours)</h2><div id="ua"></div></div></div>
- <div class="grid"><div class="card"><h2>Jeux et pages les plus visités (7 jours)</h2><div id="pages"></div></div><div class="card"><h2>Bannis en ce moment</h2><div id="bans" class="scroll"></div></div></div>
- <div class="card"><div class="tabs"><button class="on" data-t="recent">🕑 Dernières visites</button><button data-t="players">👤 Joueurs inscrits</button><input id="q" placeholder="Rechercher un pseudo…" style="margin-left:auto;padding:6px 10px;font-size:14px"></div><div class="scroll" id="tbl"></div></div>
+ <nav id="nav"><button data-s="home" class="on">🏠 Accueil</button><button data-s="players">👤 Joueurs</button><button data-s="ideas">💡 Idées & défauts<i id="nb-ideas"></i></button><button data-s="bans">🚫 Bannis<i id="nb-bans"></i></button><button data-s="gift">🎁 Cadeaux</button><button data-s="stats">📊 Stats</button></nav>
+ <section class="sec on" data-s="home">
+  <div class="tiles"><button class="tile" data-go="players"><b id="t-on">…</b><small>🟢 en ligne maintenant</small></button><button class="tile" data-go="ideas"><b id="t-ideas">…</b><small>💡 idées à regarder</small></button><button class="tile" data-go="ideas"><b id="t-defs">…</b><small>🛠️ défauts de samsam</small></button><button class="tile" data-go="bans"><b id="t-bans">…</b><small>🚫 bannis</small></button><button class="tile" data-go="players"><b id="t-play">…</b><small>⏱️ temps de jeu total</small></button></div>
+  <div class="card" style="margin-bottom:14px;border-color:#4aa3ff66"><h2>🟢 En ligne maintenant <span id="onN" class="tag ok">…</span></h2><div class="scroll" id="onNow" style="max-height:340px"></div></div>
+  <div class="kpi" id="kpi"></div>
+ </section>
+ <section class="sec" data-s="players">
+  <p class="help">Clique sur <b>Bannir</b> à côté d’un joueur pour le bannir, ou sur <b>🎁 $</b> pour lui donner de l’argent.</p>
+  <div class="card" style="margin-bottom:14px"><div class="tabs"><button class="on" data-t="players">👤 Joueurs inscrits</button><button data-t="recent">🕑 Dernières visites</button><input id="q" placeholder="🔎 Rechercher un pseudo…" style="margin-left:auto;padding:6px 10px;font-size:14px"></div><div class="scroll" id="tbl"></div></div>
+  <div class="card" style="margin-bottom:14px;border-color:#00e0ff66"><h2>⏱️ Temps de jeu des joueurs</h2><div id="playT" style="font-size:20px;font-weight:900;margin-bottom:8px"></div><div class="scroll" id="play" style="max-height:400px"><div class="mut">Chargement…</div></div></div>
+ </section>
+ <section class="sec" data-s="ideas">
+  <div class="card" style="margin-bottom:14px;border-color:#ffc30066"><h2>🛠️ Défauts signalés par samsam</h2><div class="scroll" id="defs" style="max-height:300px"><div class="mut">Chargement…</div></div></div>
+  <div class="card" style="margin-bottom:14px;border-color:#ffb70366"><h2>💡 Boîte à idées <a href="idees.html" style="color:#ffd166;font-size:12px">voir la page</a></h2><p class="help" style="margin:0 0 8px">Pour chaque idée : <b>🛠️ Prévu</b> · <b>✅ Fait</b> · <b>❌ Refuser</b> · <b>🗑️ Cacher</b></p><div class="scroll" id="ideas" style="max-height:600px"><div class="mut">Chargement…</div></div></div>
+ </section>
+ <section class="sec" data-s="bans">
+  <p class="help">Pour bannir quelqu’un : onglet <b>👤 Joueurs</b> → bouton <b>Bannir</b>. Un compte banni bannit aussi tous ses appareils.</p>
+  <div class="card"><h2>🚫 Bannis en ce moment</h2><div id="bans" class="scroll"></div></div>
+ </section>
+ <section class="sec" data-s="gift">
+  <div class="card" style="border-color:#39d98a66"><h2>🎁 Donner de l’argent dans Ville Folle 3D</h2><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input id="gP" placeholder="Pseudo du joueur" value="BIGBOSS" style="flex:1;min-width:140px"><input id="gN" type="number" min="1" placeholder="Montant $" value="10000" style="width:140px"><button class="g" id="gGo" style="font-weight:800">🎁 Envoyer</button></div><div class="mut" id="gMsg" style="margin-top:8px">Le joueur reçoit l’argent la prochaine fois qu’il ouvre Ville Folle 3D connecté à son compte.</div></div>
+ </section>
+ <section class="sec" data-s="stats">
+  <div class="card" style="margin-bottom:14px"><h2>🕑 Qui est venu ces dernières 24 h (heure, durée, où)</h2><div class="scroll" id="onRecent" style="max-height:420px"></div></div>
+  <div class="grid"><div class="card"><h2>Visiteurs par jour (14 jours)</h2><div class="bars" id="bars"></div></div><div class="card"><h2>Appareils (7 jours)</h2><div id="ua"></div></div></div>
+  <div class="card"><h2>Jeux et pages les plus visités (7 jours)</h2><div id="pages"></div></div>
+ </section>
 </main>
 <div class="dlg" id="dlg"><div class="box"><b id="dT" style="font-size:18px"></b><div class="mut" id="dS"></div><input id="dR" maxlength="140" placeholder="Raison (affichée à la personne)"><select id="dH"><option value="1">1 heure</option><option value="24" selected>24 heures</option><option value="168">7 jours</option><option value="720">30 jours</option><option value="0">Définitif</option></select><div style="display:flex;gap:8px;justify-content:flex-end"><button id="dX">Annuler</button><button class="r" id="dGo">🚫 Bannir</button></div></div></div>
 <script>
@@ -58,21 +83,25 @@ const isHome=p=>!p||p==='index'||p==='potes'||p==='admin';
 function dropHome(L,tk){return L.filter(x=>{if(!isHome(x.pg))return true;const t=new Date(x[tk]).getTime();return!L.some(y=>y!==x&&y.did===x.did&&!isHome(y.pg)&&Math.abs(new Date(y[tk]).getTime()-t)<1800000)})}
 async function loadOnline(){if(!CR)return;const r=await rpc('adm_online',{p_pseudo:CR.p,p_pin:CR.pin}).catch(()=>null);if(!r||!r.ok){$('onNow').innerHTML='<div class="mut">Indisponible</div>';return}
   r.now=dropHome(r.now,'s');r.recent=dropHome(r.recent,'s');{const seen=new Set();r.now=r.now.filter(x=>{const k=x.did+'|'+x.pg;if(seen.has(k))return false;seen.add(k);return true})}
-  $('onN').textContent=r.now.length+' en ligne';
+  $('onN').textContent=r.now.length+' en ligne';$('t-on').textContent=r.now.length;
   $('onNow').innerHTML=r.now.length?'<table><tr><th>Qui</th><th>Où</th><th>Depuis</th><th>Temps</th><th>Appareil</th></tr>'+r.now.map(x=>'<tr><td>🟢 '+whoH(x)+'</td><td>'+pgH(x.pg)+'</td><td>'+hm(x.s)+'</td><td>'+dur(x.s,x.l)+'</td><td>'+esc(x.ua||'?')+'</td></tr>').join('')+'</table>':'<div class="mut">Personne en ligne pour l’instant 😴</div>';
   const on=new Set(r.now.map(x=>x.s+x.did));
   $('onRecent').innerHTML=r.recent.length?'<table><tr><th>Qui</th><th>Où</th><th>Arrivé à</th><th>Parti à</th><th>Temps</th><th>Appareil</th></tr>'+r.recent.map(x=>{const live=on.has(x.s+x.did);return'<tr><td>'+(live?'🟢 ':'')+whoH(x)+'</td><td>'+pgH(x.pg)+'</td><td>'+dt(x.s)+'</td><td>'+(live?'<span class="tag ok">en ligne</span>':hm(x.l))+'</td><td>'+dur(x.s,x.l)+'</td><td>'+esc(x.ua||'?')+'</td></tr>'}).join('')+'</table>':'<div class="mut">Pas encore de données (ça se remplit à partir de maintenant)</div>'}
 setInterval(()=>{if(CR&&!document.hidden)loadOnline()},30000);
 const playDur=s=>{s=+s||0;const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?h+' h '+String(m).padStart(2,'0'):m?m+' min':s+' s'};
 async function loadPlay(){const r=await rpc('adm_play',{p_pseudo:CR.p,p_pin:CR.pin}).catch(()=>null),el=$('play');if(!r||!r.ok){el.innerHTML='<div class="mut">Indisponible</div>';return}
-  $('playT').textContent='Total de tous les joueurs : '+playDur(r.total);
+  $('playT').textContent='Total de tous les joueurs : '+playDur(r.total);$('t-play').textContent=playDur(r.total);
   el.innerHTML=r.list.length?'<table><tr><th>#</th><th>Joueur</th><th>Temps de jeu</th></tr>'+r.list.map((p,i)=>'<tr><td>'+(i+1)+'</td><td><b>'+esc(p.p)+'</b></td><td>'+playDur(p.s)+'</td></tr>').join('')+'</table>':'<div class="mut">Pas encore de temps de jeu</div>'}
-async function loadDefs(){const r=await rpc('defect_list',{}).catch(()=>null),el=$('defs');if(!Array.isArray(r)){el.innerHTML='<div class="mut">Indisponible</div>';return}el.innerHTML=r.length?'<table><tr><th>Quand</th><th>Défaut</th></tr>'+r.map(d=>'<tr><td>'+dt(d.t)+'</td><td>'+esc(d.b)+'</td></tr>').join('')+'</table>':'<div class="mut">Aucun défaut signalé pour l’instant</div>'}
+async function loadDefs(){const r=await rpc('defect_list',{}).catch(()=>null),el=$('defs');if(!Array.isArray(r)){el.innerHTML='<div class="mut">Indisponible</div>';return}$('t-defs').textContent=r.length;el.innerHTML=r.length?'<table><tr><th>Quand</th><th>Défaut</th></tr>'+r.map(d=>'<tr><td>'+dt(d.t)+'</td><td>'+esc(d.b)+'</td></tr>').join('')+'</table>':'<div class="mut">Aucun défaut signalé pour l’instant</div>'}
 async function loadIdeas(){const r=await rpc('adm_idea_list',{p_pseudo:CR.p,p_pin:CR.pin}).catch(()=>null);const el=$('ideas');if(!r||!r.ok){el.innerHTML='<div class="mut">Pas encore activée : lance supabase13.sql dans Supabase (SQL Editor).</div>';return}
-  const L=r.ideas;el.innerHTML=L.length?'<table><tr><th>👍</th><th>Idée</th><th>Jeu</th><th>Qui</th><th>Statut</th><th></th></tr>'+L.map(i=>'<tr><td><b>'+i.v+'</b></td><td>'+esc(i.b)+'</td><td>'+esc(i.g||'')+'</td><td>'+(i.p?'<b>'+esc(i.p)+'</b>':'<span class="mut">sans compte</span>')+'<br><span class="mut">appareil #'+esc(String(i.did||'').slice(0,6))+' · '+ago(i.t)+'</span></td><td>'+esc(i.s)+'</td><td>'+['prevu','fait','refuse','hidden'].map(s=>'<button class="'+(s==='hidden'?'r':'g')+'" data-is="'+i.id+':'+s+'">'+({prevu:'🛠️',fait:'✅',refuse:'❌',hidden:'🗑️'}[s])+'</button>').join(' ')+'</td></tr>').join('')+'</table>':'<div class="mut">Aucune idée pour l’instant.</div>'}
+  const L=r.ideas,nn=L.filter(i=>i.s==='new').length;$('t-ideas').textContent=nn;$('nb-ideas').textContent=nn||'';el.innerHTML=L.length?'<table><tr><th>👍</th><th>Idée</th><th>Jeu</th><th>Qui</th><th>Statut</th><th></th></tr>'+L.map(i=>'<tr><td><b>'+i.v+'</b></td><td>'+esc(i.b)+'</td><td>'+esc(i.g||'')+'</td><td>'+(i.p?'<b>'+esc(i.p)+'</b>':'<span class="mut">sans compte</span>')+'<br><span class="mut">appareil #'+esc(String(i.did||'').slice(0,6))+' · '+ago(i.t)+'</span></td><td>'+({new:'🆕 nouvelle',prevu:'🛠️ prévue',fait:'✅ faite',refuse:'❌ refusée'}[i.s]||esc(i.s))+'</td><td>'+['prevu','fait','refuse','hidden'].map(s=>'<button class="'+(s==='hidden'?'r':'g')+'" data-is="'+i.id+':'+s+'">'+({prevu:'🛠️ Prévu',fait:'✅ Fait',refuse:'❌ Refuser',hidden:'🗑️ Cacher'}[s])+'</button>').join(' ')+'</td></tr>').join('')+'</table>':'<div class="mut">Aucune idée pour l’instant.</div>'}
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-is]');if(!b||!CR)return;const[id,s]=b.dataset.is.split(':');const note=s==='refuse'||s==='prevu'?prompt('Petit mot pour expliquer (optionnel) :',''):'';const r=await rpc('adm_idea',{p_pseudo:CR.p,p_pin:CR.pin,p_id:+id,p_status:s,p_note:note||''}).catch(()=>null);if(!r||!r.ok)alert('Erreur');loadIdeas()});
+// navigation par onglets
+function goSec(k){for(const x of document.querySelectorAll('.sec'))x.classList.toggle('on',x.dataset.s===k);for(const x of document.querySelectorAll('#nav button'))x.classList.toggle('on',x.dataset.s===k);try{localStorage.setItem('adm-sec',k)}catch(_){}scrollTo(0,0)}
+document.addEventListener('click',e=>{const b=e.target.closest('#nav button,[data-go]');if(b)goSec(b.dataset.s||b.dataset.go)});
+try{const k=localStorage.getItem('adm-sec');if(k&&document.querySelector('.sec[data-s="'+k+'"]'))goSec(k)}catch(_){}
 async function rpc(fn,a){const r=await fetch(URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(a)});return r.json()}
-let CR=null,D=null,tab='recent',PGN={};
+let CR=null,D=null,tab='players',PGN={};
 function acct(){try{const a=JSON.parse(localStorage.getItem('piege-cu')||'null');return a&&a.p&&a.pin?a:null}catch(e){return null}}
 const ago=t=>{if(!t)return'—';const s=(Date.now()-new Date(t))/1000;return s<60?'à l’instant':s<3600?Math.floor(s/60)+' min':s<86400?Math.floor(s/3600)+' h':Math.floor(s/86400)+' j'};
 const dt=t=>t?new Date(t).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}):'—';
@@ -88,7 +117,7 @@ function draw(){const r=D;
   const NM={index:'🏠 Accueil',gta:'🚓 Ville Folle 3D',cubia:'⛏️ Cubia',jeu:'🔥 Piège Infernal',piege:'🔥 Piège Infernal (présentation)','g-fps':'🎯 Opération Zéro','g-beat':'🎧 Beat Party','g-hockey':'🏒 Air Hockey','g-stack':'🏗️ Sky Stack','g-zone':'🧟 Zone Rouge','g-nitro':'🏎️ Nitro Rush','g-galaxy':'🚀 Galaxy Strike','g-penalty':'⚽ Penalty King','g-snake-io':'🐍 Serpent.io','g-dash':'🟦 Néon Dash','g-brick':'🧱 Brick Breaker','g-2048':'🔢 2048',admin:'🛡️ Admin'};PGN=NM;
   const pm=Math.max(1,...r.pages.map(x=>x.u));$('pages').innerHTML=r.pages.map(x=>'<div class="row"><span>'+esc(NM[x.p]||x.p)+'<div class="hb" style="width:'+Math.round(x.u/pm*100)+'%;background:var(--acc)"></div></span><span>'+x.u+' visiteurs · '+x.v+' vues</span></div>').join('')||'<div class="mut">Pas encore de données</div>';
   $('bans').innerHTML=(r.list.filter(p=>p.b&&new Date(p.b)>new Date()).map(p=>'<div class="row"><span>👤 <b>'+esc(p.p)+'</b><br><small class="mut">'+esc(p.r||'')+' · '+until(p.b)+'</small></span><span><button class="g" data-unp="'+esc(p.p)+'">Lever</button></span></div>').join('')+
-    r.bans.filter(b=>!b.who||!r.list.some(p=>p.p===b.who&&p.b)).map(b=>'<div class="row"><span>📱 appareil '+esc(b.did.slice(0,6))+(b.who?' ('+esc(b.who)+')':'')+'<br><small class="mut">'+esc(b.r||'')+' · '+until(b.u)+'</small></span><span><button class="g" data-und="'+esc(b.did)+'">Lever</button></span></div>').join(''))||'<div class="mut">Personne 😇</div>';
+    r.bans.filter(b=>!b.who||!r.list.some(p=>p.p===b.who&&p.b)).map(b=>'<div class="row"><span>📱 appareil '+esc(b.did.slice(0,6))+(b.who?' ('+esc(b.who)+')':'')+'<br><small class="mut">'+esc(b.r||'')+' · '+until(b.u)+'</small></span><span><button class="g" data-und="'+esc(b.did)+'">Lever</button></span></div>').join(''))||'<div class="mut">Personne 😇</div>';{const nb=$('bans').querySelectorAll('.row').length;$('t-bans').textContent=nb;$('nb-bans').textContent=nb||''}
   drawTbl()}
 function drawTbl(){const q=$('q').value.trim().toLowerCase(),r=D;let h='';
   if(tab==='recent'){r.recent=dropHome(r.recent.map(v=>Object.assign(v,{pg:v.pg})),'at');h='<table><tr><th>Quand</th><th>Qui</th><th>Page</th><th>Appareil</th><th></th></tr>'+r.recent.filter(v=>!q||(v.p||'').toLowerCase().includes(q)).map(v=>'<tr><td>'+ago(v.at)+'</td><td>'+(v.p?'<b>'+esc(v.p)+'</b>':'<span class="mut">invité #'+esc(v.did.slice(0,6))+'</span>')+devH(v.did,v.p)+'</td><td>'+esc(v.pg)+'</td><td>'+esc(v.ua)+'</td><td>'+(v.p&&v.p.toLowerCase()==='bigboss'?'':'<button class="r" data-bd="'+esc(v.did)+'" data-who="'+esc(v.p||'')+'">Bannir</button>')+'</td></tr>').join('')+'</table>'}
