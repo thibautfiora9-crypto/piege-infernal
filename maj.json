@@ -3,6 +3,16 @@
   "status": {},
   "updates": [
     {
+      "t": "2026-12-02T12:00:00+01:00",
+      "title": "Version 1.1.15 · révision complète des graphismes et du terrain",
+      "items": [
+        "Fini les flashs d’écran noir quand le jeu ajuste automatiquement la qualité graphique.",
+        "La mer ne traverse plus le sol des bureaux, du penthouse de luxe et des autres intérieurs.",
+        "Le ponton du bateau-taxi de l’Île Paradis n’est plus coincé dans le mur du pont.",
+        "Vérification complète de la ville, de la montagne, des 11 îles et des 10 intérieurs : aucun objet dans l’eau ni hors des îles."
+      ]
+    },
+    {
       "t": "2026-12-02T10:30:00+01:00",
       "title": "Version 1.1.14 · défauts de samsam corrigés",
       "items": [
