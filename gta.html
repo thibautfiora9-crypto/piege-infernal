@@ -454,7 +454,7 @@ input,textarea{-webkit-user-select:text!important;user-select:text!important;-we
 body.mp #chatlog{display:block}
 #qchat button{background:#0b0a1ee8;color:#fff;border:2px solid #ffb703;border-radius:8px;padding:8px 14px;font:600 15px system-ui,sans-serif;text-align:left;cursor:pointer}
 body.mp #bChat{display:flex}#bLock{display:none;right:calc(12px + env(safe-area-inset-right));top:calc(276px + env(safe-area-inset-top))}body.mp.incar #bLock{display:flex}#bRob{display:none;left:50%;transform:translateX(-50%);bottom:calc(150px + env(safe-area-inset-bottom));width:96px;height:96px;font-size:34px;background:#2a7a2acc;border-color:#fff}body.canrob #bRob{display:flex}#bPlate{display:none;left:50%;transform:translateX(-50%);bottom:calc(150px + env(safe-area-inset-bottom));width:90px;height:90px;font-size:30px;background:#3a4a6acc}body.canplate #bPlate{display:flex}#bPay{display:none;left:50%;transform:translateX(-50%);bottom:calc(250px + env(safe-area-inset-bottom));width:90px;height:90px;font-size:30px;background:#2a7a2acc}body.canpay #bPay{display:flex}
-#bBomb,#bMis{display:none;right:calc(210px + env(safe-area-inset-right));width:64px;height:64px;font-size:24px;flex-direction:column}#bBomb{bottom:calc(122px + env(safe-area-inset-bottom))}#bMis{bottom:calc(196px + env(safe-area-inset-bottom))}body.injet #bBomb,body.injet #bMis{display:flex}body.injet #bG{display:flex!important}
+#bBomb,#bMis{display:none;right:calc(210px + env(safe-area-inset-right));width:64px;height:64px;font-size:24px;flex-direction:column}#bBomb{bottom:calc(122px + env(safe-area-inset-bottom))}#bMis{bottom:calc(196px + env(safe-area-inset-bottom))}body.injet #bBomb,body.injet #bMis{display:flex}body.injet #bG,body.inair.inheli #bG{display:flex!important}
 #bG{display:none;right:calc(130px + env(safe-area-inset-right));bottom:calc(122px + env(safe-area-inset-bottom));width:70px;height:70px;font-size:26px}body.incar #bG{display:flex}body.inair #bG{display:none!important}#bVig{display:none;right:calc(12px + env(safe-area-inset-right));top:calc(330px + env(safe-area-inset-top))}body.incop #bVig{display:flex}#bChat{display:none;right:calc(12px + env(safe-area-inset-right));top:calc(222px + env(safe-area-inset-top))}
 body.mp #mpHud{display:block}
 #cine{position:fixed;inset:0;z-index:40;display:none;pointer-events:none;font-family:Inter,system-ui,sans-serif}
@@ -1683,7 +1683,8 @@ const WATER_RECTS=[],PIERS=[];
 const ISL=[{id:'par',n:'Île Paradis',x:-540,z:640,R:185,hills:[[-115,-50,58,30],[-60,-125,30,9],[62,42,36,13],[-35,130,30,8]]},{id:'car',n:'Île du Cartel',x:-330,z:1120,R:95,hills:[[-55,-45,26,11],[-50,52,22,9]]},{id:'pha',n:'Rocher du Phare',x:-230,z:250,R:48,hills:[[0,0,40,9]]},
   {id:'pir',n:'Île aux Pirates',x:-640,z:180,R:80,hills:[[-35,25,36,18],[30,-35,20,6]]},{id:'mou',n:'Îlot des Mouettes',x:-260,z:880,R:30,hills:[[0,0,24,6]]},{id:'cor',n:'Îlot Corail',x:-740,z:1000,R:45,hills:[[10,-10,30,5]]},
   {id:'vol',n:'Île du Volcan',x:-1250,z:620,R:270,hills:[[0,0,190,78],[0,0,34,-30],[150,-120,45,10],[-140,140,50,12]]},{id:'sau',n:'Île Sauvage',x:-1020,z:1480,R:130,hills:[[-30,10,70,24],[50,-40,35,9]]},{id:'req',n:'Îlot du Requin',x:-1080,z:130,R:65,hills:[[0,0,40,7]]},
-  {id:'priv',n:'Île Privée',x:-870,z:390,R:74,hills:[[-30,-25,26,5],[25,30,20,3]]}];
+  {id:'priv',n:'Île Privée',x:-870,z:390,R:74,hills:[[-30,-25,26,5],[25,30,20,3]]},
+  {id:'fort',n:'Île Forteresse',x:-460,z:1450,R:72,hills:[]}];
 function islR(I,a){return I.R*(1+.12*Math.sin(3*a+I.R)+.07*Math.sin(5*a+I.R*1.7)+.04*Math.sin(9*a+2))}
 function islandH(x,z){if(x>-140||x<-1640)return -9;for(const I of ISL){const dx=x-I.x,dz=z-I.z;if(abs(dx)>I.R*1.25||abs(dz)>I.R*1.25)continue;const d=Math.sqrt(dx*dx+dz*dz),Ra=islR(I,Math.atan2(dz,dx));if(d>=Ra)continue;const t=d/Ra;let top=1.3+.9*Math.sin(x*.031+I.R)*Math.cos(z*.027)*(1-t)*(I.R>60?1:.3);
     if(I.hills)for(const q of I.hills){const hx2=dx-q[0],hz2=dz-q[1],hd=Math.sqrt(hx2*hx2+hz2*hz2);if(hd<q[2]){const u=hd/q[2];top+=q[3]*.5*(1+Math.cos(PI*u))*(1+.12*Math.sin(x*.21)*Math.cos(z*.19))}}
@@ -1691,7 +1692,7 @@ function islandH(x,z){if(x>-140||x<-1640)return -9;for(const I of ISL){const dx=
 function islandOf(x,z){for(const I of ISL)if(hyp(x-I.x,z-I.z)<islR(I,Math.atan2(z-I.z,x-I.x)))return I;return null}
 const islandLand=(x,z)=>islandH(x,z)>-.1;
 function pierAt(x,z){if(x<-140||x>2)return false;for(const r of PIERS)if(x>r.x0&&x<r.x1&&z>r.z0-.15&&z<r.z1+.15)return true;return false}
-function waterRect(x0,z0,x1,z1){S.sea.mb((x0+x1)/2,(z0+z1)/2).top(x0,z0,x1,z1,.07,[1,1,1]);const it=addAABB(x0,z0,x1,z1,60);it.water=true;WATER_RECTS.push({x0,z0,x1,z1})}
+function waterRect(x0,z0,x1,z1){S.sea.mb((x0+x1)/2,(z0+z1)/2).top(x0-.3,z0-.3,x1+.3,z1+.3,.22,[1,1,1]);const it=addAABB(x0,z0,x1,z1,60);it.water=true;WATER_RECTS.push({x0,z0,x1,z1})}
 const SPAWN={x:0,z:0,yaw:0},HOSP={x:0,z:0,yaw:0},POLS={x:0,z:0,yaw:0};
 const HIDE=[],STORES=[],BANKS=[];
 function zoneOf(bx,bz){const k=bx+','+bz;if(WATER.has(k))return'water';if(SPECIAL[k])return SPECIAL[k];if(PARKS.has(k))return'park';
@@ -2339,6 +2340,17 @@ function islandGen(){const R=mulb(4242);
   {const V=ISL.find(q=>q.id==='vol'),g=islandH(V.x,V.z),f=S.flat.mb(V.x,V.z);f.addMesh(cylMB(26,26,.3,24),sMat(V.x,g+1.5,V.z,1,1,1),[1,.35,.05]);
     const bx=V.x+175,bz=V.z+40,bg=islandH(bx,bz),fb=S.flat.mb(bx,bz);fb.box(bx-6,bg-1,bz-5,bx+6,bg+3.4,bz+5,[.42,.43,.4],{ao:.8});fb.box(bx-1.4,bg,bz+4.98,bx+1.4,bg+2.4,bz+5.05,[.25,.3,.22],{ao:1});fb.box(bx-6.3,bg+3.4,bz-5.3,bx+6.3,bg+3.9,bz+5.3,[.3,.36,.25],{ao:.9});addAABB(bx-6,bz-5,bx+6,bz+5,bg+3.9)}
   // Île Privée (à vendre dans le menu Luxe) : villa d'architecte, piscine à débordement, héliport, ponton
+  // Île Forteresse : remparts, tours de garde et mégaphone (défaut de samsam)
+  {const V=ISL.find(q=>q.id==='fort'),x=V.x,z=V.z,g=islandH(x,z)+.05,f=S.flat.mb(x,z),ST=[.52,.5,.46],DK=[.3,.3,.28],R=26;
+    f.box(x-R-2,g-1,z-R-2,x+R+2,g+.3,z+R+2,[.45,.44,.4],{ao:.9});
+    for(const s of[-1,1]){f.box(x-R,g,z+s*R-1,x+R,g+6,z+s*R+1,ST,{ao:.85});addAABB(x-R,z+s*R-1,x+R,z+s*R+1,g+6);
+      if(s<0){f.box(x+s*R-1,g,z-R,x+s*R+1,g+6,z+R,ST,{ao:.85});addAABB(x+s*R-1,z-R,x+s*R+1,z+R,g+6)}
+      else{for(const[a,b]of[[-R,-5],[5,R]]){f.box(x+R-1,g,z+a,x+R+1,g+6,z+b,ST,{ao:.85});addAABB(x+R-1,z+a,x+R+1,z+b,g+6)}}}
+    for(const[dx,dz]of[[-R,-R],[R,-R],[-R,R],[R,R]]){const tx=x+dx,tz=z+dz;f.box(tx-3,g,tz-3,tx+3,g+11,tz+3,DK,{ao:.85});f.box(tx-3.5,g+11,tz-3.5,tx+3.5,g+11.6,tz+3.5,ST,{ao:1});addAABB(tx-3,tz-3,tx+3,tz+3,g+11)}
+    f.box(x-6,g,z-5,x+6,g+5,z+5,DK,{ao:.85});f.box(x-6.5,g+5,z-5.5,x+6.5,g+5.5,z+5.5,ST,{ao:1});addAABB(x-6,z-5,x+6,z+5,g+5.5); // bunker
+    f.box(x+8.5,g,z-.8,x+10.1,g+1.2,z+.8,[.75,.55,.15],{ao:.9});addAABB(x+8.5,z-.8,x+10.1,z+.8,1.2); // coffre
+    f.box(x+R+6,g,z-.2,x+R+6.4,g+9,z+.2,[.25,.25,.25],{ao:1});f.box(x+R+5.2,g+8.2,z-.9,x+R+7.2,g+9.6,z+.9,[.85,.8,.2],{ao:1});addCirc(x+R+6.2,z,.4,9); // mégaphone
+    try{bannerPlane('⛔ ÎLE FORTERESSE\nZONE INTERDITE','#5a0000','#ffffff',x+R+1.2,g+3.2,z+8,8,2.6,1,0,'#fff')}catch(e){}}
   {const V=ISL.find(q=>q.id==='priv'),x=V.x,z=V.z,g=islandH(x,z)+.05,f=S.flat.mb(x,z),W=[.97,.97,.95],GL=[.12,.2,.3],GD=[.79,.64,.16],WD=[.55,.38,.22];
     f.box(x-16,g-1,z-9,x+16,g+.35,z+11,[.85,.83,.78],{ao:.9}); // terrasse
     f.box(x-13,g+.35,z-7,x+13,g+4.2,z+5,W,{ao:.85});f.box(x-13.05,g+1.1,z+3,x+13.05,g+3.6,z+5.05,GL,{ao:1});f.box(x-13.5,g+4.2,z-7.5,x+13.5,g+4.55,z+5.5,GD,{ao:1});
@@ -2386,7 +2398,22 @@ function islandUpdate(dt){if(game.state!=='play'||P.x>-60)return;
       if(H.t>H.w*5+2&&H.w<2){H.w++;for(let i=0;i<6;i++){const a=rnd(0,TAU),p=mkPed('gang',C.x+cos(a)*rnd(40,60),C.z+sin(a)*rnd(40,60));p.y=islandH(p.x,p.z);p.look=mkLook({shirt:hexc(0x1a1a12),pants:hexc(0x101010),cap:hexc(0x550000)});p.hp=p.hp0=180;p.gunK=4;p.hot=true;p.alert=10;p.keep=true;p.state='walk';ISLX.guards.push(p)}sfx('fail');say('🚤 Renforts du cartel ('+H.w+'/2) !',2.5)}
       H.msgT-=dt;if(H.msgT<=0){H.msgT=1;say(near?'🔓 Forçage de la caisse : '+Math.min(100,Math.round(H.t/15*100))+' %':'⚠️ Retourne à la caisse pour continuer le forçage ('+Math.round(H.t/15*100)+' %)',1.2)}
       if(H.t>=15){ISLX.hold=null;const v=rint(25000,38000);game.cartelT=game.t+1800;game.money+=v;sfx('cash');sfx('win');bigMsg('📦 Caisse du cartel forcée !','<small>+'+fmt$(v)+' · le cartel se réarme dans 30 min</small>',3.6,'#ff9f1c');saveGame()}}}
-  if(d>320&&ISLX.guards.length){for(const p of ISLX.guards)p.gone=true;ISLX.guards=[]}}
+  if(d>320&&ISLX.guards.length){for(const p of ISLX.guards)p.gone=true;ISLX.guards=[]}
+  fortUpdate(dt)}
+const FORT={g:[],warn:0,t:0};
+function fortSay(t){bannerPop('📢 <b>MÉGAPHONE</b> : « '+t+' »','#6a0000ee',3800);sfx('fail')}
+function fortUpdate(dt){const V=ISL.find(q=>q.id==='fort'),d=hyp(P.x-V.x,P.z-V.z);FORT.g=FORT.g.filter(p=>peds.includes(p));
+  if(d>400){if(FORT.g.length){for(const p of FORT.g)p.gone=true;FORT.g=[]}FORT.warn=0;return}
+  if(d<230&&!FORT.g.length&&game.t>=(game.fortT||0)){const g=islandH(V.x,V.z);for(let i=0;i<16;i++){const tw=i<4,a=i/12*TAU,
+      x=tw?V.x+[-26,26,-26,26][i]:V.x+cos(a)*(i%2?18:12),z=tw?V.z+[-26,-26,26,26][i]:V.z+sin(a)*(i%2?18:12),p=mkPed('gang',x,z);
+      p.y=tw?g+11.6:islandH(x,z);p.look=mkLook({shirt:hexc(0x4b5320),pants:hexc(0x3b4220),cap:hexc(0x2f3518)});p.hp=p.hp0=220;p.gunK=tw?7:4;p.keep=true;p.state='walk';p.home=[x,z];FORT.g.push(p)}}
+  const W=d<75?3:d<130?2:d<200?1:0;
+  if(W>FORT.warn){FORT.warn=W;if(W===1)fortSay('Zone militaire interdite ! Faites demi-tour immédiatement !');else if(W===2)fortSay('Dernier avertissement ! Les tireurs vous ont dans leur viseur !');else{fortSay('Intrus détecté ! Feu à volonté !');for(const p of FORT.g)if(p.state!=='dead'){p.hot=true;p.alert=12}}}
+  if(W===0&&d>260)FORT.warn=0;
+  if(FORT.warn>=3)for(const p of FORT.g)if(!p.hot&&p.state!=='dead'){p.hot=true;p.alert=12}
+  const alive=FORT.g.filter(p=>p.state!=='dead').length,cx=V.x+9.3,cz=V.z;FORT.t-=dt;
+  if(FORT.g.length&&!P.car&&hyp(P.x-cx,P.z-cz)<3.2&&FORT.t<=0){FORT.t=2;if(alive>0)say('🔒 Le coffre est verrouillé : élimine encore '+alive+' garde'+(alive>1?'s':''),2);
+    else{const v=60000;game.fortT=game.t+1800;game.money+=v;sfx('cash');sfx('win');bigMsg('🏰 Coffre de la Forteresse !','<small>+'+fmt$(v)+' · l’armée reprend l’île dans 30 min</small>',3.6,'#ffd84a');for(const p of FORT.g)p.gone=true;FORT.g=[];saveGame()}}}
 function buildDecks(){const conc=[.7,.7,.68],dk=[.5,.5,.5];
   // un viaduc n'est gardé que si toutes ses routes existent (pas d'eau dessous)
   for(let i=DECKS.length-1;i>=0;i--){const D=DECKS[i],ci=Math.round((D.c-HALF)/CELL);if(D.custom)continue;let ok=true;for(let k=D.a;k<=D.b;k++){if(!(D.ax==='z'?segOK(ci,k,ci,k+1):segOK(k,ci,k+1,ci)))ok=false}if(!ok)DECKS.splice(i,1)}
@@ -2834,7 +2861,9 @@ function mountainGen(col){
   bannerPlane('REFUGE DU MONT FOLLE\n150 m','#3a2414','#ffe9c0',cxT,hT+3.1,bz1+.15,8,1.8,0,1,'#ffe9c0');
   // statue en or de samsam, le premier millionnaire de Ville Folle
   {const sx=cxT-14,sz=czT+10,G=[1,.78,.2];fl.box(sx-1.6,hT,sz-1.6,sx+1.6,hT+2,sz+1.6,[.85,.85,.82],{ao:.9});fl.box(sx-1.75,hT+2,sz-1.75,sx+1.75,hT+2.18,sz+1.75,G,{ao:1});addAABB(sx-1.6,sz-1.6,sx+1.6,sz+1.6,2);
-    try{bannerPlane('SAMSAM 👑\nPREMIER MILLIONNAIRE','#120a00','#ffd84a',sx+.81*1.66,hT+1.05,sz-.58*1.66,2.9,1.3,.81,-.58,'#ffd84a')}catch(e){}
+    // plaque sur pupitre devant la statue (avant : plaque cachée dans le coin du socle, illisible)
+    {const ux=.814,uz=-.581,qx=sx+ux*3.6,qz=sz+uz*3.6;fl.box(qx-.12,hT,qz-.12,qx+.12,hT+1.2,qz+.12,[.3,.22,.1],{ao:.9});fl.box(qx-.3,hT+1.15,qz-.3,qx+.3,hT+1.3,qz+.3,G,{ao:1});addCirc(qx,qz,.3,1.3);
+     try{bannerPlane('SAMSAM 👑\nPREMIER MILLIONNAIRE','#120a00','#ffd84a',qx+ux*.06,hT+2.15,qz+uz*.06,3.6,1.6,ux,uz,'#ffd84a',1.15);bannerPlane('SAMSAM 👑\nPREMIER MILLIONNAIRE','#120a00','#ffd84a',qx-ux*.06,hT+2.15,qz-uz*.06,3.6,1.6,-ux,-uz,'#ffd84a',1.15)}catch(e){}}
     setTimeout(()=>{try{mkActor(sx,hT+2.18,sz,Math.atan2(cxT-sx,czT-sz),mkLook({skin:G,shirt:G,pants:[.9,.68,.15],hair:G,shoe:G,cap:G,sc:2.4}),{pose:'cross',solid:false,rate:.3})}catch(e){}},0)}
   // antenne relais
   addCirc(cxT+12,czT+6,1.2,40);
@@ -3044,16 +3073,16 @@ const VT={
   super:{L:4.4,W:2.0,vmax:62,acc:19,brake:32,steer:.58,wb:2.6,cols:['#ffd60a','#ff006e','#00b4d8','#f8f9fa','#1b1b1e','#80ed99'],name:'Supercar',price:110000},
   samsam:{L:4.5,W:2.05,vmax:76,acc:25,brake:38,steer:.62,wb:2.65,cols:['#ffc300','#111111','#7b2cbf','#f8f9fa'],name:'La Samsam 👑',price:2500000,ded:'En hommage à samsam, le premier joueur de Ville Folle à avoir atteint 1 million de dollars 👑'},
   plane:{L:8.4,W:2.4,span:11,air:true,vmax:40,acc:8,brake:12,steer:.5,wb:3,vs:14,vr:20,climb:9,turn:.62,cols:['#f1f1f4','#e63946','#ffd166','#2f7bff'],name:'Avion de tourisme'},
-  jet:{L:14,W:2.7,span:9.8,air:true,price:1500000,vmax:78,acc:16,brake:20,steer:.5,wb:5,vs:26,vr:34,climb:15,turn:.8,cols:['#6b705c','#9ca3af','#4a4e3f'],name:'Avion de chasse'},
+  jet:{L:14,W:2.7,span:9.8,air:true,price:1500000,vmax:92,acc:21,brake:20,steer:.5,wb:5,vs:26,vr:34,climb:17,turn:.92,cols:['#6b705c','#9ca3af','#4a4e3f'],name:'Avion de chasse'},
   moto:{L:2.1,W:.85,vmax:46,acc:17,brake:26,steer:.72,wb:1.35,bike:1,cols:['#e63946','#1d4ed8','#111827','#f59e0b','#16a34a','#f8fafc'],name:'Moto',price:5500},
   motoS:{L:2.2,W:.85,vmax:68,acc:25,brake:32,steer:.68,wb:1.4,bike:1,cols:['#ff006e','#ffd60a','#00b4d8','#f8f9fa','#1b1b1e'],name:'Moto sport',price:38000},
   limo:{L:6.9,W:1.95,vmax:33,acc:7.5,brake:20,steer:.46,wb:4.4,cols:['#101014','#f1f1f4','#2a2a35'],name:'Limousine',price:55000},
   boat:{L:5.4,W:2.1,vmax:30,acc:8,brake:9,steer:.5,wb:3.2,boat:1,price:90000,cols:['#f1f1f4','#1d4ed8','#e63946','#111827','#ffd166'],name:'Bateau'},
   boatS:{L:6.2,W:2.2,vmax:40,acc:11,brake:10,steer:.48,wb:3.6,boat:1,cols:['#ff006e','#f8f9fa','#00b4d8','#1b1b1e'],name:'Hors-bord'},
   boatcop:{L:6,W:2.2,vmax:36,acc:10,brake:10,steer:.5,wb:3.4,boat:1,cols:['#f4f4f6'],name:'Police maritime'},
-  pjet:{L:17,W:2.6,span:14,air:true,price:6000000,vmax:96,acc:13,brake:18,steer:.45,wb:6,vs:24,vr:33,climb:13,turn:.62,cols:['#f8f9fa','#111827','#c9a227','#1d3fbf'],name:'Jet privé',lux:1},
+  pjet:{L:17,W:2.6,span:14,air:true,price:6000000,vmax:112,acc:17,brake:18,steer:.45,wb:6,vs:24,vr:33,climb:13,turn:.62,cols:['#f8f9fa','#111827','#c9a227','#1d3fbf'],name:'Jet privé',lux:1},
   helip:{L:9,W:2.6,span:2.6,air:true,heli:true,vmax:30,acc:10,brake:10,steer:.5,wb:4,price:350000,cols:['#f1f1f4','#111216','#c1121f','#ffd000','#1d3fbf'],name:'Hélicoptère'},
-  yacht:{L:24,W:6.6,vmax:26,acc:5,brake:6,steer:.32,wb:13,boat:1,price:750000,cols:['#f8f9fa','#111827','#1d3fbf'],name:'Yacht'}
+  yacht:{L:24,W:6.6,vmax:34,acc:7.5,brake:7,steer:.4,wb:13,boat:1,price:750000,cols:['#f8f9fa','#111827','#1d3fbf'],name:'Yacht'}
 };
 const SHOPCARS=['moto','mini','sedan','pickup','suv','van','muscle','sport','motoS','limo','super','samsam','helip','jet','pjet','boat','yacht'];
 const paintMats={};function paintMat(hex,fin){const k=hex+(fin||'');if(!paintMats[k]){const t=hexc(parseInt(hex.slice(1),16));paintMats[k]=fin==='mat'?mkMat({tint:t,spec:.08,shin:8,refl:.03}):fin==='chrome'?mkMat({tint:t.map(v=>min(1,v*.75+.25)),spec:2.2,shin:160,refl:.85}):mkMat({tint:t,spec:.95,shin:90,refl:.32})}return paintMats[k]}
@@ -4217,20 +4246,20 @@ function copFoot(p,dt){if(p.war&&!p.hot){warStep(p,dt);return}
   moveCollide(p,.3,dt);p.y=lerp(p.y,groundH(p.x,p.z,p.y+.6),min(1,dt*12));personVsCars(p,.3,false,dt)}
 const tracers=[];
 // premier obstacle entre deux points (murs, poteaux, arbres, voitures) → {x,y,z} ou null
-function shotBlocked(x0,y0,z0,x1,y1,z1,skipCar){
+function shotBlocked(x0,y0,z0,x1,y1,z1,skipCar,t0){
   const dx=x1-x0,dy=y1-y0,dz=z1-z0,L=hyp(dx,dy,dz);if(L<.8)return null;const ux=dx/L,uy=dy/L,uz=dz/L,end=L-.12,endS=L-.26;
   let best=end;
   for(const c of cars){if(c===P.car||c===skipCar)continue;if(abs(c.x-(x0+x1)/2)>L/2+6||abs(c.z-(z0+z1)/2)>L/2+6)continue;circlesOf(c,_pc);const r=c.s.W*.5;
     for(let k=0;k<3;k++){const ex=x0-_pc[k*2],ez=z0-_pc[k*2+1],a=ux*ux+uz*uz;if(a<1e-6)continue;const b=2*(ex*ux+ez*uz),cc=ex*ex+ez*ez-r*r,disc=b*b-4*a*cc;if(disc<0)continue;
       const t=(-b-sqrt(disc))/(2*a);if(t<.5||t>=best)continue;if(y0+uy*t<c.y+(c.s.air?2.5:1.45))best=t}}
-  for(let t=.5;t<min(best,endS);t+=.2){const x=x0+ux*t,y=y0+uy*t,z=z0+uz*t;const a=queryNear(x,z,.05);
+  for(let t=t0==null?.5:t0;t<min(best,endS);t+=.2){const x=x0+ux*t,y=y0+uy*t,z=z0+uz*t;const a=queryNear(x,z,.05);
     for(const it of a){if(y>=it.h)continue;if(it.circ){if((x-it.cx)*(x-it.cx)+(z-it.cz)*(z-it.cz)<max(it.r+.1,.38)**2){best=t;break}}
       else if(x>it.x0-.05&&x<it.x1+.05&&z>it.z0-.05&&z<it.z1+.05){best=t;break}}}
   return best<end?{x:x0+ux*best,y:y0+uy*best,z:z0+uz*best}:null}
 function cowShoot(p,px,pz,d){
   const acc=(p.mp?1.45:1)*clamp(.62-d/(p.mp?140:85),.1,.44)*(P.car?.85:1)*(wantedLevel()<=3?.78+.12*wantedLevel():1+.18*wantedLevel());let hit=Math.random()<acc;
   let hx=px+(hit?0:rnd(-1.6,1.6)),hy=1.1,hz=pz+(hit?0:rnd(-1.6,1.6));const mx=p.x+sin(p.yaw)*.5,mz=p.z+cos(p.yaw)*.5;
-  const bl=shotBlocked(mx,1.35,mz,hx,hy,hz,p.car||null);
+  const bl=shotBlocked(p.car?mx:p.x,1.35,p.car?mz:p.z,hx,hy,hz,p.car||null,p.car?.5:.05);
   if(bl){hit=false;hx=bl.x;hy=bl.y;hz=bl.z;fxSpark(hx,hy,hz,3);fxDust(hx,hy,hz,2)}
   tracers.push({a:[mx,1.35,mz],b:[hx,hy,hz],t:0});fxSpark(mx,1.35,mz,2);gunSound(p.x,p.z,.7);
   if(hit){const mk=p.mp?1.6:1;if(P.car){const c=P.car;hurtCar(c,(16+wantedLevel()*5)*mk);P.hp-=(3.2+wantedLevel()*1)*mk;P.hitFlash=.6;if(P.hp<=0)killPlayer()}else hurtPlayer((6.5+wantedLevel()*2.2)*mk)}}
@@ -4958,6 +4987,17 @@ function carShoot(dt){const c=P.car;if(!c||c.s.air)return;reloadStep(dt);P.shoot
   else if(r.type==='car'){hurtCar(r.obj,wDmg(w)*1.5);if(r.obj.mode==='ai'&&r.obj.ai)r.obj.ai.stopT=1;fxSpark(hx,hy,hz,4);onCrime(.03,r.obj.x,r.obj.z,false)}
   else if(r.type!=='none')fxDust(hx,hy,hz,3);
   scarePeds(c.x,c.z,30);if(wantedLevel()===0){let near=false;for(const k of cars)if(copUnit(k)&&hyp(k.x-c.x,k.z-c.z)<120)near=true;for(const p of peds)if(p.kind==='cop'&&hyp(p.x-c.x,p.z-c.z)<100)near=true;if(near)onCrime(.35,c.x,c.z,true,1)}}
+// ---------- mitrailleuse de l'hélicoptère (défaut de samsam) ----------
+function heliGun(dt){const c=P.car;if(!c||!c.s.heli)return;c.gunT=(c.gunT||0)-dt;if(!(IN.fire||BT.G)||c.gunT>0)return;c.gunT=1/11;
+  if(!c.gunMsg){c.gunMsg=1;say('🔫 Mitrailleuse de l’hélico : vise avec la caméra (clic / bouton 🔫)',2.4)}
+  let fx=CAM.tx-CAM.x,fy=-.3,fz=CAM.tz-CAM.z;const l0=hyp(fx,fz)||1;fx/=l0;fz/=l0;const nx=c.x+fx*3,ny=c.y-.4,nz=c.z+fz*3;
+  let best=null,bs=.12;const test=(o,x,y,z)=>{const dx=x-nx,dy=y-ny,dz=z-nz,l=hyp(dx,dy,dz);if(l<5||l>180)return;const ah=Math.acos(clamp((dx*fx+dz*fz)/(hyp(dx,dz)||1),-1,1));if(ah<bs){bs=ah;best={o,x,y,z}}};
+  for(const q of peds)if(q.state!=='dead'&&!q.kid&&!q.gone)test(q,q.x,(q.y||0)+1.1,q.z);for(const o of cars)if(o!==c&&o.mode!=='wreck')test(o,o.x,o.y+1,o.z);if(MP.on)for(const p of MP.players.values())if(p.x>-1000)test(p,p.x,(p.y||0)+1,p.z);for(const h of HELIS)if(!h.down)test(h,h.x,h.y+1.2,h.z);
+  if(best){fx=best.x-nx;fy=best.y-ny;fz=best.z-nz}else{const d=180;fy=-(c.y-groundH(c.x,c.z))/d}
+  {const l=hyp(fx,fy,fz)||1;fx/=l;fy/=l;fz/=l}const sp=.018;fx+=rnd(-sp,sp);fy+=rnd(-sp,sp);fz+=rnd(-sp,sp);
+  const r=rayCast(nx,ny,nz,fx,fy,fz,200,.5),hh=heliRayHit(nx,ny,nz,fx,fy,fz,r.t);if(hh){r.t=hh.t;r.type='heli';heliDamage(hh.h,22)}const hx=nx+fx*r.t,hy=ny+fy*r.t,hz=nz+fz*r.t;tracers.push({a:[nx,ny,nz],b:[hx,hy,hz],t:0,pl:1});
+  if(r.type==='mp')mpHit(r.obj,20,r.zone);else if(r.type==='ped'){if(!r.obj.kid)hitPed(r.obj,38,'player',r.zone)}else if(r.type==='car'&&r.obj!==c){hurtCar(r.obj,45);fxSpark(hx,hy,hz,4)}else{fxDust(hx,hy,hz,2);fxSpark(hx,hy,hz,2)}
+  gunSound(P.x,P.z,1);game.lastShot=game.t;if(Math.random()<.4)onCrime(.08,hx,hz,false)}
 // ---------- avion de chasse : canon, bombes, missiles ----------
 const BOMBS=[];
 function jetDir(c){const p=c.pitch||0,cp=cos(p);return[sin(c.yaw)*cp,-sin(p),cos(c.yaw)*cp]}
@@ -4977,7 +5017,7 @@ function jetWeapons(dt){const c=P.car;if(!c||c.type!=='jet'){if(P.car)P.car.lock
   {const alt=c.alt||c.y-groundH(c.x,c.z),t=alt>8?jetGroundCand(c):null;if(t&&t===c.bLockC){c.bLockT=(c.bLockT||0)+dt;if(c.bLockT>=.8&&c.bLock!==t){c.bLock=t;sfx('pick');say('🎯 Véhicule verrouillé pour la bombe ! Largue avec B ou bouton 💣',2.2)}}else{c.bLockC=t;c.bLockT=0;if(c.bLock&&t!==c.bLock)c.bLock=null}
    if(c.bLock&&(c.bLock.mode==='wreck'||c.bLock.dead))c.bLock=null}
   const d=jetDir(c),nx=c.x+d[0]*8,ny=c.y+1.1+d[1]*8,nz=c.z+d[2]*8;
-  if((IN.fire||BT.G)&&c.gunT<=0){c.gunT=1/14;let fx=d[0],fy=d[1],fz=d[2];const t=jetTarget(c,.05,320);
+  if((IN.fire||BT.G)&&c.gunT<=0){c.gunT=1/18;let fx=d[0],fy=d[1],fz=d[2];const t=jetTarget(c,.05,320);
     if(t){const ty=(t.y||0)+1;fx=t.x-nx;fy=ty-ny;fz=t.z-nz;const l=hyp(fx,fy,fz);fx/=l;fy/=l;fz/=l}
     const sp0=t?.004:.012;fx+=rnd(-sp0,sp0);fy+=rnd(-sp0,sp0);fz+=rnd(-sp0,sp0);
     const r=rayCast(nx,ny,nz,fx,fy,fz,320,.5),hh=heliRayHit(nx,ny,nz,fx,fy,fz,r.t);if(hh){r.t=hh.t;r.type='heli';heliDamage(hh.h,30)}const hx=nx+fx*r.t,hy=ny+fy*r.t,hz=nz+fz*r.t;tracers.push({a:[nx,ny,nz],b:[hx,hy,hz],t:0,pl:1});
@@ -4997,7 +5037,7 @@ function updateBombs(dt){for(let i=BOMBS.length-1;i>=0;i--){const b=BOMBS[i];b.t
     if(hit||b.t>20){const T=b.tgt;if(T&&hyp(T.x-b.x,T.z-b.z)<8){if(T.mode!==undefined)hurtCar(T,6000);else if(MP.on)mpHit(T,300,'car')}explosion(b.x,max(b.y,g+.3),b.z,12,320,'player');BOMBS.splice(i,1)}}}
 function drawBombs(){{const c=P.car;if(c&&c.type==='jet'){const bt=c.bLock||c.bLockC;if(bt){const pr=c.bLock?1:clamp((c.bLockT||0)/.8,0,1);bGlow.bill(bt.x,(bt.y||0)+2.4,bt.z,3+5*(1-pr),c.bLock?[1,.5,.05,.95]:[.3,1,.4,.55])}}if(c&&c.type==='jet'){const t=c.lock||c.lockC;if(t){const pr=c.lock?1:clamp(c.lockT||0,0,1),y=(t.y||0)+(HELIS.includes(t)?1.3:1);bGlow.bill(t.x,y,t.z,3+5*(1-pr),c.lock?[1,.15,.15,.9]:[1,.8,.2,.55])}}}for(const b of BOMBS){const l=hyp(b.vx,b.vy,b.vz)||1,dx=b.vx/l,dy=b.vy/l,dz=b.vz/l;bPlain.beam(b.x-dx*.7,b.y-dy*.7,b.z-dz*.7,b.x+dx*.5,b.y+dy*.5,b.z+dz*.5,.28,[.16,.18,.14,1]);bPlain.beam(b.x-dx*.95,b.y-dy*.95,b.z-dz*.95,b.x-dx*.7,b.y-dy*.7,b.z-dz*.7,.4,[.3,.32,.26,1])}}
 function playerDrive(dt){
-  const c=P.car;P.enterT=max(0,P.enterT-dt);carShoot(dt);jetWeapons(dt);
+  const c=P.car;P.enterT=max(0,P.enterT-dt);carShoot(dt);jetWeapons(dt);heliGun(dt);
   if(IN.use&&P.enterT<=0){IN.use=false;if(c.s.air&&((c.alt||0)>1.5||abs(c.vf||0)>9)){if(c.y-groundH(c.x,c.z)>14){exitCar(false);c.fallV=0;c.keep=true;FALLERS.push(c);return}say('Trop bas pour sauter en parachute : pose-toi et arrête-toi avant de descendre !',2.4)}else{const rf=c.s.heli&&c.y>3?BLDS.find(b=>b.roof&&c.x>b.roof.x0&&c.x<b.roof.x1&&c.z>b.roof.z0&&c.z<b.roof.z1&&abs(c.y-b.roof.h)<1.2):null;exitCar(false);if(rf){P.roof=rf.roof;P.y=rf.roof.h;pGround();say('🏙️ Sur le toit · reprends l’hélico pour repartir',2.5)}return}}IN.use=false;
   const air=!!c.s.air,sb=!air&&!!KB.ShiftLeft,inp={thr:sb?0:max(0,IN.sy),brk:max(max(0,-IN.sy),sb?1:0),steer:IN.sx,hb:air||sb?false:IN.hb,sb};
   if(GB.cr&&!air){if(inp.brk>0||inp.hb){GB.cr=false;say('🎯 Régulateur coupé',1.2);gbUI()}else if(inp.thr>0){GB.held=true}else{if(GB.held){GB.held=false;GB.tg=max(abs(c.vf||0),GB.tg);gbUI()}const err=GB.tg-(c.vf||0);inp.thr=clamp(err/2.5,0,1);if(err<-1.2)inp.brk=clamp(-err/8,0,.5)}} // Maj gauche = frein en voiture
@@ -5164,7 +5204,7 @@ function heliUpdate(dt){const L=wantedLevel(),want=game.state!=='play'||P.dead?0
     const fx=sin(h.yaw),fz=cos(h.yaw);h.pitch=lerp(h.pitch,clamp((h.vx*fx+h.vz*fz)*.012,-.25,.25),min(1,dt*3));h.roll=lerp(h.roll,clamp((h.vx*fz-h.vz*fx)*-.01,-.25,.25),min(1,dt*3));
     // tireur à bord (4 étoiles et plus ; à 3 étoiles il suit seulement)
     h.shootT-=dt;if(L>=4&&sees&&h.shootT<=0&&!P.dead){h.shootT=rnd(.8,1.5);const ox=h.x,oy=h.y+.8,oz=h.z,ex=tg.x+rnd(-1.6,1.6),ey=(tg.y||0)+1+rnd(-.6,.6),ez=tg.z+rnd(-1.6,1.6);
-      tracers.push({a:[ox,oy,oz],b:[ex,ey,ez],t:0});gunSound(ox,oz,.8);if(Math.random()<.42){if(P.car)hurtCar(P.car,55);else hurtPlayer(11)}}}}
+      const hb=shotBlocked(ox,oy,oz,ex,ey,ez,null,2);if(hb){fxSpark(hb.x,hb.y,hb.z,3);tracers.push({a:[ox,oy,oz],b:[hb.x,hb.y,hb.z],t:0});gunSound(ox,oz,.8)}else{tracers.push({a:[ox,oy,oz],b:[ex,ey,ez],t:0});gunSound(ox,oz,.8);if(Math.random()<.42){if(P.car)hurtCar(P.car,55);else hurtPlayer(11)}}}}}
 function heliSeesAny(){for(const h of HELIS)if(heliSees(h))return true;return false}
 function drawAptsTW(){drawApts();drawTurfs()}
 function drawApts(){const t=gtime.t;for(const a of APTS){if(abs(a.x-CAM.x)>90||abs(a.z-CAM.z)>90)continue;const own=P.homes.includes(a.id);bGlow.bill(a.x,2.4+sin(t*2)*.1,a.z,.85,own?[1,.85,.3,.9]:[.3,1,.45,.85])}}
@@ -5366,9 +5406,9 @@ function shopRender(){
       h+='<div class="it" style="border-color:#4aa3ff88"><div class="tx"><b>🔗 Gang et potes liés</b><small>Avec les membres de ton gang et tes potes : si l’un de vous est recherché près de l’autre, la police vous traque tous les deux. Et vous pouvez vous prêter vos véhicules.</small></div></div>';
       for(const p of L)for(const t of p.gar)if(!VT[t].air||VT[t].heli||t==='pjet')h+='<div class="it"><div class="tx"><b>'+hx(VT[t].name)+'</b><small>de '+hx(pN(p))+'</small></div><div class="bt2"><button data-a="borrow" data-t="'+hx(p.id)+'|'+t+'">🔑 Emprunter</button></div></div>'}}
   else if(k==='taxi'){h+='<div class="it"><div class="tx"><b>⛴️ Bateau-taxi · 300 $ la traversée</b><small>Choisis ton île. Pour revenir, il y a un ponton-taxi sur chaque île.</small></div></div>';
-    ISL.forEach((I,i)=>{if(I.id==='priv'&&!isleOwned())return;const seen=(game.isles||[]).includes(I.id);h+='<div class="it"><div class="tx"><b>'+(seen?'✅ ':'❔ ')+I.n+'</b><small>'+({par:'Villas, bar de plage, véhicules · relié par le pont',car:'⚠️ Gardée par le cartel · caisse de billets',pha:'Le grand phare',pir:'Épave et coffre au trésor',mou:'Petit îlot sauvage',cor:'Petit îlot sauvage',vol:'🌋 Volcan de 80 m et bunker secret (loin !)',priv:'🏝️ Ton île privée',sau:'Grande île sauvage avec des collines',req:'Îlot isolé'}[I.id]||'')+'</small></div><div class="bt2"><button data-a="taxi" data-t="'+i+'"'+(game.money<300?' disabled':'')+'>Y aller</button></div></div>'})}
+    ISL.forEach((I,i)=>{if(I.id==='priv'&&!isleOwned())return;const seen=(game.isles||[]).includes(I.id);h+='<div class="it"><div class="tx"><b>'+(seen?'✅ ':'❔ ')+I.n+'</b><small>'+({par:'Villas, bar de plage, véhicules · relié par le pont',car:'⚠️ Gardée par le cartel · caisse de billets',pha:'Le grand phare',pir:'Épave et coffre au trésor',mou:'Petit îlot sauvage',cor:'Petit îlot sauvage',fort:'⛔ Zone interdite gardée par l’armée · coffre de 60 000 $',vol:'🌋 Volcan de 80 m et bunker secret (loin !)',priv:'🏝️ Ton île privée',sau:'Grande île sauvage avec des collines',req:'Îlot isolé'}[I.id]||'')+'</small></div><div class="bt2"><button data-a="taxi" data-t="'+i+'"'+(game.money<300?' disabled':'')+'>Y aller</button></div></div>'})}
   else if(k==='leg'){const left=legLeft(),cd=left>0?0:1;h+='<div class="it" style="border-color:#ff3d5a"><div class="tx"><b>☠☠☠☠☠ Difficulté : presque impossible</b><small>Une seule vie, chrono serré, police et tueurs d’élite en masse. Si tu échoues, tu perds la préparation. Prépare-toi : gilet, soins, grosses armes, véhicule rapide.'+'<br>🎟️ Coups disponibles : <b>'+left+' / '+LEG_MAX+'</b> (10 coups toutes les 20 min)'+(left<=0?' · prochain dans '+legWait()+' min':'')+(game.legWins?'<br>👑 Coups légendaires réussis : '+game.legWins:'')+'</small></div></div>';
-    for(const L of LEGS)h+='<div class="it"><div class="tx"><b>'+L.t+'</b><small><b style="color:#ffd84a">Prime : '+fmt$(L.r)+'</b> · préparation '+fmt$(L.cost)+'<br>'+L.d+(L.id==='myth'?(()=>{const mm=mythMissing();return '<br><b style="color:'+(mm.length?'#ff6b6b':'#3cff7a')+'">'+(mm.length?'🔒 Il te manque : '+mm.join(' · '):'✅ Tu as le meilleur équipement du jeu !')+'</b>'})():'')+'</small></div><div class="bt2"><button data-a="leg" data-t="'+L.id+'"'+(cd>0||game.mission||game.money<L.cost?' disabled':'')+'>Lancer</button></div></div>'}
+    for(const L of LEGS)h+='<div class="it"><div class="tx"><b>'+L.t+'</b><small><b style="color:#ffd84a">Prime : '+fmt$(L.r)+'</b> · préparation '+fmt$(L.cost)+'<br>'+L.d+(L.id==='myth'?(()=>{const mm=mythMissing();return '<br><b style="color:'+(mm.length?'#ff6b6b':'#3cff7a')+'">'+(mm.length?'🔒 Il te manque : '+mm.join(' · '):'✅ Tu as le meilleur équipement du jeu !')+'</b>'})():'')+'</small></div><div class="bt2" style="flex-wrap:wrap"><button data-a="leg" data-t="'+L.id+'"'+(cd>0||game.mission||game.money<L.cost?' disabled':'')+'>Lancer</button><button data-a="legco" data-t="'+L.id+'"'+(cd>0||game.mission||game.money<L.cost||!coopMates().length?' disabled':'')+'>👥 Avec mes potes</button></div></div>'}
   else if(k==='repair'){const c=P.car;if(!c){h+='<div class="it"><div class="tx"><b>Monte dans un véhicule pour le réparer</b></div></div>'}else{const pc=Math.round(clamp(c.hp,0,1000)/10),cost=repairCost(c);
     h+='<div class="it"><div class="tx"><b>🔧 '+c.s.name+' · état '+pc+' %'+(c.flat?' · pneus crevés':'')+'</b>'+shBar(pc,pc>60?'#39d98a':pc>30?'#ffb703':'#ff3d5a')+'<small>Le prix dépend du véhicule et des dégâts.</small></div><div class="bt2"><button data-a="repair" data-t="fix"'+(pc>=99&&!c.flat||game.money<cost?' disabled':'')+'>Réparer · '+fmt$(cost)+'</button></div></div>'}
     h+='<div class="it"><div class="tx"><b>🧰 Kit de réparation · '+fmt$(KIT_PRICE)+'</b><small>Répare 50 % où tu veux (touche H ou bouton 🧰 dans un véhicule). Tu en as '+(P.med.r|0)+' / 3.</small></div><div class="bt2"><button data-a="repair" data-t="kit"'+(game.money<KIT_PRICE||(P.med.r|0)>=3?' disabled':'')+'>Acheter</button></div></div>'}
@@ -5409,6 +5449,9 @@ function shopRender(){
    else h+='<div class="it" style="border-color:#ffd84a88"><div class="tx"><b>💼 Contrats</b><small>Primes, enlèvement contre rançon, contrebande</small></div><div class="bt2" style="flex-wrap:wrap"><button data-a="job" data-t="bounty">🎯 Prime (3–6 k$)</button><button data-a="job" data-t="ransom">💼 Rançon (25–40 k$)</button><button data-a="job" data-t="smug">🚐 Contrebande (4–8 k$)</button></div></div>'}
   {const n=BGS.filter(q=>peds.includes(q)&&q.state!=='dead').length;h+='<div class="it"><div class="tx"><b>🕴️ Gardes du corps ('+n+'/2)</b><small>Ils te suivent partout et tirent sur les flics et les gangs qui t’attaquent</small></div><div class="bt2"><button data-a="bghire"'+(n>=2||game.money<3000?' disabled':'')+'>Engager · 3 000 $</button>'+(n?'<button data-a="bgfire">Renvoyer</button>':'')+'</div></div>'}
   h+='<div class="it" style="border-color:#39d98a88"><div class="tx"><b>💸 Envoyer de l’argent</b><small>À un joueur connecté avec toi en ligne'+(MP.on?'':' (rejoins le multijoueur)')+'</small></div><div class="bt2"><button data-a="paym"'+(MP.on?'':' disabled')+'>Ouvrir</button></div></div>';
+  {const I=game.coopInv;if(I&&game.t-I.t<180&&MP.players.has(I.from))h+='<div class="it" style="border-color:#4aa3ff"><div class="tx"><b>👥 '+hx(I.name)+' t’invite !</b><small>'+(I.lg?'Coup légendaire':'Mission')+' : '+hx(I.title)+' · aide-le et touche la moitié de la prime</small></div><div class="bt2"><button data-a="coopj">🤝 Rejoindre</button><button data-a="coopno">Non merci</button></div></div>';
+   if(game.coop)h+='<div class="it" style="border-color:#4aa3ff"><div class="tx"><b>🤝 En équipe avec '+hx(game.coop.name)+'</b><small>'+hx(game.coop.title)+' · son point est sur ta carte</small></div><div class="bt2"><button data-a="coopq">Quitter</button></div></div>';
+   h+='<div class="it" style="border-color:#4aa3ff88"><div class="tx"><b>👥 Missions avec mes potes : '+(COOP.on?'OUI':'NON')+'</b><small>Quand tu lances une mission, une quête de l’histoire ou un coup légendaire, tes potes et ton gang connectés sont invités. S’ils t’aident, ils touchent la moitié de la prime'+(MP.on?' · '+coopMates().length+' pote(s) connecté(s)':' (rejoins le multijoueur)')+'</small></div><div class="bt2"><button data-a="coopt">'+(COOP.on?'Désactiver':'Activer')+'</button></div></div>'}
   h+='<div class="it" style="border-color:#ff3d5a"><div class="tx"><b>💀 Coups légendaires</b><small>Braquages presque impossibles · jusqu’à 500 000 $</small></div><div class="bt2"><button data-a="legm">Ouvrir</button></div></div>';
   h+='<div class="it" style="border-color:#ffb70388"><div class="tx"><b>💡 Boîte à idées</b><small>Propose une amélioration, vote : mises à jour 2 fois par jour</small></div><div class="bt2"><button data-a="idees">Ouvrir</button></div></div>';
   h+='<div class="it" style="border-color:#4aa3ff88"><div class="tx"><b>💬 Mes potes</b><small>Écris à tes potes et invite-les à jouer avec toi'+(ACC()?'':' (connecte-toi à ton compte)')+'</small></div><div class="bt2"><button data-a="potes">Ouvrir</button></div></div>';
@@ -5473,6 +5516,11 @@ $('shop').addEventListener('click',e=>{
   if(a==='taxi'){taxiGo(ty);return}
   if(a==='legm'){game.shopOpen='leg';shopRender();return}
   if(a==='leg'){legStart(ty);return}
+  if(a==='legco'){COOP.next=true;legStart(ty);if(!game.mission)COOP.next=false;return}
+  if(a==='coopj'){coopJoin();return}
+  if(a==='coopno'){game.coopInv=null;shopRender();return}
+  if(a==='coopt'){COOP.on=!COOP.on;try{localStorage.setItem('vf-coop',COOP.on?'1':'0')}catch(e){}shopRender();return}
+  if(a==='coopq'){game.coop=null;game.wp=null;shopRender();return}
   if(a==='repair'){if(ty==='fix')repairDo();else kitBuy();return}
   if(a==='paym'){game.shopOpen='pay';shopRender();return}
   if(a==='pay'){const i=ty.lastIndexOf(':'),id=ty.slice(0,i),p=MP.players.get(id);let v=ty.slice(i+1);if(v==='?'){v=prompt('Combien veux-tu envoyer à '+(p?pN(p):'ce joueur')+' ?','5000');if(v===null)return;v=+String(v).replace(/[\s.$]/g,'')}if(!p){shopMsg('Ce joueur n’est plus en ligne',1);return}if(payTo(p,+v)){shopMsg('💸 '+fmt$(Math.floor(+v))+' envoyés à '+pN(p));shopRender()}return}
@@ -5655,16 +5703,16 @@ function pedSpotNear(cx,cz,rmin,rmax){
   return null}
 const mDead=c=>!c||c.hp<=0||c.mode==='wreck'||c.mode==='burning'||c.dead||!cars.includes(c);
 const pAlive=p=>p.state!=='dead'&&peds.includes(p);
-function setMission(m){game.mission=m;MS_ACTIVE=true}
-function failMission(why){const m=game.mission;if(!m)return;game.mission=null;MS_ACTIVE=false;bigMsg('Mission échouée','<small>'+why+'</small>',3,'#e33');sfx('fail');if(m.cleanup)m.cleanup();m.src.cool=30}
-function winMission(reward){const m=game.mission;if(!m)return;reward=Math.round(reward*(1+min(game.done,40)*.02)/10)*10;game.mission=null;MS_ACTIVE=false;game.money+=reward;game.done++;bigMsg('Mission réussie','<small>+'+reward+' $</small>',3.2,'#8f5');sfx('win');if(m.cleanup)m.cleanup();m.src.cool=45;if(m.story!==undefined)storyDone(m.story);
+function setMission(m){game.mission=m;MS_ACTIVE=true;try{coopInvite(m)}catch(e){}}
+function failMission(why){const m=game.mission;if(!m)return;coopEnd(m,false,0);game.mission=null;MS_ACTIVE=false;bigMsg('Mission échouée','<small>'+why+'</small>',3,'#e33');sfx('fail');if(m.cleanup)m.cleanup();m.src.cool=30}
+function winMission(reward){const m=game.mission;if(!m)return;reward=Math.round(reward*(1+min(game.done,40)*.02)/10)*10;game.mission=null;MS_ACTIVE=false;game.money+=reward;game.done++;coopEnd(m,true,reward);bigMsg('Mission réussie','<small>+'+reward+' $</small>',3.2,'#8f5');sfx('win');if(m.cleanup)m.cleanup();m.src.cool=45;if(m.story!==undefined)storyDone(m.story);
   else if(game.mode==='story'&&storyIdx()<STORY.length&&storyLeft()>0){game.storyRep=(game.storyRep|0)+1;const l=storyLeft();
     setTimeout(()=>{if(l>0)say('Histoire : encore '+l+' contrat'+(l>1?'s':'')+' avant le chapitre '+(storyIdx()+1),3.2);else{bigMsg('Chapitre débloqué !','<small>Cherche la lettre H bleue sur la carte</small>',3.6,'#8cf');setupStory()}},3400);saveGame()}}
 
 // ---------- petite mécanique de missions « par étapes » ----------
 function startM(src,o){
   const m={src,start:{x:P.car?P.car.x:P.x,z:P.car?P.car.z:P.z},title:o.title,hint:'',t:0,limit:o.limit||0,targets:[],si:-1,st:null,prog:0,o,
-    next(){this.si++;const f=o.stages[this.si];
+    coopIds:null,next(){this.si++;const f=o.stages[this.si];
       if(!f){winMission(typeof o.reward==='function'?o.reward(this):o.reward);return}
       this.st=f(this)||{};this.hint=this.st.hint||'';this.targets=this.st.targets?this.st.targets(this):[];
       if(this.st.enter)this.st.enter(this);if(this.st.say)say(this.st.say,3)},
@@ -6508,7 +6556,7 @@ const MP_URL='wss://sbnkndyvmhmfyijilmqd.supabase.co/realtime/v1/websocket',MP_K
 const MP_ADJ=['Rapide','Malin','Fou','Brave','Rusé','Joyeux','Calme','Super','Turbo','Zen','Cosmique','Épique'];
 const MP_ANI=['Renard','Panda','Lynx','Tigre','Hibou','Dauphin','Koala','Faucon','Loup','Ours','Lapin','Requin'];
 const MP_MSGS=['Salut !','Bien joué !','Suis-moi !','Attention !','Merci !','Aïe !','Rendez-vous ici !','On fait une course ?'];
-const MP={pvp:'boss',pvpT:0,ride:null,on:false,ws:null,room:'',id:'',a:0,b:0,ref:1,hb:0,players:new Map(),sendT:0,ready:false,onClose:null,lastRx:0};
+const MP={pvp:'all',pvpT:0,ride:null,on:false,ws:null,room:'',id:'',a:0,b:0,ref:1,hb:0,players:new Map(),sendT:0,ready:false,onClose:null,lastRx:0};
 function mpNameOf(a,b){return MP_ANI[b%MP_ANI.length]+' '+MP_ADJ[a%MP_ADJ.length]}
 function fixedNick(){const a=ACC();if(a&&a.p)return a.p;let n='';try{n=localStorage.getItem('vf-nick')||''}catch(e){}return n}
 function mpRandomName(){MP.a=rint(0,MP_ADJ.length-1);MP.b=rint(0,MP_ANI.length-1);$('mpNick').value=mpNameOf(MP.a,MP.b)}
@@ -6542,6 +6590,7 @@ function mpRecv(ev,d){
   if(!p){if(MP.players.size>=15)return;p={id:d.i,x:0,z:0,y:0,yaw:0,tx:0,tz:0,ty:0,tyaw:0,sp:0,ph:0,car:null,col:'#cc2222',wp:0,say:'',sayT:0,look:mpLook(d.i),a:0,b:0,rx:0,fresh:true,ghost:null};MP.players.set(d.i,p);mpSend('hi',{i:MP.id,a:MP.a,b:MP.b,n:MP.nick})}
   p.rx=performance.now();if(typeof d.cr==='string')p.crew=crewClean(d.cr)||null;if(typeof d.n==='string'){const n=mpCleanName(d.n);if(n.length>=2)p.n=n}if(d.bo!==undefined)p.boss=!!d.bo&&String(p.n||'').toLowerCase()==='bigboss';
   if(ev==='share'){if(Array.isArray(d.to)&&d.to.includes(MP.id)){const v=clamp(d.v|0,0,20000);if(v>0){addHotLoot(v);sfx('cash');bigMsg('🤝 Butin partagé','<small>+'+v.toLocaleString('fr-FR')+' $ de '+pN(p)+' · sème la police pour le garder</small>',3,'#ffd84a')}}return}
+  if(ev==='coop'||ev==='cjn'||ev==='cwin'||ev==='cfail'){coopRecv(ev,p,d);return}
   if(ev==='race'){raceInvite(p,d);return}
   if(ev==='rfin'){raceFinishOther(p,d);return}
   if(ev==='hi'){p.a=(d.a|0)%MP_ADJ.length;p.b=(d.b|0)%MP_ANI.length;return}
@@ -6569,7 +6618,26 @@ function mpRecv(ev,d){
 // gang ou potes : la police et les voitures sont liées (défaut signalé par samsam)
 const FRIENDS=new Set();async function friendsLoad(){const a=ACC();if(!a||!a.pin)return;try{const r=await(await fetch('https://sbnkndyvmhmfyijilmqd.supabase.co/rest/v1/rpc/gp_social',{method:'POST',headers:{apikey:MP_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_pseudo:a.p,p_pin:a.pin})})).json();if(r&&r.ok){FRIENDS.clear();for(const f of r.friends||[])if(f.n)FRIENDS.add(String(f.n).toLowerCase())}}catch(e){}}
 const mpLinked=p=>!!p&&((MP.crew&&p.crew===MP.crew)||(p.n&&FRIENDS.has(String(p.n).toLowerCase())));
-function linkUpdate(dt){if(!MP.on||P.dead||game.state!=='play'||game.inside)return;game.linkT=(game.linkT||0)-dt;if(game.linkT>0)return;game.linkT=.5;
+// ---------- missions entre potes (défauts de samsam : grandes quêtes et coups légendaires avec ses amis) ----------
+const COOP={on:true,next:false};try{COOP.on=localStorage.getItem('vf-coop')!=='0'}catch(e){}
+const coopMates=()=>MP.on?[...MP.players.values()].filter(p=>mpLinked(p)&&p.x>-1000):[];
+function coopInvite(m){if(!MP.on)return;const force=COOP.next;COOP.next=false;if(!COOP.on&&!force)return;const L=coopMates();if(!L.length){if(force)say('👥 Aucun pote ni membre de ton gang connecté pour l’instant',2.6);return}
+  m.coopIds=new Set();mpSend('coop',{i:MP.id,t:L.map(p=>p.id),n:String(m.title||'Mission').slice(0,40),lg:m.src===LEG.src?1:0});say('👥 Invitation envoyée à '+L.length+' pote'+(L.length>1?'s':'')+' : '+L.map(pN).join(', '),3.2)}
+function coopEnd(m,won,reward){if(!m||!m.coopIds||!m.coopIds.size)return;const ids=[...m.coopIds];
+  if(won){const v=Math.min(250000,Math.round(reward*.5/10)*10);mpSend('cwin',{i:MP.id,t:ids,v,n:String(m.title||'').slice(0,40)})}else mpSend('cfail',{i:MP.id,t:ids})}
+function coopRecv(ev,p,d){const me=Array.isArray(d.t)&&d.t.includes(MP.id);if(!me)return;
+  if(ev==='coop'){if(!mpLinked(p))return;game.coopInv={from:p.id,name:pN(p),title:String(d.n||'Mission').slice(0,40),lg:!!d.lg,t:game.t};sfx('pick');
+    bannerPop('👥 <span style="color:#ffd166">'+hx(pN(p))+'</span> lance '+(d.lg?'un coup légendaire':'une mission')+' : '+hx(game.coopInv.title)+' · ouvre le téléphone pour le rejoindre','#123a6aee',6000);return}
+  if(ev==='cjn'){const m=game.mission;if(m&&m.coopIds){m.coopIds.add(p.id);say('🤝 '+pN(p)+' te rejoint pour « '+m.title+' »',3);sfx('win')}return}
+  if(ev==='cwin'){if(!game.coop||game.coop.host!==p.id)return;const v=clamp(d.v|0,0,250000),near=hyp(p.x-P.x,p.z-P.z)<250;game.coop=null;game.wp=null;
+    if(near&&v>0){game.money+=v;sfx('cash');sfx('win');bigMsg('🤝 Mission réussie en équipe !','<small>'+hx(String(d.n||''))+' · ta part : '+fmt$(v)+'</small>',3.6,'#ffd84a');saveGame()}
+    else bigMsg('🤝 Tes potes ont réussi','<small>Mais tu étais trop loin pour toucher ta part (plus de 250 m)</small>',3.2,'#8cf');return}
+  if(ev==='cfail'){if(!game.coop||game.coop.host!==p.id)return;game.coop=null;game.wp=null;bigMsg('Mission ratée','<small>'+hx(pN(p))+' a échoué… ce sera pour la prochaine</small>',3,'#e33');return}}
+function coopJoin(){const I=game.coopInv;if(!I)return;const p=MP.players.get(I.from);game.coopInv=null;closeShop();if(!p){say('Ton pote n’est plus connecté',2.2);return}
+  game.coop={host:p.id,name:I.name,title:I.title};mpSend('cjn',{i:MP.id,t:[p.id]});bigMsg('🤝 '+(I.lg?'COUP LÉGENDAIRE':'MISSION')+' EN ÉQUIPE','<small>'+hx(I.title)+' avec '+hx(I.name)+' · rejoins-le (point sur la carte) et aide-le à réussir : tu touches la moitié de la prime</small>',4,'#4aa3ff')}
+function coopUpdate(dt){const C=game.coop;if(!C)return;const p=MP.players.get(C.host);if(!p||!MP.on){game.coop=null;game.wp=null;say('Ton pote a quitté la partie : la mission en équipe s’arrête',3);return}
+  game.coopT=(game.coopT||0)-dt;if(game.coopT<=0){game.coopT=1.5;if(p.x>-1000){game.wp={x:p.x,z:p.z};ROUTE.wk=''}}}
+function linkUpdate(dt){coopUpdate(dt);if(!MP.on||P.dead||game.state!=='play'||game.inside)return;game.linkT=(game.linkT||0)-dt;if(game.linkT>0)return;game.linkT=.5;
   for(const p of MP.players.values()){if(!mpLinked(p)||!(p.x>-1000))continue;const d=hyp(p.x-P.x,p.z-P.z);if(d>90)continue;
     if(p.wv>(game.wanted||0)+.25){const was=wantedLevel();game.wanted=p.wv;game.seenT=0;game.lastSeen={x:P.x,z:P.z};if(wantedLevel()>was&&(!game.linkMsgT||game.t-game.linkMsgT>20)){game.linkMsgT=game.t;say('🚨 '+pN(p)+' est recherché et tu es avec lui : la police vous traque tous les deux !',3.5)}}}}
 const BORROW={c:null};
@@ -6721,7 +6789,7 @@ addEventListener('keydown',e=>{if(e.target&&e.target.tagName==='INPUT'&&e.target
 $('bChat').addEventListener('pointerdown',e=>{e.preventDefault();qchatToggle()});
 $('bLock').addEventListener('pointerdown',e=>{e.preventDefault();mpToggleLock()});
 addEventListener('keydown',e=>{if(e.code==='KeyL'&&game.state==='play'&&MP.on&&P.car&&!game.paused&&!game.shopOpen)mpToggleLock()});
-setInterval(()=>{document.body.classList.toggle('fps',!!CAM.fps);document.body.classList.toggle('injet',!!(P.car&&P.car.type==='jet'));document.body.classList.toggle('incar',!!P.car);document.body.classList.toggle('inair',!!(P.car&&P.car.s.air));document.body.classList.toggle('incop',!!(P.car&&P.car.cop&&!P.car.swat));document.body.classList.toggle('canrob',!!robStore());document.body.classList.toggle('canplate',!!plateTarget()&&!robStore());document.body.classList.toggle('canpay',!!racketTurf())},250);
+setInterval(()=>{document.body.classList.toggle('fps',!!CAM.fps);document.body.classList.toggle('injet',!!(P.car&&P.car.type==='jet'));document.body.classList.toggle('inheli',!!(P.car&&P.car.s.heli));document.body.classList.toggle('incar',!!P.car);document.body.classList.toggle('inair',!!(P.car&&P.car.s.air));document.body.classList.toggle('incop',!!(P.car&&P.car.cop&&!P.car.swat));document.body.classList.toggle('canrob',!!robStore());document.body.classList.toggle('canplate',!!plateTarget()&&!robStore());document.body.classList.toggle('canpay',!!racketTurf())},250);
 bindBtn('bRob',()=>startRob(),null);bindBtn('bBomb',()=>{IN.bomb=true},null);bindBtn('bMis',()=>{IN.missile=true},null);bindBtn('bG',()=>{BT.G=true},()=>{BT.G=false});bindBtn('bPlate',()=>startSwap(),null);bindBtn('bPay',()=>payRacket(),null);bindBtn('bVig',()=>startVigilante(),null);
 addEventListener('pagehide',()=>{if(MP.on)mpSend('bye',{i:MP.id})});
 // ---------- panneau du titre ----------
@@ -7660,7 +7728,7 @@ function titleCam(dt){const a=game.t*.07,r=70;CAM.x=SPAWN.x+cos(a)*r;CAM.z=SPAWN
     catch(e){m.textContent='Impossible de joindre le serveur'}b.disabled=false}};
   document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go()})();
 // ---------- version du jeu + mise à jour obligatoire ----------
-const GAME_VER='1.1.13',GAME_DATE='02/12/2026';
+const GAME_VER='1.1.14',GAME_DATE='02/12/2026';
 (function(){const t=document.createElement('div');t.id='verTag';t.textContent='Ville Folle 3D · v'+GAME_VER+' · '+GAME_DATE;t.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(2px + env(safe-area-inset-bottom));z-index:9999;font:600 10.5px system-ui,sans-serif;color:#fff;opacity:.55;text-shadow:0 1px 2px #000;pointer-events:none;white-space:nowrap';(document.body?Promise.resolve():new Promise(r=>addEventListener('DOMContentLoaded',r))).then(()=>document.body.appendChild(t))})();
 const verNum=v=>String(v||'0').split('.').map(n=>parseInt(n,10)||0);
 function verNewer(a,b){const A=verNum(a),B=verNum(b);for(let i=0;i<Math.max(A.length,B.length);i++){if((A[i]||0)>(B[i]||0))return true;if((A[i]||0)<(B[i]||0))return false}return false}

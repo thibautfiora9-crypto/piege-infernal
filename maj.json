@@ -1,7 +1,19 @@
 {
-  "next": "aujourd’hui vers 8 h",
+  "next": "aujourd’hui vers 11 h 30",
   "status": {},
   "updates": [
+    {
+      "t": "2026-12-02T10:30:00+01:00",
+      "title": "Version 1.1.14 · défauts de samsam corrigés",
+      "items": [
+        "Missions, quêtes et coups légendaires avec tes potes : bouton « 👥 Avec mes potes », invitation dans le téléphone, et la moitié de la prime pour ceux qui aident.",
+        "PvP activé par défaut en multijoueur (pas de tir ami dans ton gang).",
+        "Les bots et l’hélico de police ne tirent plus à travers les murs et les toits.",
+        "Nouvelle Île Forteresse : gardée par l’armée, un mégaphone avertit les intrus, coffre de 60 000 $.",
+        "Mitrailleuse sur l’hélicoptère, avion de chasse, jet privé et yacht plus rapides.",
+        "La plaque de la statue de samsam est enfin lisible, et plus de bandes bizarres dans l’eau."
+      ]
+    },
     {
       "t": "2026-12-02T09:00:00+01:00",
       "title": "Version 1.1.13 · compte obligatoire et bans d’appareils",
@@ -122,6 +134,30 @@
     "1": {
       "s": "fait",
       "n": "Gang et potes liés : étoiles de police partagées quand vous êtes ensemble (moins de 90 m), et prêt de véhicules entre vous (menu Gang)."
+    },
+    "2": {
+      "s": "fait",
+      "n": "Plaque de la statue lisible (sur un pupitre devant), plus de bandes de trottoir dans l’eau, nouvelle Île Forteresse gardée par l’armée avec un mégaphone qui avertit les intrus."
+    },
+    "3": {
+      "s": "fait",
+      "n": "Yacht plus rapide et maniable, avion de chasse plus rapide avec un canon plus rapide, jet privé plus rapide, mitrailleuse sur l’hélicoptère."
+    },
+    "4": {
+      "s": "fait",
+      "n": "PvP activé par défaut en multijoueur : les joueurs peuvent se tuer entre eux (pas de tir ami dans un même gang)."
+    },
+    "5": {
+      "s": "fait",
+      "n": "Missions et quêtes de l’histoire avec tes potes : ils reçoivent une invitation et touchent la moitié de la prime s’ils t’aident."
+    },
+    "6": {
+      "s": "fait",
+      "n": "Les bots ne tirent plus à travers les murs (même collés à un mur), et l’hélico de police non plus à travers les toits."
+    },
+    "7": {
+      "s": "fait",
+      "n": "Bouton « 👥 Avec mes potes » sur chaque coup légendaire."
     }
   }
 }
