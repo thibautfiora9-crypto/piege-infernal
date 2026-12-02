@@ -8,6 +8,7 @@ const BASE=process.env.BASE||'http://localhost:8765/';
   const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
   const errs=[],ok=[];const fail=(w,e)=>errs.push(w+' : '+String(e&&e.message||e).slice(0,200));
   const page=async()=>{const pg=await b.newPage({viewport:{width:1000,height:600}});pg.on('pageerror',e=>fail(pg.url().split('/').pop(),e));pg.on('dialog',d=>d.accept());
+    await pg.addInitScript(()=>{try{if(!localStorage.getItem('piege-cu'))localStorage.setItem('piege-cu',JSON.stringify({p:'testeur',pin:'1234'}))}catch(e){}});
     await pg.route(/supabase|fonts\.g/,r=>{const u=r.request().url();if(/rpc\/(idea_list|rate_list|gp_social|adm_)/.test(u))return r.fulfill({status:200,contentType:'application/json',body:'{"ok":true,"ideas":[],"updates":[],"friends":[],"incoming":[],"outgoing":[],"now":[],"recent":[],"days":[],"ua":[],"pages":[],"bans":[],"list":[]}'});r.abort()});return pg};
   // 1. pages du site
   for(const f of['index.html','idees.html','potes.html','admin.html','jeu.html','g-fps.html']){try{const pg=await page();await pg.goto(BASE+f,{waitUntil:'load',timeout:60000});await pg.waitForTimeout(1500);ok.push(f);await pg.close()}catch(e){fail(f,e)}}

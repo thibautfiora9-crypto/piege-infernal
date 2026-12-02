@@ -1,7 +1,15 @@
 {
-  "next": "demain vers 8 h",
+  "next": "aujourd’hui vers 8 h",
   "status": {},
   "updates": [
+    {
+      "t": "2026-12-02T09:00:00+01:00",
+      "title": "Version 1.1.13 · compte obligatoire et bans d’appareils",
+      "items": [
+        "Il faut maintenant un compte pour jouer à tous les jeux du site (c’est gratuit : un pseudo et un code PIN).",
+        "Quand un joueur est banni, ses appareils sont bannis aussi, même s’il crée un nouveau compte."
+      ]
+    },
     {
       "t": "2026-12-01T18:00:00Z",
       "title": "Version 1.1.12 · correctif de samsam",

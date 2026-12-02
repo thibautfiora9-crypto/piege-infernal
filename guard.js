@@ -15,6 +15,14 @@
     (document.body||document.documentElement).appendChild(d);try{document.exitPointerLock&&document.exitPointerLock()}catch(e){}
     // coupe le son et les entrées
     ['keydown','keyup','mousedown','touchstart','pointerdown','click'].forEach(function(ev){addEventListener(ev,function(e){if(!d.contains(e.target)){e.stopImmediatePropagation();e.preventDefault()}},true)})}
+  // Compte obligatoire pour jouer (seuls l'accueil, l'admin, les idées et les potes restent ouverts)
+  var FREE={index:1,admin:1,idees:1,potes:1};
+  function hasAcct(){var a=null;try{a=JSON.parse(get('piege-cu')||'null')}catch(e){}return!!(a&&a.p&&a.pin)}
+  function acctScreen(){if(hasAcct()||document.getElementById('pi-acct'))return;var d=document.createElement('div');d.id='pi-acct';
+    d.style.cssText='position:fixed;inset:0;z-index:2147483646;background:radial-gradient(circle,#1d1033,#07040d);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;font-family:Inter,-apple-system,system-ui,sans-serif';
+    d.innerHTML='<div style="font-size:72px">🔒</div><div style="font:900 clamp(28px,7vw,52px) Impact,Oswald,sans-serif;letter-spacing:1px;color:#ffd166">CRÉE TON COMPTE POUR JOUER</div><div style="font-size:17px;margin-top:10px;opacity:.9;max-width:520px">C’est gratuit et ça prend 10 secondes : un pseudo et un code PIN. Ta progression sera sauvegardée sur tous tes appareils.</div><a href="index.html#compte" style="margin-top:22px;padding:14px 26px;border-radius:14px;background:linear-gradient(135deg,#ff3d5a,#ffb703);color:#fff;font-weight:900;font-size:19px;text-decoration:none">👤 Créer mon compte / me connecter</a>';
+    document.body.appendChild(d)}
+  if(!FREE[page]&&!hasAcct()){document.readyState==='loading'?addEventListener('DOMContentLoaded',acctScreen):acctScreen()}
   var cached=null;try{cached=JSON.parse(get('pi-ban')||'null')}catch(e){}
   if(cached&&(!cached.until||new Date(cached.until)>new Date()))document.readyState==='loading'?addEventListener('DOMContentLoaded',function(){banScreen(cached)}):banScreen(cached);
   var LOCAL=location.hostname==='localhost'||location.hostname==='127.0.0.1'; // pas de statistiques en test local
