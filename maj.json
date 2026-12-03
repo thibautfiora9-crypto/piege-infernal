@@ -8,6 +8,14 @@
   },
   "updates": [
     {
+      "t": "2026-12-04T03:00:00+01:00",
+      "title": "Version 1.1.31 · sauter du pont et des immeubles",
+      "items": [
+        "🌉 À pied, tu peux sauter par-dessus le muret des ponts et des viaducs (appuie sur SAUT en courant vers le bord). Du pont de l’Île Paradis, tu plonges dans la mer !",
+        "🏙️ Sur les toits, saute au bord pour plonger dans le vide. Appuie sur SAUT en l’air pour ouvrir ton parachute, sinon attention à la chute !"
+      ]
+    },
+    {
       "t": "2026-12-04T02:00:00+01:00",
       "title": "Version 1.1.30 · assurance moins chère",
       "items": [
