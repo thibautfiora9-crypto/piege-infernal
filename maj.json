@@ -8,6 +8,14 @@
   },
   "updates": [
     {
+      "t": "2026-12-03T23:00:00+01:00",
+      "title": "Version 1.1.27 · belles portes et animation d’entrée",
+      "items": [
+        "🚪 Nouvelles portes : portes en bois avec auvent et lampes pour les immeubles, portes vitrées pour les bureaux, portes noir et or pour les tours de luxe, rideau métallique pour les entrepôts.",
+        "🎬 Animation quand tu entres : ton perso se place devant, la porte s’ouvre (le rideau se lève dans les entrepôts), la lumière sort, fondu au noir et le nom du lieu s’affiche."
+      ]
+    },
+    {
       "t": "2026-12-03T22:00:00+01:00",
       "title": "Version 1.1.26 · on peut entrer dans tous les bâtiments",
       "items": [
