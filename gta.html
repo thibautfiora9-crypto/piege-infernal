@@ -453,7 +453,7 @@ input,textarea{-webkit-user-select:text!important;user-select:text!important;-we
 #chatlog{position:fixed;left:12px;bottom:calc(46% + env(safe-area-inset-bottom));max-width:min(460px,62vw);z-index:4;pointer-events:none;font:700 16px/1.4 system-ui,sans-serif;background:#0008;border-radius:12px;padding:4px 10px;color:#fff;text-shadow:0 1px 3px #000,0 0 6px #000;display:none}
 body.mp #chatlog{display:block}
 #qchat button{background:#0b0a1ee8;color:#fff;border:2px solid #ffb703;border-radius:8px;padding:8px 14px;font:600 15px system-ui,sans-serif;text-align:left;cursor:pointer}
-body.mp #bChat{display:flex}#bLock{display:none;right:calc(12px + env(safe-area-inset-right));top:calc(276px + env(safe-area-inset-top))}body.mp.incar #bLock{display:flex}#bRob{display:none;left:50%;transform:translateX(-50%);bottom:calc(150px + env(safe-area-inset-bottom));width:96px;height:96px;font-size:34px;background:#2a7a2acc;border-color:#fff}body.canrob #bRob{display:flex}#bPlate{display:none;left:50%;transform:translateX(-50%);bottom:calc(150px + env(safe-area-inset-bottom));width:90px;height:90px;font-size:30px;background:#3a4a6acc}body.canplate #bPlate{display:flex}#bPay{display:none;left:50%;transform:translateX(-50%);bottom:calc(250px + env(safe-area-inset-bottom));width:90px;height:90px;font-size:30px;background:#2a7a2acc}body.canpay #bPay{display:flex}
+body.mp #bChat{display:flex}#bLock{display:none;right:calc(12px + env(safe-area-inset-right));top:calc(276px + env(safe-area-inset-top))}body.mp.incar #bLock{display:flex}#bVanish{display:none;right:calc(12px + env(safe-area-inset-right));top:calc(330px + env(safe-area-inset-top))}body.incar #bVanish{display:flex}#bRob{display:none;left:50%;transform:translateX(-50%);bottom:calc(150px + env(safe-area-inset-bottom));width:96px;height:96px;font-size:34px;background:#2a7a2acc;border-color:#fff}body.canrob #bRob{display:flex}#bPlate{display:none;left:50%;transform:translateX(-50%);bottom:calc(150px + env(safe-area-inset-bottom));width:90px;height:90px;font-size:30px;background:#3a4a6acc}body.canplate #bPlate{display:flex}#bPay{display:none;left:50%;transform:translateX(-50%);bottom:calc(250px + env(safe-area-inset-bottom));width:90px;height:90px;font-size:30px;background:#2a7a2acc}body.canpay #bPay{display:flex}
 #bBomb,#bMis{display:none;right:calc(210px + env(safe-area-inset-right));width:64px;height:64px;font-size:24px;flex-direction:column}#bBomb{bottom:calc(122px + env(safe-area-inset-bottom))}#bFly{display:none;right:calc(210px + env(safe-area-inset-right));bottom:calc(122px + env(safe-area-inset-bottom));width:64px;height:64px;font-size:24px;flex-direction:column}body.inrocket #bFly{display:flex}#bMis{bottom:calc(196px + env(safe-area-inset-bottom))}body.injet #bBomb,body.injet #bMis{display:flex}body.injet #bG,body.inair.inheli #bG{display:flex!important}
 #bG{display:none;right:calc(130px + env(safe-area-inset-right));bottom:calc(122px + env(safe-area-inset-bottom));width:70px;height:70px;font-size:26px}body.incar #bG{display:flex}body.inair #bG{display:none!important}#bVig{display:none;right:calc(12px + env(safe-area-inset-right));top:calc(330px + env(safe-area-inset-top))}body.incop #bVig{display:flex}#bChat{display:none;right:calc(12px + env(safe-area-inset-right));top:calc(222px + env(safe-area-inset-top))}
 body.mp #mpHud{display:block}
@@ -480,7 +480,7 @@ body.cine #hud,body.cine #touch,body.cine #hitf,body.cine #dlg,body.cine #mpHud,
 <div id="touch">
  <div id="stick"><div id="knob"></div></div>
  <div class="bt act" id="bA">🔫</div><div class="bt" id="bB">⤴</div><div class="bt" id="bC">🚗</div><div class="bt" id="bD">🏃</div><div class="bt" id="bE">🔫</div><div class="bt" id="bF">🎯<small>VISER</small></div>
- <div class="tb" id="bPause">⏸</div><div class="tb" id="bView">📷</div><div class="tb" id="bRadio">📻</div><div class="tb" id="bPhone">📱</div><div class="tb" id="bChat">💬</div><div class="tb" id="bLock">🔒</div><div class="bt" id="bBomb">💣<small>BOMBE</small></div><div class="bt" id="bFly">🚀<small>VOL</small></div><div class="bt" id="bMis">🚀<small>MISSILE</small></div><div class="bt" id="bRob">💰<small>BRAQUER</small></div><div class="tb" id="bVig">🚨</div><div class="bt" id="bG">🔫<small>TIRER</small></div><div class="bt" id="bPlate">🔧<small>PLAQUE</small></div><div class="bt" id="bPay">💵<small>PAYER</small></div>
+ <div class="tb" id="bPause">⏸</div><div class="tb" id="bView">📷</div><div class="tb" id="bRadio">📻</div><div class="tb" id="bPhone">📱</div><div class="tb" id="bChat">💬</div><div class="tb" id="bLock">🔒</div><div class="tb" id="bVanish">💨</div><div class="bt" id="bBomb">💣<small>BOMBE</small></div><div class="bt" id="bFly">🚀<small>VOL</small></div><div class="bt" id="bMis">🚀<small>MISSILE</small></div><div class="bt" id="bRob">💰<small>BRAQUER</small></div><div class="tb" id="bVig">🚨</div><div class="bt" id="bG">🔫<small>TIRER</small></div><div class="bt" id="bPlate">🔧<small>PLAQUE</small></div><div class="bt" id="bPay">💵<small>PAYER</small></div>
 </div>
 <div class="ov" id="title">
  <h1>VILLE<br><span>FOLLE</span></h1>
@@ -3029,6 +3029,8 @@ const WX={kind:'clear',kr:0,kf:0,t:0,next:200};
 function weatherUpdate(dt){WX.t+=dt;if(WX.t>WX.next){WX.t=0;WX.next=rnd(240,480);const r=Math.random(),k=r<.3?'rain':r<.45?'fog':'clear';
     if(k!==WX.kind){WX.kind=k;if(game.state==='play')say(k==='rain'?'🌧️ Il commence à pleuvoir : les routes glissent !':k==='fog'?'🌫️ Le brouillard tombe sur la ville…':'☀️ Le temps se dégage',3)}}
   WX.kr=lerp(WX.kr,WX.kind==='rain'?1:0,min(1,dt*.06));WX.kf=lerp(WX.kf,WX.kind==='fog'?1:0,min(1,dt*.05))}
+let AIRK=0;function airFog(){const c=P.car,t=c&&(c.s.air||c.fly)&&game.state==='play'?clamp(((c.y-groundH(c.x,c.z))-6)/35,0,1):0;AIRK+=(t-AIRK)*.04;if(AIRK<.005)return;
+  ENV.fogN=lerp(ENV.fogN,650,AIRK);ENV.fogF=lerp(ENV.fogF,1330,AIRK)} // en vol : on voit toute la ville, sans brume
 function applyWeather(){const r=WX.kr,f=WX.kf;if(r<.01&&f<.01)return;const G=[.42,.45,.5],F=[.72,.74,.77];
   if(r>.01){const d=1-.45*r;ENV.top=mixc(ENV.top,mulc(G,.8+.2*(1-ENV.night)),.75*r);ENV.hor=mixc(ENV.hor,mulc(G,1-.5*ENV.night),.6*r);ENV.sunC=mulc(ENV.sunC,1-.7*r);ENV.sky=mulc(ENV.sky,d);ENV.cloud=mulc(ENV.cloud,1-.35*r);ENV.fogN*=1-.5*r;ENV.fogF*=1-.4*r;ENV.fogC=mixc(ENV.fogC,mulc(G,1-.6*ENV.night),.7*r)}
   if(f>.01){ENV.fogN=lerp(ENV.fogN,1,f);ENV.fogF=lerp(ENV.fogF,75,f);ENV.fogC=mixc(ENV.fogC,mulc(F,1-.6*ENV.night),.85*f);ENV.hor=mixc(ENV.hor,ENV.fogC,.7*f);ENV.sunC=mulc(ENV.sunC,1-.45*f)}}
@@ -4513,6 +4515,18 @@ function copSpawn(){if(P.car&&P.car.s.boat)return boatCopSpawn();
     if(deckH(px,pz)>=0||(visSphere(px,1,pz,3)&&hyp(px-P.x,pz-P.z)<180))continue;let ok=true;for(const c of cars)if(abs(c.x-px)<8&&abs(c.z-pz)<8){ok=false;break}if(!ok)continue;
     const sw=wantedLevel()>=4&&Math.random()<.4,c=mkCar(sw?'van':'cop',px,pz,atan2(DX[d],DZ[d]),'cop',sw?'#15171c':undefined);c.hasDriver=true;c.cop=true;if(sw){c.swat=true;c.label='Fourgon du SWAT'}return c}
   return null}
+function vanishCar(){if(game.state!=='play'||P.dead)return;let c=P.car;
+  if(!c){const L=P.lastCar;if(L&&cars.includes(L)&&L!==P.car)c=L}
+  if(!c){say('💨 Monte dans un véhicule pour le faire disparaître',2);return}
+  if(!c.owned&&(game.mission||game.job)){say('💨 Pas pendant une mission ou un contrat (sauf tes propres véhicules)',2.4);sfx('fail');return}
+  if(c===P.car){const air=c.s.air||c.fly,alt=air?(c.alt||0):0;
+    if(air&&alt>1.5&&c.y-groundH(c.x,c.z)<=14){say('💨 Trop bas : pose-toi d’abord (ou monte plus haut pour sauter en parachute)',2.6);return}
+    if(c.s.boat&&!boatLand(c)){say('💨 Approche-toi d’un quai ou de la plage d’abord',2.2);return}
+    c.fly=false;exitCar(false);if(P.car)return}
+  fxDust(c.x,c.y+1,c.z,6,[.85,.85,.9]);sfx('door');
+  if(c.owned){c.stored=true;c.vx=c.vz=c.vf=0;const g=P.garage[c.type];if(g)g.hp=c.hp}
+  removeCar(c);if(P.lastCar===c)P.lastCar=null;
+  say(c.owned?'💨 '+c.s.name+' rangé au garage (téléphone → Mes voitures pour le faire revenir)':'💨 Véhicule disparu',2.6)}
 function removeCar(c){const i=cars.indexOf(c);if(i>=0)cars.splice(i,1)}
 function trafficUpdate(dt){
   game.tTraf=(game.tTraf||0)-dt;
@@ -4597,7 +4611,7 @@ function exitCar(emergency){
   if(!ok){P.x=c.x+lx*(c.s.W/2+.9);P.z=c.z+lz*(c.s.W/2+.9)}
   P.y=groundH(P.x,P.z,c.y+.5);P.vx=c.vx*.5;P.vz=c.vz*.5;P.vy=emergency?3:0;P.ground=!emergency;P.yaw=c.yaw+PI/2;
   if(c.s.air&&c.y-groundH(c.x,c.z)>14){P.y=c.y-1.5;P.ground=false;P.vy=0;P.vx=c.vx*.35;P.vz=c.vz*.35;P.para=1;emergency=false;setTimeout(()=>say('🪂 Chute libre ! Appuie sur SAUT pour ouvrir le parachute',3),50)}
-  c.mode=c.mode==='burning'||c.mode==='wreck'?c.mode:'idle';c.keep=!!c.owned;if(!emergency&&hyp(c.vx,c.vz)<6){c.vx*=.3;c.vz*=.3;c.vf=(c.vf||0)*.3}P.car=null;sfx('door');
+  P.lastCar=c;c.mode=c.mode==='burning'||c.mode==='wreck'?c.mode:'idle';c.keep=!!c.owned;if(!emergency&&hyp(c.vx,c.vz)<6){c.vx*=.3;c.vz*=.3;c.vf=(c.vf||0)*.3}P.car=null;sfx('door');
   if(emergency){P.ragdoll=1.4}
   if(c.s.boat){if(land){P.x=land.x;P.z=land.z}else respawnAt(HOSP,0,true);P.y=groundH(P.x,P.z);P.vx=P.vz=0;P.ragdoll=0;P.ground=true;c.mode='parked';c.sleep=false}
   CAM.free=0}
@@ -5398,7 +5412,7 @@ const fmt$=n=>n.toLocaleString('fr-FR')+' $';
 function shBar(p,c){return'<div class="bar"><i style="width:'+clamp(p,0,100)+'%;background:'+(c||'#ffb703')+'"></i></div>'}
 function shopRender(){
   const k=game.shopOpen;if(!k)return;$('shMoney').textContent=fmt$(game.money);
-  $('shTitle').textContent=k==='casino'?'CASINO FORTUNA · Tente ta chance':k==='ach'?'SUCCÈS · Tes trophées':k==='biz'?'IMMOBILIER · Rachète des commerces':k==='tune'?'GARAGE TURBO · Pièces auto':k==='gun'?'AMMU-FOLLE · Armes & munitions':k==='talk'?'💬 DISCUSSION':k==='yachtm'?'🛥️ TON YACHT':k==='pay'?'💸 ENVOYER DE L’ARGENT':k==='pharma'?'💊 PHARMACIE · Soins':k==='repair'?(game.repWhere==='gas'?'⛽ STATION-SERVICE · Atelier':'🔧 GARAGE · Réparations'):k==='leg'?'💀 COUPS LÉGENDAIRES':k==='taxi'?'⛴️ BATEAU-TAXI':k==='fish'?'🎣 PÊCHE':k==='gang'?'👥 GANG':k==='lux'?'⭐ ATOUTS & LUXE':k==='biz'?'🏢 IMMOBILIER':k==='phone'?'TÉLÉPHONE · Mes voitures':k==='missions'?'MISSIONS · Choisis ta prochaine mission':k==='style'?(SHOP_FOCUS==='salon'?'COIFFEUR · Change de tête':'MODE FOLLE · Change de tenue'):'AUTO FOLLE · Concessionnaire';
+  $('shTitle').textContent=k==='casino'?'CASINO FORTUNA · Tente ta chance':k==='ach'?'SUCCÈS · Tes trophées':k==='biz'?'IMMOBILIER · Rachète des commerces':k==='tune'?'GARAGE TURBO · Pièces auto':k==='gun'?'AMMU-FOLLE · Armes & munitions':k==='talk'?'💬 DISCUSSION':k==='yachtm'?'🛥️ TON YACHT':k==='pay'?'💸 ENVOYER DE L’ARGENT':k==='track'?'📍 TRAQUER UN JOUEUR':k==='pharma'?'💊 PHARMACIE · Soins':k==='repair'?(game.repWhere==='gas'?'⛽ STATION-SERVICE · Atelier':'🔧 GARAGE · Réparations'):k==='leg'?'💀 COUPS LÉGENDAIRES':k==='taxi'?'⛴️ BATEAU-TAXI':k==='fish'?'🎣 PÊCHE':k==='gang'?'👥 GANG':k==='lux'?'⭐ ATOUTS & LUXE':k==='biz'?'🏢 IMMOBILIER':k==='phone'?'TÉLÉPHONE · Mes voitures':k==='missions'?'MISSIONS · Choisis ta prochaine mission':k==='style'?(SHOP_FOCUS==='salon'?'COIFFEUR · Change de tête':'MODE FOLLE · Change de tenue'):'AUTO FOLLE · Concessionnaire';
   let h='';
   if(k==='gun'){
     for(let i=1;i<WEAPONS.length;i++){const w=WEAPONS[i],own=P.own[i],am=P.ammo[i]|0;
@@ -5448,6 +5462,9 @@ function shopRender(){
   else if(k==='repair'){const c=P.car;if(!c){h+='<div class="it"><div class="tx"><b>Monte dans un véhicule pour le réparer</b></div></div>'}else{const pc=Math.round(clamp(c.hp,0,1000)/10),cost=repairCost(c);
     h+='<div class="it"><div class="tx"><b>🔧 '+c.s.name+' · état '+pc+' %'+(c.flat?' · pneus crevés':'')+'</b>'+shBar(pc,pc>60?'#39d98a':pc>30?'#ffb703':'#ff3d5a')+'<small>Le prix dépend du véhicule et des dégâts.</small></div><div class="bt2"><button data-a="repair" data-t="fix"'+(pc>=99&&!c.flat||game.money<cost?' disabled':'')+'>Réparer · '+fmt$(cost)+'</button></div></div>'}
     h+='<div class="it"><div class="tx"><b>🧰 Kit de réparation · '+fmt$(KIT_PRICE)+'</b><small>Répare 50 % où tu veux (touche H ou bouton 🧰 dans un véhicule). Tu en as '+(P.med.r|0)+' / '+MED_CAP.r+'.</small></div><div class="bt2"><button data-a="repair" data-t="kit"'+(game.money<KIT_PRICE||(P.med.r|0)>=MED_CAP.r?' disabled':'')+'>Acheter</button></div></div>'}
+  else if(k==='track'){const L=MP.on?[...MP.players.values()].filter(p=>p.x>-1000):[];
+    if(!L.length)h+='<div class="it"><div class="tx"><b>Aucun joueur en ligne à suivre</b><small>Rejoins le multijoueur : les joueurs connectés apparaissent ici</small></div></div>';
+    for(const p of L){const on=game.track&&game.track.id===p.id;h+='<div class="it"'+(on?' style="border-color:#ff8a3d"':'')+'><div class="tx"><b>'+hx(pN(p))+'</b><small>à '+Math.round(hyp(p.x-P.x,p.z-P.z))+' m</small></div><div class="bt2"><button data-a="track" data-t="'+(on?'':hx(p.id))+'">'+(on?'Arrêter':'📍 Suivre')+'</button></div></div>'}}
   else if(k==='pay'){const L=MP.on?[...MP.players.values()].filter(p=>p.x>-1000||p.n):[];
     h+='<div class="it"><div class="tx"><b>💸 Ton argent : '+fmt$(game.money)+'</b><small>Choisis un joueur et un montant. Tu peux aussi écrire /pay Pseudo Montant dans le chat.</small></div></div>';
     if(!L.length)h+='<div class="it"><div class="tx"><b>Personne en ligne</b><small>Il faut être en multijoueur avec d’autres joueurs.</small></div></div>';
@@ -5484,6 +5501,8 @@ function shopRender(){
   {const J=game.job;if(J)h+='<div class="it" style="border-color:#ffd84a88"><div class="tx"><b>💼 Contrat en cours : '+J.title+'</b><small>'+J.info+'</small></div><div class="bt2"><button data-a="jobquit">Abandonner</button></div></div>';
    else h+='<div class="it" style="border-color:#ffd84a88"><div class="tx"><b>💼 Contrats</b><small>Primes, enlèvement contre rançon, contrebande</small></div><div class="bt2" style="flex-wrap:wrap"><button data-a="job" data-t="bounty">🎯 Prime (3–6 k$)</button><button data-a="job" data-t="ransom">💼 Rançon (25–40 k$)</button><button data-a="job" data-t="smug">🚐 Contrebande (4–8 k$)</button></div></div>'}
   {const n=BGS.filter(q=>peds.includes(q)&&q.state!=='dead').length;h+='<div class="it"><div class="tx"><b>🕴️ Gardes du corps ('+n+'/2)</b><small>Ils te suivent partout et tirent sur les flics et les gangs qui t’attaquent</small></div><div class="bt2"><button data-a="bghire"'+(n>=2||game.money<3000?' disabled':'')+'>Engager · 3 000 $</button>'+(n?'<button data-a="bgfire">Renvoyer</button>':'')+'</div></div>'}
+  h+='<div class="it"><div class="tx"><b>💨 Faire disparaître mon véhicule</b><small>Celui où tu es (ou le dernier que tu as pris). Tes véhicules achetés retournent au garage, gratuit. Raccourci : touche ⌫ (retour arrière) ou bouton 💨</small></div><div class="bt2"><button data-a="vanish">Faire disparaître</button></div></div>';
+  h+='<div class="it" style="border-color:#ff8a3d88"><div class="tx"><b>📍 Traquer un joueur</b><small>'+(game.track?'Tu suis '+hx(game.track.n)+' : son point bouge sur ta carte':'Un point sur la carte qui suit un joueur en continu')+(MP.on?'':' (rejoins le multijoueur)')+'</small></div><div class="bt2"><button data-a="trackm"'+(MP.on?'':' disabled')+'>Ouvrir</button>'+(game.track?'<button data-a="track" data-t="">Arrêter</button>':'')+'</div></div>';
   h+='<div class="it" style="border-color:#39d98a88"><div class="tx"><b>💸 Envoyer de l’argent</b><small>À un joueur connecté avec toi en ligne'+(MP.on?'':' (rejoins le multijoueur)')+'</small></div><div class="bt2"><button data-a="paym"'+(MP.on?'':' disabled')+'>Ouvrir</button></div></div>';
   {const I=game.coopInv;if(I&&game.t-I.t<180&&MP.players.has(I.from))h+='<div class="it" style="border-color:#4aa3ff"><div class="tx"><b>👥 '+hx(I.name)+' t’invite !</b><small>'+(I.lg?'Coup légendaire':'Mission')+' : '+hx(I.title)+' · aide-le et touche la moitié de la prime</small></div><div class="bt2"><button data-a="coopj">🤝 Rejoindre</button><button data-a="coopno">Non merci</button></div></div>';
    if(game.coop)h+='<div class="it" style="border-color:#4aa3ff"><div class="tx"><b>🤝 En équipe avec '+hx(game.coop.name)+'</b><small>'+hx(game.coop.title)+' · son point est sur ta carte</small></div><div class="bt2"><button data-a="coopq">Quitter</button></div></div>';
@@ -5560,6 +5579,9 @@ $('shop').addEventListener('click',e=>{
   if(a==='coopq'){game.coop=null;game.wp=null;shopRender();return}
   if(a==='repair'){if(ty==='fix')repairDo();else kitBuy();return}
   if(a==='paym'){game.shopOpen='pay';shopRender();return}
+  if(a==='vanish'){closeShop();vanishCar();return}
+  if(a==='trackm'){game.shopOpen='track';shopRender();return}
+  if(a==='track'){if(!ty){game.track=null;game.wp=null;shopMsg('📍 Tu ne suis plus personne');shopRender();return}const p=MP.players.get(ty);if(!p)return;game.track={id:p.id,n:pN(p)};game.trackT=0;trackUpdate(1);shopMsg('📍 Tu suis '+pN(p)+' : son point bouge sur ta carte');shopRender();return}
   if(a==='pay'){const i=ty.lastIndexOf(':'),id=ty.slice(0,i),p=MP.players.get(id);let v=ty.slice(i+1);if(v==='?'){v=prompt('Combien veux-tu envoyer à '+(p?pN(p):'ce joueur')+' ?','5000');if(v===null)return;v=+String(v).replace(/[\s.$]/g,'')}if(!p){shopMsg('Ce joueur n’est plus en ligne',1);return}if(payTo(p,+v)){shopMsg('💸 '+fmt$(Math.floor(+v))+' envoyés à '+pN(p));shopRender()}return}
   if(a==='yachtm'){if(ty==='helm')yachtHelm();else yachtCabin();return}
   if(a==='job'){closeShop();jobStart(ty);return}
@@ -5614,11 +5636,12 @@ function buyCar(type){const s=VT[type];if(P.garage[type]){shopMsg('Tu as déjà 
   if(game.money<s.price){shopMsg('Pas assez d’argent ('+fmt$(s.price)+')',1);sfx('fail');return}
   game.money-=s.price;P.garage[type]={col:s.cols[SHOP_COL[type]|0]||s.cols[0]};spawnOwned(type);
   shopMsg(s.boat?'Félicitations ! Ton '+s.name.toLowerCase()+' t’attend au ponton de la Marina, au bord de la mer (voir la carte).':'Félicitations ! Ta '+s.name.toLowerCase()+' t’attend devant le magasin.');sfx('cash');sfx('win');shopRender();say('Nouvelle voiture : '+s.name+' !',3)}
-function carLost(c){return!c||!cars.includes(c)||c.mode==='wreck'||c.mode==='burning'||c.dead||c.hp<=0}
+function carLost(c){if(c&&c.stored)return false;return!c||!cars.includes(c)||c.mode==='wreck'||c.mode==='burning'||c.dead||c.hp<=0}
 function callCar(type){const c=OWN[type],g=P.garage[type];if(!g)return;
   if(c===P.car){shopMsg('Tu es déjà dedans !',1);return}
   if(carLost(c)){g.lost=true;shopRender();return}
   if(game.money<SPAWN_FEE){shopMsg('Il faut '+fmt$(SPAWN_FEE)+' pour la faire venir',1);sfx('fail');return}game.money-=SPAWN_FEE;
+  if(c.stored){c.stored=false;if(!cars.includes(c))cars.push(c)}
   const sp=spotFor(type,garageSpot(c.s.L));c.x=sp.x;c.z=sp.z;c.y=groundH(sp.x,sp.z);c.yaw=sp.yaw;c.vx=c.vz=c.yawRate=0;c.vf=0;c.mode='idle';c.sleep=false;c.burn=0;ownFix(c);
   shopMsg('Ta '+c.s.name.toLowerCase()+' t’attend devant le magasin'+(c.hp<990?' (état : '+Math.round(c.hp/10)+' %, pense à la réparer)':'')+'.');sfx('door');shopRender()}
 function insureCar(type){const g=P.garage[type],s=VT[type],ins=Math.round(s.price*.2);if(!g)return;
@@ -5644,7 +5667,7 @@ function nearSpot(L){
   const f=cand[0]||{x:px+fx*8,z:pz+fz*8,yaw,al:'z'};
   for(let i=cars.length-1;i>=0;i--){const c=cars[i];if(c!==P.car&&(c.mode==='parked'||c.mode==='idle'||c.mode==='wreck')&&!c.keep&&abs(c.x-f.x)<3.6&&abs(c.z-f.z)<((c.s.L+L)/2+1.2))cars.splice(i,1)}
   return f}
-function towCar(type){const g=P.garage[type],c=OWN[type];if(!g||!c||carLost(c))return;if(game.money<SPAWN_FEE){shopMsg('Il faut '+fmt$(SPAWN_FEE),1);sfx('fail');return}
+function towCar(type){const g=P.garage[type],c=OWN[type];if(!g||!c||carLost(c))return;if(c.stored){c.stored=false;if(!cars.includes(c))cars.push(c)}if(game.money<SPAWN_FEE){shopMsg('Il faut '+fmt$(SPAWN_FEE),1);sfx('fail');return}
   const px=P.car?P.car.x:P.x,pz=P.car?P.car.z:P.z,sp=SPRAYS.length?SPRAYS.reduce((a,b)=>hyp(b.x-px,b.z-pz)<hyp(a.x-px,a.z-pz)?b:a):null;if(!sp){shopMsg('Aucun garage trouvé',1);return}
   if(c===P.car)exitCar(true);game.money-=SPAWN_FEE;c.x=sp.x;c.z=sp.z;c.y=groundH(sp.x,sp.z);c.vx=c.vz=c.vf=c.yawRate=0;c.mode='idle';c.sleep=false;c.keep=true;game.wp={x:sp.x,z:sp.z,name:'Garage : ton '+c.s.name.toLowerCase()};ROUTE.wk='';
   sfx('cash');shopMsg('🛻 Ton '+c.s.name.toLowerCase()+' est remorqué au garage le plus proche (GPS réglé). Monte dedans là-bas pour le réparer.');shopRender()}
@@ -5666,7 +5689,7 @@ function deliverCar(type){const g=P.garage[type],s=VT[type];if(!g)return;
   if(game.money<fee){shopMsg('Pas assez d’argent ('+fmt$(fee)+')',1);sfx('fail');return}
   const sp=hereSpot(type)||spotFor(type,nearSpot(s.L));game.money-=fee;const here=!!sp.here;
   if(lost){g.lost=false;OWN[type]=null;c=mkCar(type,sp.x,sp.z,sp.yaw,'idle',g.col||s.cols[0]);c.owned=true;c.keep=true;c.hasDriver=false;c.label=s.name+' (à toi)';OWN[type]=c}
-  else{c.x=sp.x;c.z=sp.z;c.y=groundH(sp.x,sp.z);c.yaw=sp.yaw;c.vx=c.vz=c.yawRate=0;c.vf=0;c.mode='idle';c.sleep=false;c.burn=0;c.dead=0;c.keep=true}ownFix(c);
+  else{if(c.stored){c.stored=false;if(!cars.includes(c))cars.push(c)}c.x=sp.x;c.z=sp.z;c.y=groundH(sp.x,sp.z);c.yaw=sp.yaw;c.vx=c.vz=c.yawRate=0;c.vf=0;c.mode='idle';c.sleep=false;c.burn=0;c.dead=0;c.keep=true}ownFix(c);
   for(let i=0;i<14;i++)PT.add(sp.x+rnd(-1.5,1.5),rnd(.2,1.4),sp.z+rnd(-1.5,1.5),rnd(-.4,.4),rnd(.5,2),rnd(-.4,.4),.6,.85,1,.9,.5,.1,rnd(.6,1.1),-1,.3);
   sfx('cash');sfx('door');
   closeShop();
@@ -5680,6 +5703,7 @@ function deliverCar(type){const g=P.garage[type],s=VT[type];if(!g)return;
 // détection des voitures détruites + soin des dégâts d’épave
 function ownedUpdate(dt){game.tOwn=(game.tOwn||0)-dt;if(game.tOwn>0)return;game.tOwn=.8;
   for(const t in P.garage){const g=P.garage[t];if(g.lost)continue;const c=OWN[t];
+    if(c&&c.stored)continue;
     if(!c||!cars.includes(c)){g.lost=true;OWN[t]=null;continue}
     if(c.mode==='wreck'||c.dead||c.mode==='burning'){c.wT=(c.wT||0)+.8;
       if(c.wT>4&&P.car!==c){g.lost=true;c.keep=false;c.owned=false;OWN[t]=null;say('Ta '+VT[t].name.toLowerCase()+' est détruite — récupère-la au concessionnaire (assurance 20 %).',4)}}}}
@@ -6826,7 +6850,7 @@ function qchatToggle(){const q=$('qchat');if(!MP.on)return;if(q.style.display===
   q.style.display='flex';setTimeout(()=>{try{inp.focus()}catch(e){}},30)}
 addEventListener('keydown',e=>{if(e.target&&e.target.tagName==='INPUT'&&e.target.offsetParent!==null)return;if((e.code==='KeyY'||e.code==='KeyU')&&game.state==='play'&&MP.on&&!game.paused&&!game.shopOpen){e.preventDefault();qchatToggle()}});
 $('bChat').addEventListener('pointerdown',e=>{e.preventDefault();qchatToggle()});
-$('bLock').addEventListener('pointerdown',e=>{e.preventDefault();mpToggleLock()});
+$('bLock').addEventListener('pointerdown',e=>{e.preventDefault();mpToggleLock()});$('bVanish').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();vanishCar()});
 addEventListener('keydown',e=>{if(e.code==='KeyL'&&game.state==='play'&&MP.on&&P.car&&!game.paused&&!game.shopOpen)mpToggleLock()});
 setInterval(()=>{document.body.classList.toggle('fps',!!CAM.fps);document.body.classList.toggle('injet',!!(P.car&&P.car.type==='jet'));document.body.classList.toggle('inheli',!!(P.car&&P.car.s.heli));document.body.classList.toggle('incar',!!P.car);document.body.classList.toggle('inair',!!(P.car&&(P.car.s.air||P.car.fly)));document.body.classList.toggle('inrocket',!!(P.car&&P.car.s.fly));document.body.classList.toggle('incop',!!(P.car&&P.car.cop&&!P.car.swat));document.body.classList.toggle('canrob',!!robStore());document.body.classList.toggle('canplate',!!plateTarget()&&!robStore());document.body.classList.toggle('canpay',!!racketTurf())},250);
 bindBtn('bRob',()=>startRob(),null);bindBtn('bBomb',()=>{IN.bomb=true},null);bindBtn('bFly',()=>flyToggle(),null);bindBtn('bMis',()=>{IN.missile=true},null);bindBtn('bG',()=>{BT.G=true},()=>{BT.G=false});bindBtn('bPlate',()=>startSwap(),null);bindBtn('bPay',()=>payRacket(),null);bindBtn('bVig',()=>startVigilante(),null);
@@ -7104,7 +7128,10 @@ function routePath(ax,az,bx,bz){
   const out=[];let n=goal;while(n!==undefined){out.push({x:(n%W)*CELL+HALF,z:floor(n/W)*CELL+HALF});n=from.get(n)}
   return out.reverse()}
 const ROUTE={wp:[],m:[],t:0,wk:'',mk:''};
-function routeUpdate(dt){
+function trackUpdate(dt){const T=game.track;if(!T)return;game.trackT=(game.trackT||0)-dt;if(game.trackT>0)return;game.trackT=.4;
+  const p=MP.on?MP.players.get(T.id):null;if(!p){game.track=null;game.wp=null;say('📍 '+T.n+' a quitté la partie : suivi arrêté',2.6);return}
+  if(p.x>-1000){game.wp={x:p.x,z:p.z,name:'📍 '+pN(p)}}}
+function routeUpdate(dt){trackUpdate(dt);
   ROUTE.t-=dt;if(ROUTE.t>0)return;ROUTE.t=.6;
   const px=P.car?P.car.x:P.x,pz=P.car?P.car.z:P.z;
   if(game.wp){const k=(game.wp.x|0)+','+(game.wp.z|0)+','+Math.round(px/CELL)+','+Math.round(pz/CELL);if(k!==ROUTE.wk){ROUTE.wk=k;ROUTE.wp=routePath(px,pz,game.wp.x,game.wp.z)}}else{ROUTE.wp=[];ROUTE.wk=''}
@@ -7113,6 +7140,7 @@ function routeUpdate(dt){
 function routeLine(g,pts,tx,tz,sx,sz,ox,oz,col,w){ // trace joueur -> noeuds -> cible
   if(!pts.length&&tx===undefined)return;
   const px=P.car?P.car.x:P.x,pz=P.car?P.car.z:P.z,all=[{x:px,z:pz}];
+  if(P.car&&(P.car.s.air||P.car.fly)){all.push({x:tx,z:tz});g.save();g.lineCap='round';for(const[c,ww]of[['#000a',w+3],[col,w]]){g.strokeStyle=c;g.lineWidth=ww;g.setLineDash([w*2.5,w*1.6]);g.beginPath();all.forEach((p,i)=>{const X=(p.x-ox)*sx,Z=(p.z-oz)*sz;i?g.lineTo(X,Z):g.moveTo(X,Z)});g.stroke()}g.restore();return} // engin volant : ligne droite à vol d'oiseau
   let q=pts.slice();
   while(q.length>=2&&((q[1].x-q[0].x)*(px-q[0].x)+(q[1].z-q[0].z)*(pz-q[0].z))>0)q.shift(); // on a déjà passé le 1er carrefour
   while(q.length>=2){const a=q[q.length-1],b=q[q.length-2];if((b.x-a.x)*(tx-a.x)+(b.z-a.z)*(tz-a.z)>0)q.pop();else break} // la cible est avant le dernier carrefour
@@ -7221,7 +7249,7 @@ function updateHUD(dt){
    if(scp){const zl=['x4','x8','x16','x30'][min(P.snz|0,snMax())];setT('scopeZ',zl+(hasAcc(7,'scope')?' · '+(AIMP.ok&&AIMP.t<379?Math.round(AIMP.t)+' m':'— m'):'')+(AIMP.ok&&(AIMP.hit==='ped'||AIMP.hit==='mp')?' · 🎯':''))}}
   {const bo=$('bolo');if(game.bolo){bo.style.display='block';bo.textContent='🔎 AVIS DE RECHERCHE : '+game.bolo.d+(wantedLevel()===0?' · reste loin de : '+game.bolo.sector:'')}else bo.style.display='none'}
   const m=game.mission;
-  if(game.wp){const px=P.car?P.car.x:P.x,pz=P.car?P.car.z:P.z,wd=hyp(game.wp.x-px,game.wp.z-pz);if(wd<14){game.wp=null;say('Point atteint !',2)}}
+  if(game.wp){const px=P.car?P.car.x:P.x,pz=P.car?P.car.z:P.z,wd=hyp(game.wp.x-px,game.wp.z-pz);if(wd<14&&!game.track){game.wp=null;say('Point atteint !',2)}}
   if(m){setS('mis','display','block');setT('mis',m.title+' — '+m.hint+(m.limit>0?'  ⏱ '+fmtT(m.limit):''))}
   else if(game.state==='play'){let bm=null,bd=1e9;for(const k of markers){if(k.cool>0)continue;const d=hyp(k.x-(P.car?P.car.x:P.x),k.z-(P.car?P.car.z:P.z));if(d<bd){bd=d;bm=k}}
     if(bm){const a=Math.atan2(bm.x-(P.car?P.car.x:P.x),bm.z-(P.car?P.car.z:P.z)),rel=((a-CAM.yaw)%TAU+TAU+PI)%TAU-PI,ar='↑↗→↘↓↙←↖'[((Math.round(-rel/(PI/4))%8)+8)%8];
@@ -7324,7 +7352,7 @@ addEventListener('keydown',e=>{
     case'Digit0':IN.sel=0;break;case'Digit1':IN.sel=1;break;case'Digit2':IN.sel=2;break;case'Digit3':IN.sel=3;break;case'Digit4':IN.sel=4;break;case'Digit5':IN.sel=5;break;case'Digit6':IN.sel=6;break;case'Digit7':IN.sel=7;break;case'Digit8':IN.sel=8;break;
     case'KeyC':CAM.view=(CAM.view+1)%2;break;
     case'KeyR':radioToggle();break;
-    case'KeyV':flyToggle();break;case'KeyH':useMed();break;case'KeyI':useVest();break;
+    case'KeyV':flyToggle();break;case'Backspace':vanishCar();break;case'KeyH':useMed();break;case'KeyI':useVest();break;
     case'KeyJ':openShop('missions');break;
     case'KeyM':if(game.state==='play'&&!game.paused)togglePause(true);break;
     case'KeyT':if(game.state==='play'&&!game.paused)openShop('phone');break;
@@ -7520,9 +7548,9 @@ function mapSnapTargets(){const L=[],add=(x,z,name)=>{if(isFinite(x)&&isFinite(z
 {const bm=$('bigmap');let lt=0;const tap=t=>{const n=performance.now();if(n-lt<250)return;lt=n;const r=bm.getBoundingClientRect(),V=mapView(bm.width,bm.height),k=V.k;
   if(!r.width||!r.height)return;
   const wx=((t.clientX-r.left)/r.width*bm.width-V.ox)/k,wz=((t.clientY-r.top)/r.height*bm.height-V.oy)/k,pxW=bm.width/r.width/k; // 1 pixel écran = pxW mètres
-  if(game.wp&&hyp(game.wp.x-wx,game.wp.z-wz)<10*pxW){game.wp=null;say('Point retiré.',1.5);drawBigMap();return}
+  if(game.wp&&hyp(game.wp.x-wx,game.wp.z-wz)<10*pxW){game.wp=null;game.track=null;say('Point retiré.',1.5);drawBigMap();return}
   let best=null,bd=13*pxW;{const q2=MAPQ.startsWith('cat:')?MAPQ:nrm(MAPQ);const vis=q2?mapItems().filter(it=>mapMatch(it,q2)).map(it=>({x:it.x,z:it.z,name:it.n})):[];for(const q of vis){const d=hyp(q.x-wx,q.z-wz);if(d<bd){bd=d;best=q}}}
-  game.wp=best?{x:best.x,z:best.z,name:best.name}:{x:clamp(wx,EXTX0,EXTW),z:clamp(wz,0,EXTH)};
+  game.track=null;game.wp=best?{x:best.x,z:best.z,name:best.name}:{x:clamp(wx,EXTX0,EXTW),z:clamp(wz,0,EXTH)};
   ROUTE.wk='';ROUTE.t=0;say(best?'Point placé : '+best.name:'Point placé sur la carte.',1.8);drawBigMap()};
  // doigts / souris : 1 doigt = déplacer (ou toucher pour placer un point), 2 doigts = zoomer
  const pts=new Map();let moved=false,pinch=null;const loc=e=>{const r=bm.getBoundingClientRect();return[(e.clientX-r.left)/r.width*bm.width,(e.clientY-r.top)/r.height*bm.height]};
@@ -7731,7 +7759,7 @@ function drawLaser(){aimProbe();if(!AIMP.ok)return;
   if(hasAcc(P.wpn,'las')&&!(WEAPONS[P.wpn].sniper&&CAM.fps&&P.aim>.85)){const m=CAM.fps?muzzleFPS():[P.x+sin(P.yaw)*.62-cos(P.yaw)*.3,P.y+1.3,P.z+cos(P.yaw)*.62+sin(P.yaw)*.3];
     if(AIMP.t<150)bPlain.beam(m[0],m[1]-.02,m[2],AIMP.x,AIMP.y,AIMP.z,.012,[1,.08,.05,.45]);bGlow.bill(AIMP.x-AIMP.f[0]*.05,AIMP.y-AIMP.f[1]*.05,AIMP.z-AIMP.f[2]*.05,.22,[1,.1,.06,.95])}}
 function render(){
-  applyTime(TIME);applyWeather();tlColors(gtime.t);gatherLights();
+  applyTime(TIME);applyWeather();airFog();tlColors(gtime.t);gatherLights();
   let shx=0,shy=0,shz=0;if(shake>0){const k=min(shake,1.6)*.09;shx=rnd(-k,k);shy=rnd(-k,k);shz=rnd(-k,k)}
   const pp=gfxOn();if(pp)shadowPass();else SHD.on=false;shadowBind();if(pp)gl.bindFramebuffer(gl.FRAMEBUFFER,PP.drawF);
   beginFrame(CAM.x+shx*(CAM.fps?.4:1),CAM.y+shy*(CAM.fps?.4:1),CAM.z+shz*(CAM.fps?.4:1),CAM.tx,CAM.ty,CAM.tz,CAM.fov,cvs.width/cvs.height,CAM.fps?.12:.25);
@@ -7767,7 +7795,7 @@ function titleCam(dt){const a=game.t*.07,r=70;CAM.x=SPAWN.x+cos(a)*r;CAM.z=SPAWN
     catch(e){m.textContent='Impossible de joindre le serveur'}b.disabled=false}};
   document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go()})();
 // ---------- version du jeu + mise à jour obligatoire ----------
-const GAME_VER='1.1.19',GAME_DATE='03/12/2026';
+const GAME_VER='1.1.20',GAME_DATE='03/12/2026';
 (function(){const t=document.createElement('div');t.id='verTag';t.textContent='Ville Folle 3D · v'+GAME_VER+' · '+GAME_DATE;t.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(2px + env(safe-area-inset-bottom));z-index:9999;font:600 10.5px system-ui,sans-serif;color:#fff;opacity:.55;text-shadow:0 1px 2px #000;pointer-events:none;white-space:nowrap';(document.body?Promise.resolve():new Promise(r=>addEventListener('DOMContentLoaded',r))).then(()=>document.body.appendChild(t))})();
 const verNum=v=>String(v||'0').split('.').map(n=>parseInt(n,10)||0);
 function verNewer(a,b){const A=verNum(a),B=verNum(b);for(let i=0;i<Math.max(A.length,B.length);i++){if((A[i]||0)>(B[i]||0))return true;if((A[i]||0)<(B[i]||0))return false}return false}

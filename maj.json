@@ -8,6 +8,16 @@
   },
   "updates": [
     {
+      "t": "2026-12-03T15:00:00+01:00",
+      "title": "Version 1.1.20 · véhicule qui disparaît, vol sans brume, traque de joueur",
+      "items": [
+        "Nouveau bouton 💨 (ou touche ⌫ retour arrière, ou téléphone) : fais disparaître ton véhicule quand tu veux. Tes véhicules achetés retournent au garage gratuitement.",
+        "En avion, hélico ou Fusée volante : plus de brume quand tu montes, tu vois toute la ville.",
+        "En engin volant, le GPS montre une ligne droite à vol d’oiseau au lieu des routes.",
+        "Multijoueur : téléphone → 📍 Traquer un joueur. Un point le suit en continu sur ta carte."
+      ]
+    },
+    {
       "t": "2026-12-03T14:00:00+01:00",
       "title": "Version 1.1.19 · les explosions de voiture font mal",
       "items": [
