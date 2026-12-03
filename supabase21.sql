@@ -39,6 +39,8 @@ begin
   return jsonb_build_object('ok', true, 'amount', total);
 end $function$;
 
+-- l'ancienne version (p_amount integer, max 10 millions) faisait doublon et bloquait l'appel (PGRST203)
+drop function if exists public.adm_gift(text, text, text, integer, text);
 revoke all on function public.adm_gift(text, text, text, bigint, text) from public;
 revoke all on function public.vf_gift_claim(text, text) from public;
 grant execute on function public.adm_gift(text, text, text, bigint, text) to anon, authenticated;
