@@ -8,6 +8,16 @@
   },
   "updates": [
     {
+      "t": "2026-12-04T01:00:00+01:00",
+      "title": "Version 1.1.29 · mer profonde, temples engloutis, pirates, vue 1re personne",
+      "items": [
+        "🌊 La mer est maintenant profonde (jusqu’à 30 m), avec un vrai fond marin : sable, rochers, algues et coraux. Sous l’eau, la lumière devient bleue et sombre.",
+        "🏛️ 3 temples engloutis (sur la carte) : Poséidon, les Abysses et le Kraken. Au centre de chacun, il y a un coffre plein d’or (100 000 à 150 000 $), qui se remplit toutes les 30 min.",
+        "☠️ Chaque temple est gardé par 3 sous-marins pirates qui tirent des torpilles. Coule-les avec tes torpilles (+1 500 $ chacun), puis approche-toi du coffre et appuie sur F.",
+        "📷 Vue à la 1re personne : touche C (ou le bouton caméra) pour passer de loin à proche, puis 1re personne. Ça marche à pied et dans tous les véhicules."
+      ]
+    },
+    {
       "t": "2026-12-04T00:00:00+01:00",
       "title": "Version 1.1.28 · tank et sous-marin",
       "items": [
