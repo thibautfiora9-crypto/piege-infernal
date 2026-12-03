@@ -8,6 +8,14 @@
   },
   "updates": [
     {
+      "t": "2026-12-04T00:00:00+01:00",
+      "title": "Version 1.1.28 · tank et sous-marin",
+      "items": [
+        "🪖 Nouveau : le Tank (4 500 000 $ chez Auto Folle). Il est blindé (5 fois plus solide), sa tourelle suit ta caméra, il tire des obus explosifs (clic ou bouton 🔫) et il écrase les voitures.",
+        "🌊 Nouveau : le Sous-marin (3 500 000 $). Il est livré au port. Plonge avec Ctrl (ou le bouton A), remonte avec Espace (ou B), et tire des torpilles sur les bateaux. Sous l’eau, la vue devient bleue."
+      ]
+    },
+    {
       "t": "2026-12-03T23:00:00+01:00",
       "title": "Version 1.1.27 · belles portes et animation d’entrée",
       "items": [
