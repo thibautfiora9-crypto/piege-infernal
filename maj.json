@@ -8,6 +8,13 @@
   },
   "updates": [
     {
+      "t": "2026-12-04T02:00:00+01:00",
+      "title": "Version 1.1.30 · assurance moins chère",
+      "items": [
+        "💸 L’assurance des véhicules détruits coûte maintenant 5 % du prix (au lieu de 20 %), et jamais plus de 50 000 $. Exemple : la Fusée volante passe de 2 000 000 $ à 50 000 $."
+      ]
+    },
+    {
       "t": "2026-12-04T01:00:00+01:00",
       "title": "Version 1.1.29 · mer profonde, temples engloutis, pirates, vue 1re personne",
       "items": [

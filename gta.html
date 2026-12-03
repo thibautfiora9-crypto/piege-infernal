@@ -106,7 +106,7 @@ Object.assign(window.__DICT=window.__DICT||{},{
 "Pose l'avion et arrête-toi avant de descendre !":"Setz das Flugzeug auf und halte an, bevor du aussteigst!","Relâché… la police a gardé la moitié de tes munitions.":"Freigelassen … die Polizei hat die Hälfte deiner Munition behalten.","Santé restaurée":"Gesundheit wiederhergestellt","Tu as semé la police.":"Du hast die Polizei abgehängt.","Tu n'as pas cette arme : va à l'armurerie !":"Du hast diese Waffe nicht: geh zum Waffenladen!","Tu te réveilles à l'hôpital.":"Du wachst im Krankenhaus auf.","Tu voles un avion militaire ! La police militaire ouvre le feu !":"Du klaust ein Militärflugzeug! Die Militärpolizei eröffnet das Feuer!",
 "une voiture au bord de la route : on casse la vitre puis on ouvre la portière de l'":"ein Auto am Straßenrand: Scheibe einschlagen, dann die Tür von innen öffnen",
 // ===== boutiques =====
-" (réparée) t'attend devant le magasin.":" (repariert) wartet vor dem Geschäft auf dich."," (à toi)":" (deins)"," est arrivée (−":" ist angekommen (−"," est de retour.":" ist zurück."," est détruite — récupère-la au concessionnaire (assurance 20 %).":" ist zerstört – hol sie beim Autohändler ab (Versicherung 20 %)."," m de toi":" m von dir"," munitions pour le ":" Munition für "," t'attend devant le magasin.":" wartet vor dem Geschäft auf dich."," équipé":" ausgerüstet","Équipé ✓":"Ausgerüstet ✓","Équiper":"Ausrüsten","Équipé":"Ausgerüstet",
+" (réparée) t'attend devant le magasin.":" (repariert) wartet vor dem Geschäft auf dich."," (à toi)":" (deins)"," est arrivée (−":" ist angekommen (−"," est de retour.":" ist zurück."," est détruite — récupère-la au concessionnaire (assurance 5 %, max 50 000 $).":" ist zerstört – hol sie beim Autohändler ab (Versicherung 5 %, max. 50 000 $)."," m de toi":" m von dir"," munitions pour le ":" Munition für "," t'attend devant le magasin.":" wartet vor dem Geschäft auf dich."," équipé":" ausgerüstet","Équipé ✓":"Ausgerüstet ✓","Équiper":"Ausrüsten","Équipé":"Ausgerüstet",
 "Détruite — assurance possible":"Zerstört – Versicherung möglich","Dans ton garage ✓":"In deiner Garage ✓","Assurance + livraison · ":"Versicherung + Lieferung · ","Faire venir ici · ":"Herbeirufen · ","Détruite : l'assurance la remplace":"Zerstört: die Versicherung ersetzt es","Tu es dedans":"Du sitzt drin"," m de toi":" m von dir","Récupérer (assurance) · ":"Zurückholen (Versicherung) · ",
 "Aucune voiture":"Kein Auto","Achète une voiture chez AUTO FOLLE (le $ sur la carte) : ensuite tu pourras la faire venir près de toi, où que tu sois, contre un petit prix.":"Kauf ein Auto bei AUTO VERRÜCKT (das $ auf der Karte): danach kannst du es für einen kleinen Preis zu dir rufen, wo immer du bist.",
 "Accélération":"Beschleunigung","Maniabilité":"Handling","Vitesse":"Tempo","Puissance":"Leistung","Munitions":"Munition","Protection":"Schutz","Absorbe une partie des dégâts":"Absorbiert einen Teil des Schadens","Achat réussi : ":"Kauf erfolgreich: ","Amener devant le magasin":"Vors Geschäft bringen","Assurance payée : ta ":"Versicherung bezahlt: dein ","Félicitations ! Ta ":"Glückwunsch! Dein ","Acheter · ":"Kaufen · ",
@@ -5848,13 +5848,13 @@ function shopRender(){
     h+='<div class="it"><div class="tx"><b>🏢 Immobilier</b><small>Rachète des commerces qui te rapportent de l’argent.</small></div><div class="bt2"><button data-a="biz">Voir les commerces</button></div></div>';
     const owned=SHOPCARS.filter(t=>P.garage[t]);
     if(!owned.length)h+='<div class="it"><div class="tx"><b>Aucune voiture</b><small>Achète une voiture chez AUTO FOLLE (le $ sur la carte) : ensuite tu pourras la faire venir près de toi, où que tu sois, contre un petit prix.</small></div></div>';
-    for(const type of owned){const s=VT[type],g=P.garage[type],c=OWN[type],lost=g.lost||carLost(c),fee=lost?Math.round(s.price*.2):deliverFee(type),inside=c&&c===P.car,
+    for(const type of owned){const s=VT[type],g=P.garage[type],c=OWN[type],lost=g.lost||carLost(c),fee=lost?insFee(type):deliverFee(type),inside=c&&c===P.car,
       dist=(!lost&&c)?Math.round(hyp(c.x-P.x,c.z-P.z)):0;
       h+='<div class="it car"><div class="ih"><span class="ci">'+carSVG(type,g.col)+'</span><div class="tx"><b>'+s.name+'</b><small>'+(lost?'Détruite : l’assurance la remplace':(c&&c.panne?'🚨 En panne · ':'')+(inside?'Tu es dedans':'À '+dist+' m de toi')+(c&&!lost?' · état '+Math.round(clamp(c.hp,0,1000)/10)+' %':''))+'</small></div></div>'+
         '<div class="bt2">'+(!lost&&c&&c.panne?'<button data-a="tow" data-t="'+type+'"'+(game.money<SPAWN_FEE?' disabled':'')+'>🛻 En panne : remorquer au garage · '+fmt$(SPAWN_FEE)+'</button>':'<button data-a="deliver" data-t="'+type+'"'+(inside||game.money<fee?' disabled':'')+'>'+(lost?'Assurance + livraison · ':'Faire venir ici · ')+fmt$(fee)+'</button>')+'</div></div>'}}
   else{
     for(const type of SHOPCARS){const s=VT[type],ci=SHOP_COL[type]|0,col=s.cols[ci]||s.cols[0],g=P.garage[type];
-      const lost=g&&g.lost,ins=Math.round(s.price*.2);
+      const lost=g&&g.lost,ins=insFee(type);
       h+='<div class="it car'+(SHOP_FOCUS===type?' foc':'')+'" id="sc_'+type+'"><div class="ih"><span class="ci">'+carSVG(type,g?g.col:col)+'</span><div class="tx"><b>'+s.name+'</b><small>'+(g?(lost?'Détruite — assurance possible':'Dans ton garage ✓'):fmt$(s.price))+(s.ded?'<br><span style="color:#ffd166">'+s.ded+'</span>':'')+'</small></div></div>'+
         '<div class="st"><span>Vitesse</span>'+shBar(s.vmax/62*100,'#ff6b6b')+'</div>'+
         '<div class="st"><span>Accélération</span>'+shBar(s.acc/19*100,'#ffb703')+'</div>'+
@@ -5982,7 +5982,9 @@ function callCar(type){const c=OWN[type],g=P.garage[type];if(!g)return;
   if(c.stored){c.stored=false;if(!cars.includes(c))cars.push(c)}
   const sp=spotFor(type,garageSpot(c.s.L));c.x=sp.x;c.z=sp.z;c.y=groundH(sp.x,sp.z);c.yaw=sp.yaw;c.vx=c.vz=c.yawRate=0;c.vf=0;c.mode='idle';c.sleep=false;c.burn=0;ownFix(c);
   shopMsg('Ta '+c.s.name.toLowerCase()+' t’attend devant le magasin'+(c.hp<990?' (état : '+Math.round(c.hp/10)+' %, pense à la réparer)':'')+'.');sfx('door');shopRender()}
-function insureCar(type){const g=P.garage[type],s=VT[type],ins=Math.round(s.price*.2);if(!g)return;
+// assurance pas chère : 5 % du prix, jamais plus de 50 000 $
+function insFee(type){return Math.min(50000,Math.round((VT[type].price||0)*.05))}
+function insureCar(type){const g=P.garage[type],s=VT[type],ins=insFee(type);if(!g)return;
   if(game.money<ins){shopMsg('Pas assez d’argent ('+fmt$(ins)+')',1);sfx('fail');return}
   game.money-=ins;g.lost=false;spawnOwned(type);shopMsg('Assurance payée : ta '+s.name.toLowerCase()+' est de retour.');sfx('cash');shopRender()}
 // ---------- téléphone : faire venir une voiture achetée, contre de l'argent ----------
@@ -6021,7 +6023,7 @@ function hereSpot(type){const s0=VT[type];if(game.inside||P.roof||P.car)return n
     if(ok&&!cars.some(c=>c!==OWN[type]&&hyp(c.x-x,c.z-z)<(c.s.L+s.L)/2))return{x,z,yaw:yaw0,here:true}}
   return null}
 function deliverCar(type){const g=P.garage[type],s=VT[type];if(!g)return;
-  let c=OWN[type];const lost=g.lost||carLost(c),fee=lost?Math.round(s.price*.2):deliverFee(type);
+  let c=OWN[type];const lost=g.lost||carLost(c),fee=lost?insFee(type):deliverFee(type);
   if(!lost&&c&&c.panne){shopMsg('🚨 Il est en panne : fais-le remorquer au garage pour le réparer',1);sfx('fail');return}
   if(!lost&&c===P.car){shopMsg('Tu es déjà dedans !',1);return}
   if(game.money<fee){shopMsg('Pas assez d’argent ('+fmt$(fee)+')',1);sfx('fail');return}
@@ -6044,7 +6046,7 @@ function ownedUpdate(dt){game.tOwn=(game.tOwn||0)-dt;if(game.tOwn>0)return;game.
     if(c&&c.stored)continue;
     if(!c||!cars.includes(c)){g.lost=true;OWN[t]=null;continue}
     if(c.mode==='wreck'||c.dead||c.mode==='burning'){c.wT=(c.wT||0)+.8;
-      if(c.wT>4&&P.car!==c){g.lost=true;c.keep=false;c.owned=false;OWN[t]=null;say('Ta '+VT[t].name.toLowerCase()+' est détruite — récupère-la au concessionnaire (assurance 20 %).',4)}}}}
+      if(c.wT>4&&P.car!==c){g.lost=true;c.keep=false;c.owned=false;OWN[t]=null;say('Ta '+VT[t].name.toLowerCase()+' est détruite — récupère-la au concessionnaire (assurance 5 %, max 50 000 $).',4)}}}}
 
 // ---------- cabaret ----------
 function clubPay(){if(wantedLevel()>0){refuseWanted();return}
@@ -8181,7 +8183,7 @@ function titleCam(dt){const a=game.t*.07,r=70;CAM.x=SPAWN.x+cos(a)*r;CAM.z=SPAWN
     catch(e){m.textContent='Impossible de joindre le serveur'}b.disabled=false}};
   document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go()})();
 // ---------- version du jeu + mise à jour obligatoire ----------
-const GAME_VER='1.1.29',GAME_DATE='04/12/2026';
+const GAME_VER='1.1.30',GAME_DATE='04/12/2026';
 (function(){const t=document.createElement('div');t.id='verTag';t.textContent='Ville Folle 3D · v'+GAME_VER+' · '+GAME_DATE;t.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(2px + env(safe-area-inset-bottom));z-index:9999;font:600 10.5px system-ui,sans-serif;color:#fff;opacity:.55;text-shadow:0 1px 2px #000;pointer-events:none;white-space:nowrap';(document.body?Promise.resolve():new Promise(r=>addEventListener('DOMContentLoaded',r))).then(()=>document.body.appendChild(t))})();
 const verNum=v=>String(v||'0').split('.').map(n=>parseInt(n,10)||0);
 function verNewer(a,b){const A=verNum(a),B=verNum(b);for(let i=0;i<Math.max(A.length,B.length);i++){if((A[i]||0)>(B[i]||0))return true;if((A[i]||0)<(B[i]||0))return false}return false}
