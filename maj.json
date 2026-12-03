@@ -9,6 +9,17 @@
   "updates": [
     {
       "t": "2026-12-04T03:00:00+01:00",
+      "title": "🦈 Version 1.1.33 : poissons et requins",
+      "items": [
+        "🐠 Des bancs de poissons colorés nagent sous l’eau et s’enfuient quand tu approches",
+        "🦈 Des requins rôdent en eau profonde : on voit leur aileron dépasser de l’eau",
+        "👊 Un requin t’attaque ? Tape-le avec le bouton tir (3 coups et il s’enfuit, +500 $)",
+        "💥 Les torpilles et les roquettes font aussi fuir les requins",
+        "💸 Plus de limite pour envoyer de l’argent à un autre joueur"
+      ]
+    },
+    {
+      "t": "2026-12-04T03:00:00+01:00",
       "title": "🤿 Version 1.1.32 : plongée sous l’eau",
       "items": [
         "🤿 Nouveau bouton PLONGER quand tu nages (ou touche Ctrl) pour descendre sous l’eau",

@@ -5364,6 +5364,54 @@ function drawPSubs(){if(!PSUBS.length&&!UWON)return;const g=carGeo('sub');
     if(!q.dead)bGlow.bill(q.x+sin(q.yaw)*4.6,q.y+.3,q.z+cos(q.yaw)*4.6,1.6,[1,.15,.1,.8])}
   for(const e of ETORP)bGlow.bill(e.x,e.y,e.z,1.2,[1,.3,.2,.8]);
   if(UWON)for(const T of TEMPLES)if(!T.looted&&hyp(CAM.x-T.x,CAM.z-T.z)<ENV.fogF+20)bGlow.bill(T.x,T.b+3.3,T.z,5,[1,.82,.3,.75])}
+// ---------- vie marine : poissons et requins ----------
+const SEAFISH=[],SHARKS=[];
+function fishMesh(c1,c2){const m=new MB(),C=[0,0,0];m.box(-.07,-.11,-.22,.07,.11,.2,c1,{ao:1});m.box(-.05,-.08,.2,.05,.07,.28,c1,{ao:1});m.box(-.075,-.02,-.1,.075,.1,.12,c2,{ao:1});
+  m.tri([0,0,-.2],[0,.2,-.42],[0,-.2,-.42],c2,[.2,0,-.3]);m.tri([0,0,-.2],[0,.2,-.42],[0,-.2,-.42],c2,[-.2,0,-.3]);m.tri([0,.1,0],[0,.22,-.12],[0,.1,-.16],c2,[.2,.1,-.05]);m.tri([0,.1,0],[0,.22,-.12],[0,.1,-.16],c2,[-.2,.1,-.05]);
+  m.box(-.076,.02,.16,.076,.06,.2,[.03,.03,.03],{ao:1});return new GMesh(m)}
+const FISHM=[fishMesh([1,.55,.1],[1,1,1]),fishMesh([.2,.55,1],[1,.9,.2]),fishMesh([.95,.85,.2],[.25,.25,.3]),fishMesh([.85,.3,.6],[.4,.9,1])];
+const SHARKM=(()=>{const m=new MB(),g=[.42,.47,.52],w=[.88,.88,.86],d=[.03,.03,.03];
+  m.box(-.42,-.4,-1.3,.42,.42,1.1,g,{ao:1});m.box(-.38,-.45,-1.2,.38,-.1,1.05,w,{ao:1});m.box(-.32,-.32,1.1,.32,.3,1.75,g,{ao:1});m.box(-.22,-.24,1.75,.22,.18,2.1,g,{ao:1});m.box(-.25,-.3,1.4,.25,-.12,2.0,w,{ao:1});
+  m.box(-.2,-.25,-2.1,.2,.25,-1.3,g,{ao:1});m.box(-.1,-.12,-2.6,.1,.12,-2.1,g,{ao:1});
+  m.box(-.33,.0,1.6,.33,.1,1.7,d,{ao:1});m.box(-.34,-.26,1.5,.34,-.22,1.95,[.95,.95,.95],{ao:1});
+  for(const s of[1,-1]){m.tri([0,.4,.5],[0,1.35,-.35],[0,.4,-.5],g,[s*.3,.6,0]);m.tri([0,0,-2.5],[0,1.0,-3.1],[0,-.15,-2.6],g,[s*.3,.3,-2.7]);m.tri([0,0,-2.5],[0,-.7,-3.0],[0,-.15,-2.6],g,[s*.3,-.3,-2.7]);
+    m.tri([s*.4,-.2,.6],[s*1.25,-.6,-.2],[s*.4,-.25,-.1],g,[s*.8,0,.2]);m.tri([s*.4,-.2,.6],[s*1.25,-.6,-.2],[s*.4,-.25,-.1],g,[s*.8,-.8,.2])}
+  return new GMesh(m)})();
+const seaDeep=(x,z)=>isWaterAt(x,z)?waterY(x,z)-groundH(x,z):0;
+function seaLifeUpdate(dt){if(game.state!=='play'){return}
+  const c=P.car,swim=P.swim&&!c&&!P.dead,ox=c?c.x:P.x,oz=c?c.z:P.z,near=(UWON||swim||(c&&c.s.sub))&&seaDeep(ox,oz)>2;
+  // poissons : des bancs autour de la caméra quand on est dans l'eau
+  if(near&&SEAFISH.length<70&&Math.random()<dt*6){const a=Math.random()*TAU,r=rnd(14,40),x=ox+cos(a)*r,z=oz+sin(a)*r,dd=seaDeep(x,z);
+    if(dd>2.5){const n=rint(4,9),ty=Math.random()*4|0,y=waterY(x,z)-rnd(1,dd-1),yw=Math.random()*TAU;for(let i=0;i<n;i++)SEAFISH.push({x:x+rnd(-1.5,1.5),y:y+rnd(-.6,.6),z:z+rnd(-1.5,1.5),yaw:yw+rnd(-.3,.3),sp:rnd(1.6,2.4),ty,ph:Math.random()*9,fl:0})}}
+  for(let i=SEAFISH.length-1;i>=0;i--){const f=SEAFISH[i];if(hyp(f.x-ox,f.z-oz)>70||!near&&Math.random()<dt){SEAFISH.splice(i,1);continue}
+    const px=c?c.x:P.x,py=c?c.y:P.y,pz=c?c.z:P.z,dx=f.x-px,dz=f.z-pz,dp=hyp(dx,f.y-py,dz);
+    let tw=f.yaw+Math.sin(game.t*.7+f.ph)*.6*dt;if(dp<4.5){tw=atan2(dx,dz);f.fl=1.2}
+    for(const k of SHARKS)if(!k.dead&&hyp(f.x-k.x,f.z-k.z)<7){tw=atan2(f.x-k.x,f.z-k.z);f.fl=1}
+    f.fl=max(0,f.fl-dt);f.yaw+=clamp(angd(f.yaw,tw),-dt*4,dt*4);const sp=f.sp*(f.fl>0?3.2:1),nx=f.x+sin(f.yaw)*sp*dt,nz=f.z+cos(f.yaw)*sp*dt,dd=seaDeep(nx,nz);
+    if(dd>1.5){f.x=nx;f.z=nz}else f.yaw+=PI*.6;f.y=clamp(f.y+Math.sin(game.t*1.3+f.ph)*.15*dt,groundH(f.x,f.z)+.5,waterY(f.x,f.z)-.6)}
+  // requins : en eau profonde, ils tournent puis attaquent les nageurs
+  const deep=swim&&seaDeep(P.x,P.z)>8;game.shkT=(game.shkT||0)-dt;
+  if((deep||(near&&UWON))&&SHARKS.filter(k=>!k.dead).length<(deep?2:1)&&game.shkT<=0){game.shkT=rnd(14,26);const a=Math.random()*TAU,x=ox+cos(a)*45,z=oz+sin(a)*45;
+    if(seaDeep(x,z)>6){SHARKS.push({x,z,y:-1.3,yaw:a+PI,hp:100,a:a,cd:0,mode:'tour',t:0,dead:0,flee:0});if(deep&&!game.shkHint){game.shkHint=1;say('🦈 Un aileron ! Un requin rôde… Tape-le (bouton tir) s’il approche, ou sors de l’eau !',3.4)}}}
+  for(let i=SHARKS.length-1;i>=0;i--){const k=SHARKS[i];if(k.dead){k.dead+=dt;k.y=min(k.y+dt*.8,-.6);if(k.dead>8)SHARKS.splice(i,1);continue}
+    k.t+=dt;k.cd-=dt;k.flee=max(0,k.flee-dt);const dP=hyp(k.x-P.x,k.z-P.z);if(dP>110){SHARKS.splice(i,1);continue}
+    let tx,tz,ty,sp;
+    if(swim&&k.flee<=0&&dP<60){if(k.mode==='tour'&&k.t>7){k.mode='att';k.t=0}
+      if(k.mode==='att'){tx=P.x;tz=P.z;ty=P.y+.4;sp=8.5;if(k.t>6){k.mode='tour';k.t=0}}
+      else{k.a+=dt*.45;tx=P.x+cos(k.a)*14;tz=P.z+sin(k.a)*14;ty=-1.3;sp=5.5}}
+    else{k.a+=dt*.12;tx=k.x+sin(k.yaw+.3)*20;tz=k.z+cos(k.yaw+.3)*20;ty=-1.3;sp=k.flee>0?9:4;if(k.flee>0){tx=k.x+(k.x-P.x);tz=k.z+(k.z-P.z)}}
+    const dx=tx-k.x,dz=tz-k.z,att=k.mode==='att';if(att)sp=min(sp,2+hyp(dx,dz)*1.4);const tr=att?4.5:2;k.yaw+=clamp(angd(k.yaw,atan2(dx,dz)),-dt*tr,dt*tr);const nx=k.x+sin(k.yaw)*sp*dt,nz=k.z+cos(k.yaw)*sp*dt;
+    if(seaDeep(nx,nz)>3){k.x=nx;k.z=nz}else k.yaw+=dt*3;k.y+=(clamp(ty,groundH(k.x,k.z)+1,-1.1)-k.y)*min(1,dt*1.5);
+    if(swim&&k.mode==='att'&&k.cd<=0&&hyp(k.x+sin(k.yaw)*1.8-P.x,k.y-P.y-.4,k.z+cos(k.yaw)*1.8-P.z)<2.2){k.cd=1.6;hurtPlayer(14);shake=max(shake,.5);sfx('hit');
+      for(let j=0;j<8;j++)PT.add(P.x+rnd(-.4,.4),P.y+.6,P.z+rnd(-.4,.4),rnd(-1,1),rnd(.2,1),rnd(-1,1),.8,.1,.1,.6,.2,.1,rnd(.5,1),0,.4);say('🦈 Le requin t’a mordu !',1.2);k.mode='tour';k.t=0}}
+  // coup contre un requin quand on nage
+  P.shkCd=(P.shkCd||0)-dt;if(swim&&(IN.fireP||IN.fire)&&P.shkCd<=0){P.shkCd=.55;let b=null,bd=3.4;for(const k of SHARKS){if(k.dead)continue;const d=hyp(k.x-P.x,k.y-P.y-.4,k.z-P.z);if(d<bd){bd=d;b=k}}
+    if(b){b.hp-=P.wpn?40:30;b.flee=4;b.mode='tour';b.t=0;sfx('hit');for(let j=0;j<6;j++)PT.add(b.x,b.y,b.z,rnd(-1,1),rnd(0,1),rnd(-1,1),.85,.95,1,.8,.25,.08,rnd(.5,1),-.3,.3);
+      if(b.hp<=0){b.dead=.01;game.money+=500;sfx('cash');say('🦈 Requin K.O. ! Il s’enfuit au fond… +500 $',2.2)}else say('👊 Bien tapé ! Le requin recule',1)}}}
+function sharkBlast(x,y,z,R,dmg){for(const k of SHARKS){if(k.dead)continue;const d=hyp(k.x-x,k.y-y,k.z-z);if(d>R+2)continue;k.hp-=dmg*(1-d/(R+2));k.flee=5;if(k.hp<=0){k.dead=.01;say('🦈 Requin K.O. !',1.6)}}}
+function drawSeaLife(){if(!SEAFISH.length&&!SHARKS.length)return;const fd=UWON?ENV.fogF+10:120;
+  if(UWON)for(const f of SEAFISH){if(!farOK(f.x,f.y,f.z,.5,min(fd,60)))continue;mtrs(_L,f.x,f.y,f.z,f.yaw+Math.sin(game.t*12+f.ph)*.18,0,0);drawMesh(FISHM[f.ty],detailMat,_L)}
+  for(const k of SHARKS){if(!farOK(k.x,k.y,k.z,3,fd))continue;mtrs(_L,k.x,k.y,k.z,k.yaw+Math.sin(game.t*(k.mode==='att'?9:4))*.08,0,k.dead?PI:0);drawMesh(SHARKM,detailMat,_L)}}
 // ---------- avion de chasse : canon, bombes, missiles ----------
 const BOMBS=[];
 function jetDir(c){const p=c.pitch||0,cp=cos(p);return[sin(c.yaw)*cp,-sin(p),cos(c.yaw)*cp]}
@@ -5628,7 +5676,7 @@ function altWeapon(){for(const n of[1,6,2,4,8,7,3,5])if(P.own[n]&&P.ammo[n]>0)re
 // ---------- explosions & roquettes ----------
 const rockets=[];
 function explosion(x,y,z,R,dmg,src){
-  fxBlast(x,y,z);crashSound(2,x,z);psubBlast(x,y,z,R,dmg);
+  fxBlast(x,y,z);crashSound(2,x,z);psubBlast(x,y,z,R,dmg);sharkBlast(x,y,z,R,dmg);
   if(src!=='heli')for(const h of HELIS){const d=hyp(h.x-x,h.y+1.3-y,h.z-z);if(d<R+3)heliDamage(h,dmg*1.6*(1-d/(R+3)))}
   if(MP.on&&src==='player')for(const p of MP.players.values()){const d=hyp(p.x-x,p.z-z);if(d<R+1&&p.x>-1000)mpHit(p,dmg*.6*(1-d/(R+1)),'torso')}
   const dp=hyp(x-P.x,z-P.z);shake=max(shake,clamp(2.3-dp/18,0,2.3));
@@ -7023,7 +7071,7 @@ function mpRecv(ev,d){
   if(ev==='hit'){if(d.t===MP.id)mpOnHit(p,d);return}
   if(ev==='kill'){if(typeof d.k==='string')mpOnKill(p,d);return}
   if(ev==='aimw'){if(d.t!==MP.id)return;bannerPop('🎯 <span style="color:#ffd166">'+hx(pN(p))+'</span> te vise !','#7a1010ee',2600);sfx('fail');return}
-  if(ev==='pay'){if(d.t!==MP.id)return;const v=clamp(Math.floor(+d.v||0),0,5000000);if(!v)return;game.money+=v;sfx('cash');sfx('win');bigMsg('💸 Argent reçu !','<small>'+pN(p)+' t’a envoyé '+fmt$(v)+'</small>',3.2,'#39d98a');chatShow(pN(p),'💸 t’a envoyé '+fmt$(v));saveGame();return}
+  if(ev==='pay'){if(d.t!==MP.id)return;const v=clamp(Math.floor(+d.v||0),0,1e15);if(!v)return;game.money+=v;sfx('cash');sfx('win');bigMsg('💸 Argent reçu !','<small>'+pN(p)+' t’a envoyé '+fmt$(v)+'</small>',3.2,'#39d98a');chatShow(pN(p),'💸 t’a envoyé '+fmt$(v));saveGame();return}
   if(ev==='turf'){const i=d.id|0,g=crewClean(d.g);if(g&&TURFS[i]&&p.crew===g)twSet(i,g);return}
   if(ev==='tatk'){const i=d.id|0,t=TURFS[i],g=crewClean(d.g);if(t&&g&&MP.crew&&t.owner===MP.crew&&g!==MP.crew){sfx('fail');say('🚨 Le gang ['+g+'] attaque ton '+twName(t)+' ! Va le défendre',4);game.wp={x:t.x,z:t.z};ROUTE.wk=''}return}
   if(ev==='ginv'){if(d.t!==MP.id)return;const g=crewClean(d.g);if(!g||g===MP.crew)return;game.gInv={g,from:p.id,name:pN(p)};sfx('pick');say('👥 '+pN(p)+' t’invite dans le gang ['+g+'] · ouvre le téléphone → Gang',5);if(!game.shopOpen)openShopForce('gang');return}
@@ -7157,7 +7205,7 @@ function chatShow(who,text,mine){CHAT.log.push({who,text,t:performance.now(),min
 function chatRender(){const el=$('chatlog');if(!el)return;const now=performance.now(),L=CHAT.log.filter(m=>now-m.t<20000).slice(-6);
   el.innerHTML='';for(const m of L){const d=document.createElement('div');const b=document.createElement('b');b.textContent=m.who+' : ';b.style.color=m.mine?'#8fd45c':'#ffd166';d.appendChild(b);d.appendChild(document.createTextNode(m.text));el.appendChild(d)}}
 setInterval(chatRender,1000);
-function payTo(p,v){if(!MP.on||!p)return false;v=Math.floor(v);if(!(v>0)){say('💸 Montant invalide',2);return false}if(v>game.money){say('💸 T’as pas assez d’argent ('+fmt$(game.money)+')',2.5);sfx('fail');return false}if(v>5000000){say('💸 Maximum 5 000 000 $ par envoi',2.5);return false}
+function payTo(p,v){if(!MP.on||!p)return false;v=Math.floor(v);if(!(v>0)){say('💸 Montant invalide',2);return false}if(v>game.money){say('💸 T’as pas assez d’argent ('+fmt$(game.money)+')',2.5);sfx('fail');return false}
   if((game.payT||0)>game.t){say('💸 Attends un peu entre deux envois',2);return false}game.payT=game.t+3;game.money-=v;mpSend('pay',{i:MP.id,t:p.id,v});sfx('cash');bigMsg('💸 Argent envoyé','<small>'+fmt$(v)+' envoyés à '+pN(p)+'</small>',2.6,'#39d98a');chatShow('Toi','💸 a envoyé '+fmt$(v)+' à '+pN(p),true);saveGame();return true}
 function payCmd(raw){const s=String(raw).trim().replace(/^\/pay\s*/i,''),m=s.match(/^(.+?)\s+([\d\s.]+)\s*\$?$/);
   if(!MP.on){say('💸 /pay marche seulement en multijoueur',2.5);return true}
@@ -7534,7 +7582,7 @@ function elecRecv(p,d){if((d.r|0)!==elecRound())return;if(d.c)ELEC.cand.set(p.id
   if(typeof d.v==='string'&&d.v&&d.v.length<=12)ELEC.votes.set(p.id,d.v);else ELEC.votes.delete(p.id);
   if(!ELEC.mayor&&typeof d.m==='string'&&d.m&&d.m.length<=12){ELEC.mayor=d.m;ELEC.mayorN=mpCleanName(String(d.mn||''))||'?'}}
 function trackHudOff(){const el=document.getElementById('trackHud');if(el)el.style.display='none'}
-function routeUpdate(dt){trackUpdate(dt);templeUpdate(dt);metierUpdate(dt);elecUpdate(dt);
+function routeUpdate(dt){trackUpdate(dt);templeUpdate(dt);seaLifeUpdate(dt);metierUpdate(dt);elecUpdate(dt);
   ROUTE.t-=dt;if(ROUTE.t>0)return;ROUTE.t=.6;
   const px=P.car?P.car.x:P.x,pz=P.car?P.car.z:P.z;
   if(game.wp){const k=(game.wp.x|0)+','+(game.wp.z|0)+','+Math.round(px/CELL)+','+Math.round(pz/CELL);if(k!==ROUTE.wk){ROUTE.wk=k;ROUTE.wp=routePath(px,pz,game.wp.x,game.wp.z)}}else{ROUTE.wp=[];ROUTE.wk=''}
@@ -8170,7 +8218,7 @@ function render(){
   let shx=0,shy=0,shz=0;if(shake>0){const k=min(shake,1.6)*.09;shx=rnd(-k,k);shy=rnd(-k,k);shz=rnd(-k,k)}
   const pp=gfxOn();if(pp)shadowPass();else SHD.on=false;shadowBind();if(pp)gl.bindFramebuffer(gl.FRAMEBUFFER,PP.drawF);
   beginFrame(CAM.x+shx*(CAM.fps?.4:1),CAM.y+shy*(CAM.fps?.4:1),CAM.z+shz*(CAM.fps?.4:1),CAM.tx,CAM.ty,CAM.tz,CAM.fov,cvs.width/cvs.height,CAM.fps?.12:.25);
-  drawSky(gtime.t);drawWorld();drawSeabed();drawPSubs();
+  drawSky(gtime.t);drawWorld();drawSeabed();drawPSubs();drawSeaLife();
   for(const c of cars)drawCar(c);drawHelis();drawAptsTW();ultraNight();
   if(MP.on)mpDrawCars();
   drawPickups();drawPeds();drawPlaces();drawMarkers();drawLights();drawTracers();drawRockets();drawBombs();drawLaser();drawRain();
@@ -8202,7 +8250,7 @@ function titleCam(dt){const a=game.t*.07,r=70;CAM.x=SPAWN.x+cos(a)*r;CAM.z=SPAWN
     catch(e){m.textContent='Impossible de joindre le serveur'}b.disabled=false}};
   document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go()})();
 // ---------- version du jeu + mise à jour obligatoire ----------
-const GAME_VER='1.1.32',GAME_DATE='04/12/2026';
+const GAME_VER='1.1.33',GAME_DATE='04/12/2026';
 (function(){const t=document.createElement('div');t.id='verTag';t.textContent='Ville Folle 3D · v'+GAME_VER+' · '+GAME_DATE;t.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(2px + env(safe-area-inset-bottom));z-index:9999;font:600 10.5px system-ui,sans-serif;color:#fff;opacity:.55;text-shadow:0 1px 2px #000;pointer-events:none;white-space:nowrap';(document.body?Promise.resolve():new Promise(r=>addEventListener('DOMContentLoaded',r))).then(()=>document.body.appendChild(t))})();
 const verNum=v=>String(v||'0').split('.').map(n=>parseInt(n,10)||0);
 function verNewer(a,b){const A=verNum(a),B=verNum(b);for(let i=0;i<Math.max(A.length,B.length);i++){if((A[i]||0)>(B[i]||0))return true;if((A[i]||0)<(B[i]||0))return false}return false}
@@ -8288,7 +8336,7 @@ function vfResolve(cl,ver){CLOUD.ver=ver;let loc=null;try{loc=JSON.parse(localSt
   if(sc>sl||(sc===sl&&(cl.ts||0)>=(loc.ts||0))){applyCloud(cl,ver);return'loaded'}
   backupSave(curKey());game.cv=ver;return'push'}
 let giftBusy=false;async function vfGifts(){const a=ACC();if(!a||giftBusy)return;giftBusy=true;
-  try{const r=await CB.rpc('vf_gift_claim',{p_pseudo:a.p,p_pin:a.pin});if(r&&r.ok&&r.amount>0){const go=()=>{if(game.state!=='play'){setTimeout(go,1500);return}game.money+=r.amount;sfx('cash');bigMsg('🎁 Cadeau !','<small>+'+r.amount.toLocaleString('fr-FR')+' $'+(r.reason?' · '+r.reason:'')+'</small>',5,'#ffd84a');saveGame()};go()}}catch(e){}giftBusy=false}
+  try{const r=await CB.rpc('vf_gift_claim',{p_pseudo:a.p,p_pin:a.pin});if(r&&r.ok&&r.amount){const go=()=>{if(game.state!=='play'){setTimeout(go,1500);return}if(r.amount>0){game.money+=r.amount;sfx('cash');bigMsg('🎁 Cadeau !','<small>+'+r.amount.toLocaleString('fr-FR')+' $'+(r.reason?' · '+r.reason:'')+'</small>',5,'#ffd84a')}else{const t=min(game.money,-r.amount);game.money-=t;sfx('fail');bigMsg('💸 Argent retiré','<small>L’admin t’a retiré '+t.toLocaleString('fr-FR')+' $</small>',5,'#ff5a5a')}saveGame()};go()}}catch(e){}giftBusy=false}
 setInterval(()=>{if(CLOUD.pulled)vfGifts()},90000); // les cadeaux arrivent aussi en pleine partie
 async function vfCloudPull(){const a=ACC();if(!a)return'off';
   try{const r=await CB.rpc('vf_load',{p_pseudo:a.p,p_pin:a.pin});
@@ -8349,7 +8397,7 @@ function loadGame(){try{const s=JSON.parse(localStorage.getItem(curKey())||'null
   if(Array.isArray(s.pk))P.pkgs=s.pk.filter(v=>Number.isInteger(v)&&v>=0&&v<PKG_N).slice(0,PKG_N);
   if(Array.isArray(s.bz))P.biz=s.bz.filter(v=>Number.isInteger(v)&&v>=0&&v<STORES.length).slice(0,20);
   for(const k of pickups)if(k.type==='pkg'&&P.pkgs.includes(k.val)){k.gone=true;k.respawn=1e9}
-  if(s.tu)P.tune={eng:L3(s.tu.eng),arm:L3(s.tu.arm),brk:L3(s.tu.brk)};game.money=(typeof s.m==='number'&&isFinite(s.m))?Math.min(99999999,Math.max(0,Math.floor(s.m))):300;game.done=s.d|0;game.kills=s.k|0;
+  if(s.tu)P.tune={eng:L3(s.tu.eng),arm:L3(s.tu.arm),brk:L3(s.tu.brk)};game.money=(typeof s.m==='number'&&isFinite(s.m))?Math.min(1e15,Math.max(0,Math.floor(s.m))):300;game.done=s.d|0;game.kills=s.k|0;
   if(Array.isArray(s.a))for(let i=1;i<NW;i++)P.ammo[i]=Math.max(0,Math.min(9999999,(s.a[i]|0)));
   if(Array.isArray(s.o)){for(let i=2;i<NW;i++)P.own[i]=s.o[i]?1:0}else if(Array.isArray(s.a)&&(s.a[2]|0)>0)P.own[2]=1;
   P.own[0]=1;P.own[1]=1;
@@ -8357,7 +8405,7 @@ function loadGame(){try{const s=JSON.parse(localStorage.getItem(curKey())||'null
   if(s.g&&typeof s.g==='object')for(const t of SHOPCARS){const g=s.g[t],hx=v=>typeof v==='string'&&/^#[0-9a-fA-F]{6}$/.test(v);if(g&&hx(g.col))P.garage[t]={col:g.col,lost:!!g.lost,neon:hx(g.neon)?g.neon:null,fin:g.fin==='mat'||g.fin==='chrome'?g.fin:null,hp:clamp(+g.hp||1000,1,1000)}}
   if(!(s.mg>=1)){let ref=0;const what=[],OLD=[25000,60000,120000,250000],NM=['Studio','Appartement','Loft','Penthouse'];
     if(P.garage.yacht){ref+=300000;delete P.garage.yacht;what.push('yacht')}for(const id of P.homes){ref+=OLD[id]||0;what.push(NM[id]||'appartement')}P.homes=[];P.home=undefined;
-    if(ref){game.money=Math.min(99999999,game.money+ref);game.migMsg={ref,what:what.join(', ')}}}
+    if(ref){game.money=Math.min(1e15,game.money+ref);game.migMsg={ref,what:what.join(', ')}}}
   P.wpn=clamp(s.w|0,0,NW-1);if(P.wpn>0&&(!P.own[P.wpn]||P.ammo[P.wpn]<=0))P.wpn=P.ammo[1]>0?1:altWeapon();
   if(typeof s.t==='number'&&isFinite(s.t))TIME=((s.t%24)+24)%24}catch(e){}}
 setInterval(()=>{if(game.state==='play'&&!game.paused)saveGame()},8000);
