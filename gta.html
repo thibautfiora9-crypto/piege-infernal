@@ -454,7 +454,7 @@ input,textarea{-webkit-user-select:text!important;user-select:text!important;-we
 body.mp #chatlog{display:block}
 #qchat button{background:#0b0a1ee8;color:#fff;border:2px solid #ffb703;border-radius:8px;padding:8px 14px;font:600 15px system-ui,sans-serif;text-align:left;cursor:pointer}
 body.mp #bChat{display:flex}#bLock{display:none;right:calc(12px + env(safe-area-inset-right));top:calc(276px + env(safe-area-inset-top))}body.mp.incar #bLock{display:flex}#bRob{display:none;left:50%;transform:translateX(-50%);bottom:calc(150px + env(safe-area-inset-bottom));width:96px;height:96px;font-size:34px;background:#2a7a2acc;border-color:#fff}body.canrob #bRob{display:flex}#bPlate{display:none;left:50%;transform:translateX(-50%);bottom:calc(150px + env(safe-area-inset-bottom));width:90px;height:90px;font-size:30px;background:#3a4a6acc}body.canplate #bPlate{display:flex}#bPay{display:none;left:50%;transform:translateX(-50%);bottom:calc(250px + env(safe-area-inset-bottom));width:90px;height:90px;font-size:30px;background:#2a7a2acc}body.canpay #bPay{display:flex}
-#bBomb,#bMis{display:none;right:calc(210px + env(safe-area-inset-right));width:64px;height:64px;font-size:24px;flex-direction:column}#bBomb{bottom:calc(122px + env(safe-area-inset-bottom))}#bMis{bottom:calc(196px + env(safe-area-inset-bottom))}body.injet #bBomb,body.injet #bMis{display:flex}body.injet #bG,body.inair.inheli #bG{display:flex!important}
+#bBomb,#bMis{display:none;right:calc(210px + env(safe-area-inset-right));width:64px;height:64px;font-size:24px;flex-direction:column}#bBomb{bottom:calc(122px + env(safe-area-inset-bottom))}#bFly{display:none;right:calc(210px + env(safe-area-inset-right));bottom:calc(122px + env(safe-area-inset-bottom));width:64px;height:64px;font-size:24px;flex-direction:column}body.inrocket #bFly{display:flex}#bMis{bottom:calc(196px + env(safe-area-inset-bottom))}body.injet #bBomb,body.injet #bMis{display:flex}body.injet #bG,body.inair.inheli #bG{display:flex!important}
 #bG{display:none;right:calc(130px + env(safe-area-inset-right));bottom:calc(122px + env(safe-area-inset-bottom));width:70px;height:70px;font-size:26px}body.incar #bG{display:flex}body.inair #bG{display:none!important}#bVig{display:none;right:calc(12px + env(safe-area-inset-right));top:calc(330px + env(safe-area-inset-top))}body.incop #bVig{display:flex}#bChat{display:none;right:calc(12px + env(safe-area-inset-right));top:calc(222px + env(safe-area-inset-top))}
 body.mp #mpHud{display:block}
 #cine{position:fixed;inset:0;z-index:40;display:none;pointer-events:none;font-family:Inter,system-ui,sans-serif}
@@ -480,7 +480,7 @@ body.cine #hud,body.cine #touch,body.cine #hitf,body.cine #dlg,body.cine #mpHud,
 <div id="touch">
  <div id="stick"><div id="knob"></div></div>
  <div class="bt act" id="bA">🔫</div><div class="bt" id="bB">⤴</div><div class="bt" id="bC">🚗</div><div class="bt" id="bD">🏃</div><div class="bt" id="bE">🔫</div><div class="bt" id="bF">🎯<small>VISER</small></div>
- <div class="tb" id="bPause">⏸</div><div class="tb" id="bView">📷</div><div class="tb" id="bRadio">📻</div><div class="tb" id="bPhone">📱</div><div class="tb" id="bChat">💬</div><div class="tb" id="bLock">🔒</div><div class="bt" id="bBomb">💣<small>BOMBE</small></div><div class="bt" id="bMis">🚀<small>MISSILE</small></div><div class="bt" id="bRob">💰<small>BRAQUER</small></div><div class="tb" id="bVig">🚨</div><div class="bt" id="bG">🔫<small>TIRER</small></div><div class="bt" id="bPlate">🔧<small>PLAQUE</small></div><div class="bt" id="bPay">💵<small>PAYER</small></div>
+ <div class="tb" id="bPause">⏸</div><div class="tb" id="bView">📷</div><div class="tb" id="bRadio">📻</div><div class="tb" id="bPhone">📱</div><div class="tb" id="bChat">💬</div><div class="tb" id="bLock">🔒</div><div class="bt" id="bBomb">💣<small>BOMBE</small></div><div class="bt" id="bFly">🚀<small>VOL</small></div><div class="bt" id="bMis">🚀<small>MISSILE</small></div><div class="bt" id="bRob">💰<small>BRAQUER</small></div><div class="tb" id="bVig">🚨</div><div class="bt" id="bG">🔫<small>TIRER</small></div><div class="bt" id="bPlate">🔧<small>PLAQUE</small></div><div class="bt" id="bPay">💵<small>PAYER</small></div>
 </div>
 <div class="ov" id="title">
  <h1>VILLE<br><span>FOLLE</span></h1>
@@ -520,7 +520,7 @@ body.cine #hud,body.cine #touch,body.cine #hitf,body.cine #dlg,body.cine #mpHud,
  <div id="profMsg"></div>
  <div class="row"><button class="btn" id="profBack">Fermer</button></div></div></div>
 <div class="ov" id="mp"><div class="pbox mpbox"><h1>MULTIJOUEUR</h1>
- <p>Tous les joueurs en ligne sont dans la même ville ! Choisis ton pseudo. 💬 Chat avec Y (ou le bouton 💬) : ne donne jamais d’infos perso.</p>
+ <p>Tous les joueurs en ligne sont dans la même ville ! 🔒 Ton pseudo est celui de ton compte : il ne peut pas être changé. 💬 Chat avec Y (ou le bouton 💬) : ne donne jamais d’infos perso.</p>
  <div class="row"><input id="mpNick" maxlength="14" placeholder="Ton pseudo" autocomplete="off" spellcheck="false" readonly style="opacity:.85;cursor:default"><button class="btn g" id="mpDice" style="display:none">🎲 Au hasard</button></div><div class="row"><input id="mpCrew" maxlength="5" placeholder="Crew (ex : ROI)" autocomplete="off" spellcheck="false" style="max-width:160px;text-transform:uppercase"><small style="opacity:.8">ton gang : 2 à 5 lettres, affiché devant ton pseudo</small></div>
  <div id="mpMsg"></div>
  <div class="row"><button class="btn" id="mpJoin">Jouer en ligne</button><button class="btn g" id="mpBack">Retour</button></div></div></div>
@@ -3081,6 +3081,7 @@ const VT={
   muscle:{L:4.9,W:1.95,vmax:47,acc:14.5,brake:25,steer:.55,wb:2.9,cols:['#d00000','#ff9f1c','#0077b6','#111111','#8338ec','#2b9348'],name:'Muscle car',price:28000},
   super:{L:4.4,W:2.0,vmax:62,acc:19,brake:32,steer:.58,wb:2.6,cols:['#ffd60a','#ff006e','#00b4d8','#f8f9fa','#1b1b1e','#80ed99'],name:'Supercar',price:110000},
   samsam:{L:4.5,W:2.05,vmax:76,acc:25,brake:38,steer:.62,wb:2.65,cols:['#ffc300','#111111','#7b2cbf','#f8f9fa'],name:'La Samsam 👑',price:2500000,ded:'En hommage à samsam, le premier joueur de Ville Folle à avoir atteint 1 million de dollars 👑'},
+  rocket:{L:4.6,W:2.05,vmax:120,acc:40,brake:44,steer:.6,wb:2.7,cols:['#e5e7eb','#0b0b10','#ff2b2b','#00e5ff'],name:'Fusée volante 🚀',price:9999999,fly:1,ded:'350 km/h sur la route · touche V (ou bouton 🚀 VOL) pour décoller et voler'},
   plane:{L:8.4,W:2.4,span:11,air:true,vmax:40,acc:8,brake:12,steer:.5,wb:3,vs:14,vr:20,climb:9,turn:.62,cols:['#f1f1f4','#e63946','#ffd166','#2f7bff'],name:'Avion de tourisme'},
   jet:{L:14,W:2.7,span:9.8,air:true,price:1500000,vmax:92,acc:21,brake:20,steer:.5,wb:5,vs:26,vr:34,climb:17,turn:.92,cols:['#6b705c','#9ca3af','#4a4e3f'],name:'Avion de chasse'},
   moto:{L:2.1,W:.85,vmax:46,acc:17,brake:26,steer:.72,wb:1.35,bike:1,cols:['#e63946','#1d4ed8','#111827','#f59e0b','#16a34a','#f8fafc'],name:'Moto',price:5500},
@@ -3093,7 +3094,7 @@ const VT={
   helip:{L:9,W:2.6,span:2.6,air:true,heli:true,vmax:30,acc:10,brake:10,steer:.5,wb:4,price:350000,cols:['#f1f1f4','#111216','#c1121f','#ffd000','#1d3fbf'],name:'Hélicoptère'},
   yacht:{L:24,W:6.6,vmax:34,acc:7.5,brake:7,steer:.4,wb:13,boat:1,price:750000,cols:['#f8f9fa','#111827','#1d3fbf'],name:'Yacht'}
 };
-const SHOPCARS=['moto','mini','sedan','pickup','suv','van','muscle','sport','motoS','limo','super','samsam','helip','jet','pjet','boat','yacht'];
+const SHOPCARS=['moto','mini','sedan','pickup','suv','van','muscle','sport','motoS','limo','super','samsam','rocket','helip','jet','pjet','boat','yacht'];
 const paintMats={};function paintMat(hex,fin){const k=hex+(fin||'');if(!paintMats[k]){const t=hexc(parseInt(hex.slice(1),16));paintMats[k]=fin==='mat'?mkMat({tint:t,spec:.08,shin:8,refl:.03}):fin==='chrome'?mkMat({tint:t.map(v=>min(1,v*.75+.25)),spec:2.2,shin:160,refl:.85}):mkMat({tint:t,spec:.95,shin:90,refl:.32})}return paintMats[k]}
 const wreckMat=mkMat({tint:[.1,.1,.1],spec:.02}),detailMat=mkMat({spec:.45,shin:60,refl:.22});
 const copRedMat=mkMat({lit:false,tint:[1,.1,.1],fog:true}),copBlueMat=mkMat({lit:false,tint:[.1,.3,1],fog:true});
@@ -3404,6 +3405,11 @@ function stepCar(c,inp,dt){
   {const ox=sin(c.yaw)*s.L*.42,oz=cos(c.yaw)*s.L*.42,hf=groundH(c.x+ox,c.z+oz,c.y+.6),hb=groundH(c.x-ox,c.z-oz,c.y+.6);c.slope=Math.atan2(hf-hb,s.L*.84)}
   c.roll=lerp(c.roll,s.bike?clamp(c.yawRate*vf*.022,-.5,.5):clamp(c.yawRate*vf*.012,-.09,.09),min(1,dt*6));c.pitch=lerp(c.pitch,clamp(-a*.004,-.05,.05)-(c.slope||0),min(1,dt*8));
   if(abs(vf)>6&&c.slip>(inp.hb?2.2:3.4)&&s.bike){fxDust(c.x-fx*1.0,.2,c.z-fz*1.0,1,[.85,.85,.88])}else if(abs(vf)>6&&c.slip>(inp.hb?2.2:3.4)){fxDust(c.x-fx*1.3-rx*.8,.2,c.z-fz*1.3-rz*.8,1,[.85,.85,.88]);fxDust(c.x-fx*1.3+rx*.8,.2,c.z-fz*1.3+rz*.8,1,[.85,.85,.88])}}
+function flyToggle(){const c=P.car;if(!c||!c.s.fly||game.state!=='play'||c.mode==='wreck')return;
+  if(!c.fly){if(c.hp<=200){say('🚨 Trop abîmée pour voler : répare-la d’abord',2.4);sfx('fail');return}c.fly=true;c.th=1;c.vy=2;GB.cr=false;say('🚀 Mode vol ! Espace pour monter, Ctrl pour descendre, V pour rouler',3.2);sfx('pick');return}
+  if((c.alt||0)>1.2){say('Pose-toi d’abord (Ctrl pour descendre), puis V',2.2);return}
+  if(isWaterAt(c.x,c.z)){say('Impossible de rouler sur l’eau : pose-toi sur la terre',2.2);return}
+  c.fly=false;c.vy=0;c.y=groundH(c.x,c.z);say('🚗 Mode route',1.6)}
 function heliGround(c){let g=groundH(c.x,c.z);for(const it of queryNear(c.x,c.z,.6)){if(it.circ||it.water)continue;if(c.x>it.x0&&c.x<it.x1&&c.z>it.z0&&c.z<it.z1&&it.h<=c.y+.7&&it.h>g)g=it.h}return g}
 function stepHeli(c,inp,dt){const pl=c.mode==='player',g=heliGround(c),alt=c.y-g;c.alt=alt;
   c.th=pl?min(1,(c.th||0)+dt*.45):max(0,(c.th||0)-dt*.3);c.rot=(c.rot||0)+dt*32*c.th;const ok=c.th>.75&&c.hp>200;
@@ -3411,7 +3417,7 @@ function stepHeli(c,inp,dt){const pl=c.mode==='player',g=heliGround(c),alt=c.y-g
   const fwd=pl&&ok&&alt>.8?(inp.thr||0)-(inp.brk||0)*.6:0;
   c.hyr=lerp(c.hyr||0,(alt>.3||ok)?(inp.steer||0)*1.25:0,1-Math.exp(-4*dt));c.yaw-=c.hyr*dt;const fx=sin(c.yaw),fz=cos(c.yaw);
   // l'hélico garde son élan : la vitesse rejoint doucement la direction du nez
-  const tvx=fx*fwd*c.s.vmax,tvz=fz*fwd*c.s.vmax,kk=1-Math.exp(-(fwd?.9:.7)*dt);c.vx=lerp(c.vx||0,tvx,kk);c.vz=lerp(c.vz||0,tvz,kk);c.vf=c.vx*fx+c.vz*fz;c.x+=c.vx*dt;c.z+=c.vz*dt;c.y+=vy*dt;
+  const VM=c.fly?97.3:c.s.vmax,tvx=fx*fwd*VM,tvz=fz*fwd*VM,kk=1-Math.exp(-(fwd?.9:.7)*dt);c.vx=lerp(c.vx||0,tvx,kk);c.vz=lerp(c.vz||0,tvz,kk);c.vf=c.vx*fx+c.vz*fz;c.x+=c.vx*dt;c.z+=c.vz*dt;c.y+=vy*dt;
   const g2=heliGround(c);if(c.y<=g2){if(vy<-10&&c.mode!=='wreck')hurtCar(c,(-vy-10)*90);c.y=g2;if(vy<0)vy=0;c.vf*=.9}
   c.vy=vy;c.yawRate=c.hyr;c.pitch=lerp(c.pitch||0,clamp(fwd,-1,1)*.22+clamp(c.vf/c.s.vmax,-1,1)*.08,min(1,dt*2.5));c.roll=lerp(c.roll||0,-c.hyr*.2*clamp(abs(c.vf)/8,.3,1),min(1,dt*2.5));
   collideStatic(c,dt)}
@@ -5062,8 +5068,8 @@ function updateBombs(dt){for(let i=BOMBS.length-1;i>=0;i--){const b=BOMBS[i];b.t
 function drawBombs(){{const c=P.car;if(c&&c.type==='jet'){const bt=c.bLock||c.bLockC;if(bt){const pr=c.bLock?1:clamp((c.bLockT||0)/.8,0,1);bGlow.bill(bt.x,(bt.y||0)+2.4,bt.z,3+5*(1-pr),c.bLock?[1,.5,.05,.95]:[.3,1,.4,.55])}}if(c&&c.type==='jet'){const t=c.lock||c.lockC;if(t){const pr=c.lock?1:clamp(c.lockT||0,0,1),y=(t.y||0)+(HELIS.includes(t)?1.3:1);bGlow.bill(t.x,y,t.z,3+5*(1-pr),c.lock?[1,.15,.15,.9]:[1,.8,.2,.55])}}}for(const b of BOMBS){const l=hyp(b.vx,b.vy,b.vz)||1,dx=b.vx/l,dy=b.vy/l,dz=b.vz/l;bPlain.beam(b.x-dx*.7,b.y-dy*.7,b.z-dz*.7,b.x+dx*.5,b.y+dy*.5,b.z+dz*.5,.28,[.16,.18,.14,1]);bPlain.beam(b.x-dx*.95,b.y-dy*.95,b.z-dz*.95,b.x-dx*.7,b.y-dy*.7,b.z-dz*.7,.4,[.3,.32,.26,1])}}
 function playerDrive(dt){
   const c=P.car;P.enterT=max(0,P.enterT-dt);carShoot(dt);jetWeapons(dt);heliGun(dt);
-  if(IN.use&&P.enterT<=0){IN.use=false;if(c.s.air&&((c.alt||0)>1.5||abs(c.vf||0)>9)){if(c.y-groundH(c.x,c.z)>14){exitCar(false);c.fallV=0;c.keep=true;FALLERS.push(c);return}say('Trop bas pour sauter en parachute : pose-toi et arrête-toi avant de descendre !',2.4)}else{const rf=c.s.heli&&c.y>3?BLDS.find(b=>b.roof&&c.x>b.roof.x0&&c.x<b.roof.x1&&c.z>b.roof.z0&&c.z<b.roof.z1&&abs(c.y-b.roof.h)<1.2):null;exitCar(false);if(rf){P.roof=rf.roof;P.y=rf.roof.h;pGround();say('🏙️ Sur le toit · reprends l’hélico pour repartir',2.5)}return}}IN.use=false;
-  const air=!!c.s.air,sb=!air&&!!KB.ShiftLeft,inp={thr:sb?0:max(0,IN.sy),brk:max(max(0,-IN.sy),sb?1:0),steer:IN.sx,hb:air||sb?false:IN.hb,sb};
+  if(IN.use&&P.enterT<=0){IN.use=false;if((c.s.air||c.fly)&&((c.alt||0)>1.5||abs(c.vf||0)>9)){if(c.y-groundH(c.x,c.z)>14){exitCar(false);c.fallV=0;c.keep=true;FALLERS.push(c);return}say('Trop bas pour sauter en parachute : pose-toi et arrête-toi avant de descendre !',2.4)}else{c.fly=false;const rf=c.s.heli&&c.y>3?BLDS.find(b=>b.roof&&c.x>b.roof.x0&&c.x<b.roof.x1&&c.z>b.roof.z0&&c.z<b.roof.z1&&abs(c.y-b.roof.h)<1.2):null;exitCar(false);if(rf){P.roof=rf.roof;P.y=rf.roof.h;pGround();say('🏙️ Sur le toit · reprends l’hélico pour repartir',2.5)}return}}IN.use=false;
+  const air=!!(c.s.air||c.fly),sb=!air&&!!KB.ShiftLeft,inp={thr:sb?0:max(0,IN.sy),brk:max(max(0,-IN.sy),sb?1:0),steer:IN.sx,hb:air||sb?false:IN.hb,sb};
   if(GB.cr&&!air){if(inp.brk>0||inp.hb){GB.cr=false;say('🎯 Régulateur coupé',1.2);gbUI()}else if(inp.thr>0){GB.held=true}else{if(GB.held){GB.held=false;GB.tg=max(abs(c.vf||0),GB.tg);gbUI()}const err=GB.tg-(c.vf||0);inp.thr=clamp(err/2.5,0,1);if(err<-1.2)inp.brk=clamp(-err/8,0,.5)}} // Maj gauche = frein en voiture
   if(!air&&!c.s.boat){if(c.fuel===undefined)c.fuel=.45+Math.random()*.55;const sp=hyp(c.vx,c.vz),gs=atGas(c.x,c.z);
     if(gs&&sp<1.5&&c===P.car&&wantedLevel()===0&&(c.hp<990||c.flat))repairOffer('gas');
@@ -5072,7 +5078,7 @@ function playerDrive(dt){
     if(c.panne){inp.thr=0;if(Math.random()<.25)fxDust(c.x+rnd(-.5,.5),c.y+1.2,c.z+rnd(-.5,.5),1,[.25,.25,.27]);if(!c.brMsg||game.t-c.brMsg>8){c.brMsg=game.t;say('🚨 En panne : kit (H) ou remorquage au garage (téléphone)',2.6)}}
     if(c.fuel<=0){inp.thr=0;if((game.t|0)%6===0&&!c.fuelMsg){c.fuelMsg=1;say('Plus d’essence ! Cherche une station (E orange sur la carte)',3)}}else c.fuelMsg=0}
   if(air){inp.up=!!(KB.Space||BT.B);inp.down=!!(KB.ControlLeft||KB.ShiftLeft||BT.A);
-    if(document.body.classList.contains('touchui')&&(c.alt||0)>3&&!c.s.heli){if(IN.sy>.35)inp.up=true;else if(IN.sy<-.35)inp.down=true;inp.thr=c.th>.3?1:inp.thr;inp.brk=0}}
+    if(document.body.classList.contains('touchui')&&(c.alt||0)>3&&!c.s.heli&&!c.fly){if(IN.sy>.35)inp.up=true;else if(IN.sy<-.35)inp.down=true;inp.thr=c.th>.3?1:inp.thr;inp.brk=0}}
   c.input=inp;
   if(IN.horn){c.hornT=.15;sfx('horn')}
   P.x=c.x;P.y=c.y;P.z=c.z;P.yaw=c.yaw;P.vx=c.vx;P.vz=c.vz;P.sp=0;
@@ -5113,7 +5119,7 @@ function updateGame(dt){
     else if(c.mode==='wreck'){inp={thr:0,brk:.2,steer:0,hb:false}}
     if(c.hitT>0)c.hitT-=dt;if(c.hornT>0)c.hornT-=dt;
     if(c.mode==='parked'&&hyp(c.vx,c.vz)<.12&&abs(c.yawRate)<.02){c.sleep=true;c.vx=c.vz=0;c.yawRate=0}
-    if(c.s.heli)stepHeli(c,inp,dt);else if(c.s.air)stepPlane(c,inp,dt);else if(c.s.boat)stepBoat(c,inp,dt);else{stepCar(c,inp,dt);collideStatic(c,dt);carWater(c,dt)}
+    if(c.s.heli||c.fly)stepHeli(c,inp,dt);else if(c.s.air)stepPlane(c,inp,dt);else if(c.s.boat)stepBoat(c,inp,dt);else{stepCar(c,inp,dt);collideStatic(c,dt);carWater(c,dt)}
     // fumée / feu
     if(c.mode!=='wreck'){
       if(c.hp<420&&c.mode!=='burning'){c.smokeT-=dt;if(c.smokeT<=0){c.smokeT=c.hp<200?.06:.14;const fx=sin(c.yaw),fz=cos(c.yaw);fxSmoke(c.x+fx*1.8,c.y+1,c.z+fz*1.8,1);if(c.hp<200)fxBlack(c.x+fx*1.8,c.y+1,c.z+fz*1.8)}}
@@ -6614,7 +6620,7 @@ function mpRecv(ev,d){
   if(ev==='bye'){MP.players.delete(d.i);return}
   let p=MP.players.get(d.i);
   if(!p){if(MP.players.size>=15)return;p={id:d.i,x:0,z:0,y:0,yaw:0,tx:0,tz:0,ty:0,tyaw:0,sp:0,ph:0,car:null,col:'#cc2222',wp:0,say:'',sayT:0,look:mpLook(d.i),a:0,b:0,rx:0,fresh:true,ghost:null};MP.players.set(d.i,p);mpSend('hi',{i:MP.id,a:MP.a,b:MP.b,n:MP.nick})}
-  p.rx=performance.now();if(typeof d.cr==='string')p.crew=crewClean(d.cr)||null;if(typeof d.n==='string'){const n=mpCleanName(d.n);if(n.length>=2)p.n=n}if(d.bo!==undefined)p.boss=!!d.bo&&String(p.n||'').toLowerCase()==='bigboss';
+  p.rx=performance.now();if(typeof d.cr==='string')p.crew=crewClean(d.cr)||null;if(typeof d.n==='string'&&!p.n){const n=mpCleanName(d.n);if(n.length>=2)p.n=n}if(d.bo!==undefined)p.boss=!!d.bo&&String(p.n||'').toLowerCase()==='bigboss';
   if(ev==='share'){if(Array.isArray(d.to)&&d.to.includes(MP.id)){const v=clamp(d.v|0,0,20000);if(v>0){addHotLoot(v);sfx('cash');bigMsg('🤝 Butin partagé','<small>+'+v.toLocaleString('fr-FR')+' $ de '+pN(p)+' · sème la police pour le garder</small>',3,'#ffd84a')}}return}
   if(ev==='coop'||ev==='cjn'||ev==='cwin'||ev==='cfail'){coopRecv(ev,p,d);return}
   if(ev==='race'){raceInvite(p,d);return}
@@ -6815,8 +6821,8 @@ addEventListener('keydown',e=>{if(e.target&&e.target.tagName==='INPUT'&&e.target
 $('bChat').addEventListener('pointerdown',e=>{e.preventDefault();qchatToggle()});
 $('bLock').addEventListener('pointerdown',e=>{e.preventDefault();mpToggleLock()});
 addEventListener('keydown',e=>{if(e.code==='KeyL'&&game.state==='play'&&MP.on&&P.car&&!game.paused&&!game.shopOpen)mpToggleLock()});
-setInterval(()=>{document.body.classList.toggle('fps',!!CAM.fps);document.body.classList.toggle('injet',!!(P.car&&P.car.type==='jet'));document.body.classList.toggle('inheli',!!(P.car&&P.car.s.heli));document.body.classList.toggle('incar',!!P.car);document.body.classList.toggle('inair',!!(P.car&&P.car.s.air));document.body.classList.toggle('incop',!!(P.car&&P.car.cop&&!P.car.swat));document.body.classList.toggle('canrob',!!robStore());document.body.classList.toggle('canplate',!!plateTarget()&&!robStore());document.body.classList.toggle('canpay',!!racketTurf())},250);
-bindBtn('bRob',()=>startRob(),null);bindBtn('bBomb',()=>{IN.bomb=true},null);bindBtn('bMis',()=>{IN.missile=true},null);bindBtn('bG',()=>{BT.G=true},()=>{BT.G=false});bindBtn('bPlate',()=>startSwap(),null);bindBtn('bPay',()=>payRacket(),null);bindBtn('bVig',()=>startVigilante(),null);
+setInterval(()=>{document.body.classList.toggle('fps',!!CAM.fps);document.body.classList.toggle('injet',!!(P.car&&P.car.type==='jet'));document.body.classList.toggle('inheli',!!(P.car&&P.car.s.heli));document.body.classList.toggle('incar',!!P.car);document.body.classList.toggle('inair',!!(P.car&&(P.car.s.air||P.car.fly)));document.body.classList.toggle('inrocket',!!(P.car&&P.car.s.fly));document.body.classList.toggle('incop',!!(P.car&&P.car.cop&&!P.car.swat));document.body.classList.toggle('canrob',!!robStore());document.body.classList.toggle('canplate',!!plateTarget()&&!robStore());document.body.classList.toggle('canpay',!!racketTurf())},250);
+bindBtn('bRob',()=>startRob(),null);bindBtn('bBomb',()=>{IN.bomb=true},null);bindBtn('bFly',()=>flyToggle(),null);bindBtn('bMis',()=>{IN.missile=true},null);bindBtn('bG',()=>{BT.G=true},()=>{BT.G=false});bindBtn('bPlate',()=>startSwap(),null);bindBtn('bPay',()=>payRacket(),null);bindBtn('bVig',()=>startVigilante(),null);
 addEventListener('pagehide',()=>{if(MP.on)mpSend('bye',{i:MP.id})});
 // ---------- panneau du titre ----------
 $('mpDice').onclick=mpRandomName;try{$('mpCrew').value=localStorage.getItem('vf-crew')||''}catch(e){}
@@ -7311,7 +7317,7 @@ addEventListener('keydown',e=>{
     case'Digit0':IN.sel=0;break;case'Digit1':IN.sel=1;break;case'Digit2':IN.sel=2;break;case'Digit3':IN.sel=3;break;case'Digit4':IN.sel=4;break;case'Digit5':IN.sel=5;break;case'Digit6':IN.sel=6;break;case'Digit7':IN.sel=7;break;case'Digit8':IN.sel=8;break;
     case'KeyC':CAM.view=(CAM.view+1)%2;break;
     case'KeyR':radioToggle();break;
-    case'KeyH':useMed();break;case'KeyI':useVest();break;
+    case'KeyV':flyToggle();break;case'KeyH':useMed();break;case'KeyI':useVest();break;
     case'KeyJ':openShop('missions');break;
     case'KeyM':if(game.state==='play'&&!game.paused)togglePause(true);break;
     case'KeyT':if(game.state==='play'&&!game.paused)openShop('phone');break;
@@ -7754,7 +7760,7 @@ function titleCam(dt){const a=game.t*.07,r=70;CAM.x=SPAWN.x+cos(a)*r;CAM.z=SPAWN
     catch(e){m.textContent='Impossible de joindre le serveur'}b.disabled=false}};
   document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go()})();
 // ---------- version du jeu + mise à jour obligatoire ----------
-const GAME_VER='1.1.16',GAME_DATE='02/12/2026';
+const GAME_VER='1.1.17',GAME_DATE='03/12/2026';
 (function(){const t=document.createElement('div');t.id='verTag';t.textContent='Ville Folle 3D · v'+GAME_VER+' · '+GAME_DATE;t.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(2px + env(safe-area-inset-bottom));z-index:9999;font:600 10.5px system-ui,sans-serif;color:#fff;opacity:.55;text-shadow:0 1px 2px #000;pointer-events:none;white-space:nowrap';(document.body?Promise.resolve():new Promise(r=>addEventListener('DOMContentLoaded',r))).then(()=>document.body.appendChild(t))})();
 const verNum=v=>String(v||'0').split('.').map(n=>parseInt(n,10)||0);
 function verNewer(a,b){const A=verNum(a),B=verNum(b);for(let i=0;i<Math.max(A.length,B.length);i++){if((A[i]||0)>(B[i]||0))return true;if((A[i]||0)<(B[i]||0))return false}return false}

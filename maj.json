@@ -1,7 +1,21 @@
 {
   "next": "bientôt",
-  "status": {},
+  "status": {
+    "6": {
+      "s": "fait",
+      "n": "Fusée volante à 9 999 999 $, 350 km/h, elle vole (v1.1.17)"
+    }
+  },
   "updates": [
+    {
+      "t": "2026-12-03T12:00:00+01:00",
+      "title": "Version 1.1.17 · la Fusée volante et pseudo bloqué",
+      "items": [
+        "Nouvelle voiture chez le concessionnaire : la Fusée volante 🚀, à 9 999 999 $. Elle roule à 350 km/h.",
+        "Elle vole ! Appuie sur V (ou le bouton 🚀 VOL) pour décoller. Espace pour monter, Ctrl pour descendre. Pose-toi puis V pour rouler.",
+        "Ton pseudo dans Ville Folle est celui de ton compte : il ne peut plus être changé."
+      ]
+    },
     {
       "t": "2026-12-02T12:30:00+01:00",
       "title": "Version 1.1.16 · plus réaliste : portes et bouche d’égout",
