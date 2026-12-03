@@ -2457,7 +2457,7 @@ function goRoof(){const b=game.inside&&game.inside.b,r=b&&b.roof;if(!r){say('Pas
 function roofDown(){const r=P.roof;if(!r)return;const d=r.b.door;tpTo(d.x,d.z,d.yaw);sfx('door');say('De retour dans la rue',1.5)}
 const ROOF_POI={id:'roof',r:1.8,prompt:'Redescendre dans la rue',act:()=>roofDown(),y:0,l:-1};
 // sol du joueur : sur un toit, on reste sur le toit (barrière invisible au bord)
-function pGround(){if(!P.roof&&!P.car&&P.y<2.5&&isWaterAt(P.x,P.z))return -.42;let r=P.roof;if(r&&(P.x<r.x0-3||P.x>r.x1+3||P.z<r.z0-3||P.z>r.z1+3)){P.roof=null;r=null}if(r){if(!P.ground&&!P.dead&&(P.x<r.x0+.45||P.x>r.x1-.45||P.z<r.z0+.45||P.z>r.z1-.45)){P.roof=null;if(!game.roofJumpHint){game.roofJumpHint=1;say('🪂 Tu sautes du toit ! Appuie sur SAUT en l’air pour ouvrir ton parachute',3)}return groundH(P.x,P.z,P.y+.6)}P.x=clamp(P.x,r.x0+.45,r.x1-.45);P.z=clamp(P.z,r.z0+.45,r.z1-.45);return r.h}return groundH(P.x,P.z,P.y+.6)}
+function pGround(){if(!P.roof&&!P.car&&P.y<2.5&&isWaterAt(P.x,P.z))return -.42-(P.dep||0);let r=P.roof;if(r&&(P.x<r.x0-3||P.x>r.x1+3||P.z<r.z0-3||P.z>r.z1+3)){P.roof=null;r=null}if(r){if(!P.ground&&!P.dead&&(P.x<r.x0+.45||P.x>r.x1-.45||P.z<r.z0+.45||P.z>r.z1-.45)){P.roof=null;if(!game.roofJumpHint){game.roofJumpHint=1;say('🪂 Tu sautes du toit ! Appuie sur SAUT en l’air pour ouvrir ton parachute',3)}return groundH(P.x,P.z,P.y+.6)}P.x=clamp(P.x,r.x0+.45,r.x1-.45);P.z=clamp(P.z,r.z0+.45,r.z1-.45);return r.h}return groundH(P.x,P.z,P.y+.6)}
 function tpTo(x,z,yaw){P.roof=null;P.x=x;P.z=z;P.y=groundH(x,z);P.vx=P.vz=P.vy=0;P.yaw=yaw;P.ground=true;CAM.yaw=yaw;CAM.free=0;CAM.curD=1}
 function enterBuilding(b){const R=INTS[b.type];if(!R||P.car||game.enterB)return;game.enterB={b,t:0};doorFx(b,'in')}
 function enterBuildingNow(b){const R=INTS[b.type];if(!R||P.car)return;game.inside={b};const p=R.pt(0,2.2);tpTo(p.x,p.z,atan2(R.vx,R.vz));say(R.label+(b.roof?' · un ascenseur mène au toit (porte grise)':''),2.6)}
@@ -3151,7 +3151,7 @@ function driftUpdate(dt){const c=P.car;jumpUpdate(dt);
   const D=game.drift;if(!D)return;D.t-=dt;if(D.t>0)return;const pts=Math.round(D.s);game.drift=null;
   game.bestDrift=max(game.bestDrift|0,pts);game.dayDrift=max(game.dayDrift|0,pts);
   if(pts>=15){const m=min(600,Math.round(pts/3));game.money+=m;sfx('cash');bigMsg('Drift '+pts+' pts','<small>+'+m+' $</small>',1.8,'#ffb703')}}
-function airportUpdate(dt){doorUpdate(dt);indoorUpdate();jobsUpdate(dt);playerWater();repUpdate(dt);callsUpdate(dt);turfUpdate(dt);twUpdate(dt);armorUpdate(dt);islandUpdate(dt);driftUpdate(dt);bankUpdate();lootUpdate();weatherUpdate(dt);gangWarUpdate(dt);gangAmbient(dt);eventsUpdate(dt);sprayUpdate();bizUpdate(dt);
+function airportUpdate(dt){doorUpdate(dt);indoorUpdate();jobsUpdate(dt);playerWater(dt);repUpdate(dt);callsUpdate(dt);turfUpdate(dt);twUpdate(dt);armorUpdate(dt);islandUpdate(dt);driftUpdate(dt);bankUpdate();lootUpdate();weatherUpdate(dt);gangWarUpdate(dt);gangAmbient(dt);eventsUpdate(dt);sprayUpdate();bizUpdate(dt);
   if((game.mpAlert||0)>0){game.mpAlert-=dt;if(wantedLevel()===0)game.mpAlert=0}
   const alarm=(game.mpAlert||0)>0;
   for(const p of peds)if(p.mp){p.hot=alarm&&p.state!=='dead'}
@@ -4627,7 +4627,7 @@ function updateCamera(dt){underWater();flyHud(P.car,dt);if(((game.t*4)|0)!==game
   const dy=sin(pe),dh=cos(pe),dx=-sin(CAM.yaw)*dh,dz=-cos(CAM.yaw)*dh;
   const free=camCollide(fx,fy,fz,dx,dy,dz,want);
   CAM.curD=free<CAM.curD?free:lerp(CAM.curD,free,min(1,dt*3.2));
-  const cx=fx+dx*CAM.curD,cz=fz+dz*CAM.curD;let cy=max(c&&c.s.sub&&c.dep>.3?-40:.5,fy+dy*CAM.curD);const gcam=groundH(cx,cz,fy);if(cy<gcam+.7)cy=gcam+.7;
+  const cx=fx+dx*CAM.curD,cz=fz+dz*CAM.curD;let cy=max((c&&c.s.sub&&c.dep>.3)||(!inCar&&P.swim&&(P.dep||0)>.3)?-40:.5,fy+dy*CAM.curD);const gcam=groundH(cx,cz,fy);if(cy<gcam+.7)cy=gcam+.7;
   if(!inCar){const rm=placeAt(fx,fz);if(rm)cy=min(cy,rm.fl&&P.y<rm.fl-1?rm.fl-.6:rm.H-.45)}
   CAM.x=cx;CAM.y=cy;CAM.z=cz;CAM.tx=fx;CAM.ty=fy+.0;CAM.tz=fz;
   if(!inCar&&P.aim>.3){const dh2=cos(pe);CAM.tx=cx+sin(CAM.yaw)*dh2*40;CAM.tz=cz+cos(CAM.yaw)*dh2*40;CAM.ty=cy-sin(pe)*40}
@@ -4830,7 +4830,25 @@ function carWater(c,dt){const w=isWaterAt(c.x,c.z)&&c.y<2.5;
   if(Math.random()<.35)PT.add(c.x+rnd(-1,1),waterY(c.x,c.z)+.1,c.z+rnd(-1,1),rnd(-.5,.5),rnd(.4,1.4),rnd(-.5,.5),.85,.92,1,.7,.12,.04,.6,0,.2);
   if(k>2.5&&k-dt<=2.5)say('💧 Le moteur est noyé…',2);
   if(k>7&&c.mode!=='wreck'){c.hp=0;c.wreckWater=1;if(c===P.car)say('🚗💀 Ta voiture a coulé !',3)}}
-function playerWater(){const w=!P.car&&!P.dead&&game.state==='play'&&!MP.ride&&!P.roof&&isWaterAt(P.x,P.z)&&P.y<1.5;if(w&&!P.swim){sfx('hit');for(let i=0;i<16;i++)PT.add(P.x+rnd(-.8,.8),.1,P.z+rnd(-.8,.8),rnd(-1.5,1.5),rnd(1,3.5),rnd(-1.5,1.5),.95,.98,1,.8,.35,.12,rnd(.4,.8),-1,.5);if(!game.swimHint){game.swimHint=1;say('🏊 Tu nages ! (tu ne peux pas tirer dans l’eau)',2.5)}}P.swim=w;
+// plongée à la nage : bouton 🤿 (ou Ctrl) pour descendre, SAUT (ou Espace) pour remonter, oxygène limité
+let DIVE_BT=false;
+function diveBtn(){let b=document.getElementById('diveBtn');if(!b){b=document.createElement('button');b.id='diveBtn';b.innerHTML='🤿<small>PLONGER</small>';
+  b.style.cssText='position:fixed;z-index:6;right:calc(210px + env(safe-area-inset-right));bottom:calc(122px + env(safe-area-inset-bottom));width:70px;height:70px;border-radius:50%;border:3px solid #fff9;background:#0369a1cc;color:#fff;font:700 26px system-ui,sans-serif;display:none;flex-direction:column;align-items:center;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none';
+  b.querySelector('small').style.cssText='font-size:9px;letter-spacing:.5px';const on=e=>{e.preventDefault();e.stopPropagation();DIVE_BT=true},off=e=>{e&&e.preventDefault();DIVE_BT=false};
+  b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointercancel',off);b.addEventListener('pointerleave',off);document.body.appendChild(b)}return b}
+function o2Hud(){let el=document.getElementById('o2Hud');const show=P.swim&&((P.dep||0)>.3||(P.o2!==undefined&&P.o2<30));if(!el){if(!show)return;el=document.createElement('div');el.id='o2Hud';
+  el.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(205px + env(safe-area-inset-bottom));z-index:5;width:180px;padding:4px 8px;border-radius:10px;background:#000a;color:#bdefff;font:700 12px system-ui,sans-serif;text-align:center;pointer-events:none';
+  el.innerHTML='🫧 Oxygène · <span id="o2D"></span><div style="height:7px;margin-top:3px;border-radius:4px;background:#ffffff33"><div id="o2B" style="height:100%;border-radius:4px;background:#38bdf8"></div></div>';document.body.appendChild(el)}
+  el.style.display=show?'block':'none';if(show){const k=clamp((P.o2||0)/30,0,1);document.getElementById('o2B').style.width=(k*100)+'%';document.getElementById('o2B').style.background=k<.25?'#ef4444':'#38bdf8';document.getElementById('o2D').textContent=Math.round(P.dep||0)+' m'}}
+function diveStep(dt){const b=diveBtn();b.style.display=P.swim&&!P.dead?'flex':'none';
+  if(!P.swim){P.dep=0;P.o2=min(30,(P.o2===undefined?30:P.o2)+dt*8);o2Hud();return}
+  const down=DIVE_BT||!!KB.ControlLeft,up=!!(KB.Space||BT.B),mx=max(0,waterY(P.x,P.z)-groundH(P.x,P.z)-1.4);
+  P.dep=clamp((P.dep||0)+(down?2.8:up?-3.2:-.25)*dt,0,mx);if(P.dep>.05||P.y<-.5){P.y=-.42-P.dep;P.vy=0;P.ground=true}
+  if(P.o2===undefined)P.o2=30;if(P.dep>.6){P.o2-=dt;if(Math.random()<.15)PT.add(P.x+rnd(-.2,.2),P.y+1.5,P.z+rnd(-.2,.2),rnd(-.1,.1),rnd(.8,1.4),rnd(-.1,.1),.85,.95,1,.8,.08,.03,rnd(1,2),-.3,.3);
+    if(!game.diveHint){game.diveHint=1;say('🤿 Tu plonges ! Attention à ton oxygène · SAUT (Espace) pour remonter',2.8)}
+    if(P.o2<=0){P.o2=0;game.o2T=(game.o2T||0)-dt;if(game.o2T<=0){game.o2T=1;hurtPlayer(12);say('🫧 Tu manques d’air ! Remonte vite !',1.2)}}}
+  else P.o2=min(30,P.o2+dt*8);o2Hud()}
+function playerWater(dt){const w=!P.car&&!P.dead&&game.state==='play'&&!MP.ride&&!P.roof&&isWaterAt(P.x,P.z)&&P.y<1.5;if(w&&!P.swim){sfx('hit');for(let i=0;i<16;i++)PT.add(P.x+rnd(-.8,.8),.1,P.z+rnd(-.8,.8),rnd(-1.5,1.5),rnd(1,3.5),rnd(-1.5,1.5),.95,.98,1,.8,.35,.12,rnd(.4,.8),-1,.5);if(!game.swimHint){game.swimHint=1;say('🏊 Tu nages ! Bouton 🤿 (ou Ctrl) pour plonger sous l’eau',3)}}P.swim=w;diveStep(dt||1/60);
   if(w&&P.sp>.1&&Math.random()<.35)PT.add(P.x+rnd(-.5,.5),-.05,P.z+rnd(-.5,.5),rnd(-.5,.5),rnd(.4,1.2),rnd(-.5,.5),.95,.98,1,.7,.25,.08,rnd(.3,.6),-1,.5)}
 function playerWaterOld(){if(P.car||P.dead||game.state!=='play'||MP.ride)return;if(!isWaterAt(P.x,P.z)||P.y>2.5)return;
   let best=null;out:for(let r=2;r<=60;r+=2)for(let k=0;k<24;k++){const a=k/24*TAU,x=P.x+cos(a)*r,z=P.z+sin(a)*r;if(isWaterAt(x,z)||queryNear(x,z,.6).some(it=>!it.water&&circHit(it,x,z,.5)))continue;best={x,z};break out}
@@ -5233,7 +5251,7 @@ function playerUpdate(dt){
   P.vx+=(tvx-P.vx)*k;P.vz+=(tvz-P.vz)*k;
   if(aiming&&P.wpn>0)P.yaw+=angd(P.yaw,CAM.yaw)*min(1,dt*14);
   else if(mag>.05)P.yaw+=angd(P.yaw,atan2(wx,wz))*min(1,dt*13);
-  if(IN.jump){IN.jump=false;if(P.ground&&!P.car){P.vy=5.6;P.ground=false;sfx('jump')}else if(!P.car&&!P.ground&&P.para!==2&&P.y-groundH(P.x,P.z)>6&&P.vy<0){P.para=2;sfx('door');say('🪂 Parachute ouvert ! Dirige-toi avec les flèches',2.2)}}
+  if(IN.jump){IN.jump=false;if(P.ground&&!P.car&&!(P.swim&&(P.dep||0)>.3)){P.vy=5.6;P.ground=false;sfx('jump')}else if(!P.car&&!P.ground&&P.para!==2&&P.y-groundH(P.x,P.z)>6&&P.vy<0){P.para=2;sfx('door');say('🪂 Parachute ouvert ! Dirige-toi avec les flèches',2.2)}}
   if(!P.car&&!P.ground&&!P.para&&P.vy<-9&&P.y-groundH(P.x,P.z)>16&&!game.paraHint){game.paraHint=1;say('🪂 Appuie sur SAUT pour ouvrir ton parachute !',2.5)}
   if(P.para===2&&!P.ground){P.vy=max(P.vy,-3.4);P.vx*=Math.exp(-.6*dt);P.vz*=Math.exp(-.6*dt)}
   if(P.para&&P.ground){if(P.para===2)say('🪂 Atterrissage réussi !',1.6);P.para=0}
@@ -8184,7 +8202,7 @@ function titleCam(dt){const a=game.t*.07,r=70;CAM.x=SPAWN.x+cos(a)*r;CAM.z=SPAWN
     catch(e){m.textContent='Impossible de joindre le serveur'}b.disabled=false}};
   document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go()})();
 // ---------- version du jeu + mise à jour obligatoire ----------
-const GAME_VER='1.1.31',GAME_DATE='04/12/2026';
+const GAME_VER='1.1.32',GAME_DATE='04/12/2026';
 (function(){const t=document.createElement('div');t.id='verTag';t.textContent='Ville Folle 3D · v'+GAME_VER+' · '+GAME_DATE;t.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(2px + env(safe-area-inset-bottom));z-index:9999;font:600 10.5px system-ui,sans-serif;color:#fff;opacity:.55;text-shadow:0 1px 2px #000;pointer-events:none;white-space:nowrap';(document.body?Promise.resolve():new Promise(r=>addEventListener('DOMContentLoaded',r))).then(()=>document.body.appendChild(t))})();
 const verNum=v=>String(v||'0').split('.').map(n=>parseInt(n,10)||0);
 function verNewer(a,b){const A=verNum(a),B=verNum(b);for(let i=0;i<Math.max(A.length,B.length);i++){if((A[i]||0)>(B[i]||0))return true;if((A[i]||0)<(B[i]||0))return false}return false}

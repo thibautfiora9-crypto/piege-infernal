@@ -9,6 +9,16 @@
   "updates": [
     {
       "t": "2026-12-04T03:00:00+01:00",
+      "title": "🤿 Version 1.1.32 : plongée sous l’eau",
+      "items": [
+        "🤿 Nouveau bouton PLONGER quand tu nages (ou touche Ctrl) pour descendre sous l’eau",
+        "⬆️ SAUT (ou Espace) pour remonter à la surface",
+        "🫧 Barre d’oxygène : 30 secondes d’air, après tu perds de la vie",
+        "🏛️ Va voir les temples marins à la nage, mais attention aux pirates !"
+      ]
+    },
+    {
+      "t": "2026-12-04T03:00:00+01:00",
       "title": "Version 1.1.31 · sauter du pont et des immeubles",
       "items": [
         "🌉 À pied, tu peux sauter par-dessus le muret des ponts et des viaducs (appuie sur SAUT en courant vers le bord). Du pont de l’Île Paradis, tu plonges dans la mer !",
