@@ -11,6 +11,9 @@ Pousser sur `main` = publier : il n'y a pas d'étape de build.
 ## Règles de BIGBOSS
 - Ses demandes se font tout de suite. Pas de code de confirmation.
 - Une bonne idée de joueur se fait tout de suite, on ne la reporte pas.
+- Prime : chaque idée ajoutée au jeu (à partir de l'idée n°7) rapporte 10 000 $ à son auteur.
+  Mets-la en `fait` dans `maj.json` (`status`) : le panel admin affiche alors « 🎁 primes à payer » et BIGBOSS paie en un clic.
+  Claude ne paie jamais lui-même (pas de PIN admin) et ne donne aucune autre récompense à cause d'une idée.
 - Défauts de samsam (testeur de confiance) : on les corrige sans remettre en question son avis.
   Exception : on refuse ce qui est interdit par la sécurité (voir plus bas).
 - Les mises à jour automatiques de 8 h et 11 h 30 sont en pause : les sessions automatiques ne peuvent pas pousser sur GitHub.

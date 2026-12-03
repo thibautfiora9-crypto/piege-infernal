@@ -5508,7 +5508,7 @@ function shopRender(){
    if(game.coop)h+='<div class="it" style="border-color:#4aa3ff"><div class="tx"><b>🤝 En équipe avec '+hx(game.coop.name)+'</b><small>'+hx(game.coop.title)+' · son point est sur ta carte</small></div><div class="bt2"><button data-a="coopq">Quitter</button></div></div>';
    h+='<div class="it" style="border-color:#4aa3ff88"><div class="tx"><b>👥 Missions avec mes potes : '+(COOP.on?'OUI':'NON')+'</b><small>Quand tu lances une mission, une quête de l’histoire ou un coup légendaire, tes potes et ton gang connectés sont invités. S’ils t’aident, ils touchent la moitié de la prime'+(MP.on?' · '+coopMates().length+' pote(s) connecté(s)':' (rejoins le multijoueur)')+'</small></div><div class="bt2"><button data-a="coopt">'+(COOP.on?'Désactiver':'Activer')+'</button></div></div>'}
   h+='<div class="it" style="border-color:#ff3d5a"><div class="tx"><b>💀 Coups légendaires</b><small>Braquages presque impossibles · jusqu’à 500 000 $</small></div><div class="bt2"><button data-a="legm">Ouvrir</button></div></div>';
-  h+='<div class="it" style="border-color:#ffb70388"><div class="tx"><b>💡 Boîte à idées</b><small>Propose une amélioration, vote : mises à jour 2 fois par jour</small></div><div class="bt2"><button data-a="idees">Ouvrir</button></div></div>';
+  h+='<div class="it" style="border-color:#ffb70388"><div class="tx"><b>💡 Boîte à idées</b><small>Propose une amélioration · si elle est ajoutée au jeu, tu gagnes 10 000 $ !</small></div><div class="bt2"><button data-a="idees">Ouvrir</button></div></div>';
   h+='<div class="it" style="border-color:#4aa3ff88"><div class="tx"><b>💬 Mes potes</b><small>Écris à tes potes et invite-les à jouer avec toi'+(ACC()?'':' (connecte-toi à ton compte)')+'</small></div><div class="bt2"><button data-a="potes">Ouvrir</button></div></div>';
   h+='<div class="it" style="border-color:#39d98a88"><div class="tx"><b>👥 Mon gang'+(MP.crew?' ['+MP.crew+']':'')+'</b><small>Crée un gang avec tes potes en ligne : pas de tir ami, potes en vert sur la carte</small></div><div class="bt2"><button data-a="gangm">Ouvrir</button></div></div>';
   h+='<div class="it" style="border-color:#ffd84a88"><div class="tx"><b>⭐ Atouts & luxe</b><small>Avocat, indic chez les flics, voitures blindées, hélico privé, assurance… et le prestige</small></div><div class="bt2"><button data-a="lux">Ouvrir</button></div></div>';
@@ -7795,7 +7795,7 @@ function titleCam(dt){const a=game.t*.07,r=70;CAM.x=SPAWN.x+cos(a)*r;CAM.z=SPAWN
     catch(e){m.textContent='Impossible de joindre le serveur'}b.disabled=false}};
   document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go()})();
 // ---------- version du jeu + mise à jour obligatoire ----------
-const GAME_VER='1.1.21',GAME_DATE='03/12/2026';
+const GAME_VER='1.1.22',GAME_DATE='03/12/2026';
 (function(){const t=document.createElement('div');t.id='verTag';t.textContent='Ville Folle 3D · v'+GAME_VER+' · '+GAME_DATE;t.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(2px + env(safe-area-inset-bottom));z-index:9999;font:600 10.5px system-ui,sans-serif;color:#fff;opacity:.55;text-shadow:0 1px 2px #000;pointer-events:none;white-space:nowrap';(document.body?Promise.resolve():new Promise(r=>addEventListener('DOMContentLoaded',r))).then(()=>document.body.appendChild(t))})();
 const verNum=v=>String(v||'0').split('.').map(n=>parseInt(n,10)||0);
 function verNewer(a,b){const A=verNum(a),B=verNum(b);for(let i=0;i<Math.max(A.length,B.length);i++){if((A[i]||0)>(B[i]||0))return true;if((A[i]||0)<(B[i]||0))return false}return false}
@@ -7882,6 +7882,7 @@ function vfResolve(cl,ver){CLOUD.ver=ver;let loc=null;try{loc=JSON.parse(localSt
   backupSave(curKey());game.cv=ver;return'push'}
 let giftBusy=false;async function vfGifts(){const a=ACC();if(!a||giftBusy)return;giftBusy=true;
   try{const r=await CB.rpc('vf_gift_claim',{p_pseudo:a.p,p_pin:a.pin});if(r&&r.ok&&r.amount>0){const go=()=>{if(game.state!=='play'){setTimeout(go,1500);return}game.money+=r.amount;sfx('cash');bigMsg('🎁 Cadeau !','<small>+'+r.amount.toLocaleString('fr-FR')+' $'+(r.reason?' · '+r.reason:'')+'</small>',5,'#ffd84a');saveGame()};go()}}catch(e){}giftBusy=false}
+setInterval(()=>{if(CLOUD.pulled)vfGifts()},90000); // les cadeaux arrivent aussi en pleine partie
 async function vfCloudPull(){const a=ACC();if(!a)return'off';
   try{const r=await CB.rpc('vf_load',{p_pseudo:a.p,p_pin:a.pin});
     if(!r||!r.ok){CLOUD.st=r&&r.err==='bad'?'badlogin':'net';return CLOUD.st}
