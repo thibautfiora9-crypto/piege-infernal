@@ -3409,6 +3409,24 @@ function carGeo(type){
     Pm.box(-.95,1.0,-hl+.04,.95,1.08,-hl+.56,wh,{ao:.9});for(const sx of[-1,1])D.box(sx*.55-.04,.62,-hl+.2,sx*.55+.04,1.0,-hl+.42,dark,{ao:1});
     D.box(-hw,.2,hl-.12,hw,.27,hl+.1,dark,{ao:1});for(const sx of[-1,1])D.box(sx*(hw-.02)-.02,.3,-.55,sx*(hw-.02)+.04,.54,.5,dark,{ao:1});
     D.box(-.13,.62,.6,.13,.632,hl-.05,[.95,.95,.95],{ao:1});D.box(-.13,.62,-hl+.05,.13,.632,-.1,[.95,.95,.95],{ao:1});
+  }else if(type==='rocket'){
+    const RED=[.95,.08,.08],CY=[.2,.95,1],CARB=[.06,.06,.07],MET=[.42,.43,.48];
+    common(.22,.6,0,1.45,.35,.36);cabin(.6,.98,.5,-1.05,-.02,-.72,.84,.5);
+    // bande rouge et filets cyan
+    D.box(-.14,.6,.52,.14,.612,hl-.06,RED,{ao:1});D.box(-.14,.6,-hl+.1,.14,.612,-1.06,RED,{ao:1});
+    for(const sx of[-1,1]){D.box(sx*(hw+.006)-.008,.4,-hl+.35,sx*(hw+.006)+.008,.44,hl-.35,CY,{ao:1});D.box(sx*(hw+.006)-.008,.48,-.4,sx*(hw+.006)+.008,.58,.9,RED,{ao:1})}
+    // prises d'air et lame avant
+    D.box(-hw+.05,.12,hl-.05,hw-.05,.18,hl+.28,CARB,{ao:1});for(const sx of[-1,1])D.box(sx*.62-.2,.28,hl-.02,sx*.62+.2,.4,hl+.06,CARB,{ao:1});
+    D.box(-.5,.6,1.15,.5,.63,1.75,CARB,{ao:1});
+    // ailerons latéraux repliés (bout rouge) et dérives arrière
+    for(const sx of[-1,1]){D.box(sx*hw,.46,-1.15,sx*(hw+.42),.52,.2,CARB,{ao:1});D.box(sx*(hw+.34),.44,-1.2,sx*(hw+.46),.56,.05,RED,{ao:1});
+      Pm.box(sx*(hw-.22)-.04,.6,-hl+.12,sx*(hw-.22)+.04,1.22,-hl+.8,wh,{ao:.9});D.box(sx*(hw-.22)-.05,1.22,-hl+.12,sx*(hw-.22)+.05,1.28,-hl+.75,RED,{ao:1})}
+    D.box(-hw+.18,1.12,-hl+.1,hw-.18,1.17,-hl+.5,CARB,{ao:1}); // aileron entre les dérives
+    // deux gros réacteurs à l'arrière
+    for(const sx of[-1,1]){const x=sx*.48,y=.5,z=-hl+.12;
+      D.addMesh(cylMB(.27,.31,.5,16),new Float32Array([1,0,0,0,0,0,-1,0,0,1,0,0,x,y,z,1]),MET);
+      D.addMesh(cylMB(.33,.33,.08,16),new Float32Array([1,0,0,0,0,0,-1,0,0,1,0,0,x,y,z-.42,1]),RED);
+      D.addMesh(cylMB2(.22,.02,14),new Float32Array([1,0,0,0,0,0,-1,0,0,1,0,0,x,y,z-.47,1]),[1,.55,.12])}
   }else if(type==='limo'){
     common(.34,.92,0,2.4,.34,.25);cabin(.92,1.44,1.35,-3.1,.9,-2.85,.88,.78);
     for(const sx of[-1,1])D.box(sx*(hw+.004)-.01,.58,-3.2,sx*(hw+.004)+.01,.64,3.2,chrome,{ao:1});
@@ -3452,6 +3470,10 @@ function drawCar(c){
     for(const[a,b2]of[[1,1],[1,-1],[-1,1],[-1,-1],[0,1],[0,-1]]){const x=c.x+fx*L2*a+fz*W2*b2,z=c.z+fz*L2*a-fx*W2*b2;bGlow.bill(x,c.y+.12,z,1.6,[n[0],n[1],n[2],k])}}
   if(c.s.heli&&c.mode!=='wreck'){const lp=(lx,ly,lz)=>[_M[0]*lx+_M[4]*ly+_M[8]*lz+_M[12],_M[1]*lx+_M[5]*ly+_M[9]*lz+_M[13],_M[2]*lx+_M[6]*ly+_M[10]*lz+_M[14]],r=lp(0,2.62,.15),t=lp(.14,2.1,-5.3);
     mtrs(_L,r[0],r[1],r[2],c.yaw+(c.rot||0),c.pitch,c.roll);drawMesh(ROTORMESH,detailMat,_L);mtrs(_L,t[0],t[1],t[2],c.yaw,c.pitch,c.roll+(c.rot||0)*1.7);drawMesh(TROTMESH,detailMat,_L)}
+  if(c.type==='rocket'&&c.mode!=='wreck'&&c.mode!=='parked'){const on=c.fly?1:c.mode==='player'?clamp(abs(c.vf||0)/30,.25,1):.15,fl=.8+Math.random()*.4;
+    for(const sx of[-1,1]){const lx=sx*.48,ly=.5,lz=-c.s.L/2-.5,wx=_M[0]*lx+_M[4]*ly+_M[8]*lz+_M[12],wy=_M[1]*lx+_M[5]*ly+_M[9]*lz+_M[13],wz=_M[2]*lx+_M[6]*ly+_M[10]*lz+_M[14];
+      bGlow.bill(wx,wy,wz,(1+on*1.6)*fl,[1,.55,.15,.5+on*.4]);bGlow.bill(wx,wy,wz,(.5+on*.6)*fl,[.6,.9,1,.7]);
+      if(on>.5&&Math.random()<.5)fxFire(wx-sin(c.yaw)*.4,wy,wz-cos(c.yaw)*.4,.35)}}
   if(c.type==='plane'&&c.mode!=='wreck'){const sp=(c.mode==='player'?(c.th||0):0),ang=gtime.t*(sp>.05?90:2)%TAU,lx=0,ly=1.25,lz=3.12;
     const wx=_M[0]*lx+_M[4]*ly+_M[8]*lz+_M[12],wy=_M[1]*lx+_M[5]*ly+_M[9]*lz+_M[13],wz=_M[2]*lx+_M[6]*ly+_M[10]*lz+_M[14];mtrs(_L,wx,wy,wz,c.yaw,c.pitch,c.roll+ang);drawMesh(PROPMESH,detailMat,_L)}
   if(c.cop&&c.mode!=='wreck'&&c.mode!=='parked'){const f=floor(gtime.t*7)%2;
@@ -3572,7 +3594,7 @@ function circlesOf(c,out){const o=c.s.L*.28,fx=sin(c.yaw),fz=cos(c.yaw);out[0]=c
 function deckRail(o,r){for(const D of DECKS){const X=D.ax==='x',u=X?o.x:o.z,v=X?o.z:o.x;if(u<D.r0||u>D.r3||abs(v-D.c)>D.hw+3)continue;
     const h=X?deckH(u,D.c):deckH(D.c,u);if(h<1.1||o.y<h-1.3)continue;const lim=D.hw-.3-r,dv=v-D.c;if(abs(dv)<=lim)continue;const sg=Math.sign(dv),nv=D.c+sg*lim;
     if(X){o.z=nv;if(o.vz*sg>0)o.vz*=-.15}else{o.x=nv;if(o.vx*sg>0)o.vx*=-.15}}}
-function collideStatic(c,dt){if(!c.s.air&&!c.s.boat)deckRail(c,c.s.W*.5);
+function collideStatic(c,dt){if(!c.s.air&&!c.s.boat&&!c.fly)deckRail(c,c.s.W*.5);
   const r=c.s.W*.52;circlesOf(c,_cc);
   for(let k=0;k<3;k++){let px=_cc[k*2],pz=_cc[k*2+1];const items=queryNear(px,pz,r+1);
     for(let i=0;i<items.length;i++){const it=items[i];if(it.water&&!c.s.air&&!c.s.boat&&c===P.car)continue;if(c.s.air&&(c.s.heli?c.y>(it.h||0)-.8:c.y-groundH(px,pz)>(it.h||0)+1.5))continue;if(!c.s.air&&c.y>(it.h||0)+.4)continue;if(!circHit(it,px,pz,r))continue;
@@ -4484,7 +4506,8 @@ function updateCamera(dt){flyHud(P.car,dt);if(((game.t*4)|0)!==game.medU){game.m
   let fx=P.x,fy=P.y+1.5,fz=P.z,want,pitch=CAM.pitch;
   if(inCar){fx=c.x;fy=c.y+1.45;fz=c.z;want=7.6+min(abs(c.vf||0),44)*.06+(c.s.L>4.7?.9:0);if(c.s.air){want=c.s.L*2.1+4;fy=c.y+2.4}}
   else{want=P.aim>.5?3.1:4.4;
-    const rx=-cos(CAM.yaw),rz=sin(CAM.yaw);const sh=P.aim>.5?.75:.35;fx+=rx*sh;fz+=rz*sh;fy+=P.aim>.5?.1:0}
+    const rx=-cos(CAM.yaw),rz=sin(CAM.yaw);const sh=P.aim>.5?.75:.35;fx+=rx*sh;fz+=rz*sh;fy+=P.aim>.5?.1:0;
+    if(MP.ride){const rp=MP.players.get(MP.ride),rs=rp&&rp.car&&VT[rp.car];if(rs&&rs.heli){want=P.aim>.5?8:12;fy+=1.3;fx+=rx*(P.aim>.5?1.2:0);fz+=rz*(P.aim>.5?1.2:0)}}}
   if(CAM.view===1){want=inCar?3.0:2.6;fy+=inCar?.1:.1}
   // suivi automatique derrière la voiture
   if(inCar&&CAM.free<=0){const spd=c.vf||0;const tgt=spd>=-1.5?c.yaw:c.yaw+PI;const k=clamp((abs(spd)-2)/10,0,1)*1.8;CAM.yaw+=angd(CAM.yaw,tgt)*min(1,dt*k)}
@@ -4742,7 +4765,7 @@ function rayCast(ox,oy,oz,dx,dy,dz,maxD,t0){
     else if(tb>0&&tb<best){best=tb;obj=p;type='ped';const y=oy+dy*tb-p.y;zone=y<.78*h?'legs':'torso'}}
   for(const c of cars){if(c===P.car||c.mode==='wreck')continue;if(abs(c.x-ox)>maxD+4||abs(c.z-oz)>maxD+4)continue;circlesOf(c,_pc);
     const ch=c.s.boat?3.2:c.type==='van'||c.type==='bus'||c.type==='truck'||c.type==='fire'||c.type==='ambu'?2.6:c.type==='suv'||c.type==='pickup'?2:1.6;for(let k=0;k<3;k++){const t=cyl(_pc[k*2],_pc[k*2+1],c.s.W*.5,c.y,c.y+ch);if(t>0&&t<best){best=t;obj=c;type='car'}}}
-  if(MP.on)for(const p of MP.players.values()){if(p.x<-1000||p.ride||abs(p.x-ox)>maxD+3||abs(p.z-oz)>maxD+3)continue;
+  if(MP.on)for(const p of MP.players.values()){if(p.x<-1000||p.ride||p.id===MP.ride||abs(p.x-ox)>maxD+3||abs(p.z-oz)>maxD+3)continue;
     if(p.car){const t=cyl(p.x,p.z,1.15,p.y,p.y+1.6);if(t>0&&t<best){best=t;obj=p;type='mp';zone='car'}continue}
     const tb=cyl(p.x,p.z,.32,p.y,p.y+1.5),th=sph(p.x,p.y+1.68,p.z,.2);
     if(th>0&&(tb<0||th<=tb)&&th<best){best=th;obj=p;type='mp';zone='head'}else if(tb>0&&tb<best){best=tb;obj=p;type='mp';zone=(oy+dy*tb-p.y)<.78?'legs':'torso'}}
@@ -6858,7 +6881,7 @@ function mpCanHurt(){return MP.pvp==='all'||(MP.pvp==='boss'&&isBoss())}
 function mpShield(){if(!isBoss())return;MP.shield=!MP.shield;try{localStorage.setItem('vf-shield',MP.shield?'1':'0')}catch(e){}mpSend('pvp',{i:MP.id,m:MP.pvp,ts:MP.pvpT||Date.now(),sh:MP.shield});say(MP.shield?'🛡️ Tu es protégé : personne ne peut te blesser':'⚔️ Tu participes au PvP : les joueurs peuvent te blesser',2.8);pvpLabel()}
 function mpSetPvp(m){if(!isBoss())return;MP.pvp=m;MP.pvpT=Date.now();mpSend('pvp',{i:MP.id,m,ts:MP.pvpT,sh:!!MP.shield});say(PVP_TXT[m],2.5);pvpLabel()}
 function pvpLabel(){const bo=MP.on&&isBoss(),b=document.getElementById('pvpBtn'),sb=document.getElementById('shBtn');if(sb){sb.style.display=bo?'':'none';sb.textContent=MP.shield?'🛡️ Protégé (touche pour participer au PvP)':'⚔️ Je participe au PvP (touche pour être protégé)'}document.body.classList.toggle('boss',bo);if(b){b.style.display=bo?'':'none';b.textContent=PVP_TXT[MP.pvp]}const c=document.getElementById('pvpChip');if(c)c.textContent=PVP_TXT[MP.pvp]+' · changer'}
-function mpHit(p,d,zone){if(!MP.on||!p||d<=0)return;if(p.boss&&p.shield){if(!game.pvpMsgT||game.t-game.pvpMsgT>4){game.pvpMsgT=game.t;say('🛡️ BIGBOSS est protégé : tu ne peux pas le blesser',2)}return}if(MP.crew&&p.crew===MP.crew){if(!game.pvpMsgT||game.t-game.pvpMsgT>4){game.pvpMsgT=game.t;say('🤝 '+pN(p)+' est dans ton gang : tir ami désactivé',2)}return}if(!mpCanHurt()){if(!game.pvpMsgT||game.t-game.pvpMsgT>5){game.pvpMsgT=game.t;say(MP.pvp==='off'?'🕊️ Le PvP est désactivé par BIGBOSS':'👑 Seul BIGBOSS peut blesser les joueurs',2)}return}d=Math.min(300,Math.round(d));p.flash=.3;mpSend('hit',{i:MP.id,t:p.id,d,z:zone||'torso'});
+function mpHit(p,d,zone){if(!MP.on||!p||d<=0||p.id===MP.ride)return;if(p.boss&&p.shield){if(!game.pvpMsgT||game.t-game.pvpMsgT>4){game.pvpMsgT=game.t;say('🛡️ BIGBOSS est protégé : tu ne peux pas le blesser',2)}return}if(MP.crew&&p.crew===MP.crew){if(!game.pvpMsgT||game.t-game.pvpMsgT>4){game.pvpMsgT=game.t;say('🤝 '+pN(p)+' est dans ton gang : tir ami désactivé',2)}return}if(!mpCanHurt()){if(!game.pvpMsgT||game.t-game.pvpMsgT>5){game.pvpMsgT=game.t;say(MP.pvp==='off'?'🕊️ Le PvP est désactivé par BIGBOSS':'👑 Seul BIGBOSS peut blesser les joueurs',2)}return}d=Math.min(300,Math.round(d));p.flash=.3;mpSend('hit',{i:MP.id,t:p.id,d,z:zone||'torso'});
   if(!game.hmT||game.t-game.hmT>.15){game.hmT=game.t;sfx('hit')}}
 function mpOnHit(p,d){if(!(MP.pvp==='all'||(MP.pvp==='boss'&&p.boss)))return;if(isBoss()&&MP.shield)return;if(MP.crew&&p.crew===MP.crew)return;const dmg=clamp(d.d|0,0,300);if(P.dead||game.state!=='play'||P.x<-1000)return;const was=P.dead;
   if(P.car&&!P.car.s.air){hurtCar(P.car,dmg*1.4);P.hp-=dmg*.15;P.hitFlash=.6;if(P.hp<=0&&!P.dead)killPlayer()}else hurtPlayer(dmg*(d.z==='head'?1.6:1));
@@ -6876,10 +6899,15 @@ function mpRideEnter(p){
 function mpRideExit(msg){const p=MP.players.get(MP.ride);MP.ride=null;P.hidden=false;
   if(p){const lx=cos(p.yaw),lz=-sin(p.yaw);P.x=p.x-lx*2.2;P.z=p.z-lz*2.2;P.yaw=p.yaw}
   P.y=groundH(P.x,P.z);P.vx=P.vz=0;P.ground=true;sfx('door');mpSend('unride',{i:MP.id});if(msg)say(msg,2.5)}
+function rideGun(){const p=MP.ride&&MP.players.get(MP.ride),s=p&&p.car&&VT[p.car];return!!(s&&s.heli&&P.wpn>0)}
 function mpRideStep(dt){const p=MP.players.get(MP.ride);
   if(!p||!p.car){mpRideExit(p?'Le conducteur est descendu.':'Le conducteur est parti.');return}
-  P.x=p.x;P.z=p.z;P.y=p.y;P.yaw=p.yaw;P.vx=P.vz=0;P.sp=0;P.aim=0;
-  if(CAM.free<=0)CAM.yaw+=angd(CAM.yaw,p.yaw)*min(1,dt*4);
+  P.x=p.x;P.z=p.z;P.y=p.y;P.vx=P.vz=0;P.sp=0;
+  const gun=rideGun(),aiming=gun&&(IN.aim||P.aimT>0||IN.fire);
+  if(aiming&&!P.wasAim)CAM.aimP=clamp(.3-CAM.pitch,-.85,.95);if(!aiming&&P.wasAim)CAM.pitch=clamp(.3-(CAM.aimP||0),-.25,1.2);P.wasAim=!!aiming;
+  P.aim=gun?lerp(P.aim,aiming?1:0,min(1,dt*12)):0;P.yaw=aiming?CAM.yaw:p.yaw;
+  if(gun){reloadStep(dt);playerShoot(dt);if(!game.rideGunHint){game.rideGunHint=1;say('🔫 Tu peux tirer depuis l’hélico de ton pote !',2.6)}}
+  if(CAM.free<=0&&!aiming)CAM.yaw+=angd(CAM.yaw,p.yaw)*min(1,dt*4);
   if(IN.use){IN.use=false;mpRideExit()}}
 function mpToggleLock(){const c=P.car;if(!MP.on||!c){return}
   c.locked=!c.locked;sfx('door');say(c.locked?'🔒 Voiture verrouillée : personne ne peut monter':'🔓 Voiture déverrouillée : tes potes peuvent monter',2.6);mpSend('pos',{i:MP.id,ho:homeOpenT(),x:c.x,z:c.z,y:c.y,w:c.yaw,s:0,p:0,c:c.type,k:c.col,l:c.locked?1:0,a:MP.a,b:MP.b})}
@@ -7963,7 +7991,7 @@ function titleCam(dt){const a=game.t*.07,r=70;CAM.x=SPAWN.x+cos(a)*r;CAM.z=SPAWN
     catch(e){m.textContent='Impossible de joindre le serveur'}b.disabled=false}};
   document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go()})();
 // ---------- version du jeu + mise à jour obligatoire ----------
-const GAME_VER='1.1.24',GAME_DATE='03/12/2026';
+const GAME_VER='1.1.25',GAME_DATE='03/12/2026';
 (function(){const t=document.createElement('div');t.id='verTag';t.textContent='Ville Folle 3D · v'+GAME_VER+' · '+GAME_DATE;t.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(2px + env(safe-area-inset-bottom));z-index:9999;font:600 10.5px system-ui,sans-serif;color:#fff;opacity:.55;text-shadow:0 1px 2px #000;pointer-events:none;white-space:nowrap';(document.body?Promise.resolve():new Promise(r=>addEventListener('DOMContentLoaded',r))).then(()=>document.body.appendChild(t))})();
 const verNum=v=>String(v||'0').split('.').map(n=>parseInt(n,10)||0);
 function verNewer(a,b){const A=verNum(a),B=verNum(b);for(let i=0;i<Math.max(A.length,B.length);i++){if((A[i]||0)>(B[i]||0))return true;if((A[i]||0)<(B[i]||0))return false}return false}

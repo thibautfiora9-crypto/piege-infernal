@@ -8,6 +8,15 @@
   },
   "updates": [
     {
+      "t": "2026-12-03T21:00:00+01:00",
+      "title": "Version 1.1.25 · nouvelle Fusée volante, pont réparé, tir depuis l’hélico",
+      "items": [
+        "🚀 Nouveau design de la Fusée volante : carrosserie de supercar, bandes rouges, ailerons et deux gros réacteurs qui crachent du feu.",
+        "🌉 Bug réparé : en vol, la Fusée peut maintenant quitter le pont par le côté et descendre.",
+        "🚁 Quand tu es passager dans l’hélico d’un pote, tu peux viser et tirer (tu ne peux pas blesser ton pilote)."
+      ]
+    },
+    {
       "t": "2026-12-03T20:00:00+01:00",
       "title": "Version 1.1.24 · métiers, élections du maire, cabine du jet, maison ouverte",
       "items": [
