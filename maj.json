@@ -8,6 +8,16 @@
   },
   "updates": [
     {
+      "t": "2026-12-03T20:00:00+01:00",
+      "title": "Version 1.1.24 · métiers, élections du maire, cabine du jet, maison ouverte",
+      "items": [
+        "🏛️ Bureau des métiers près du point de départ : deviens livreur, technicien, vendeur de hot-dogs ou policier. Les tâches arrivent toutes seules et rapportent de l’argent.",
+        "🗳️ Élections du maire en multijoueur : présente-toi et votez toutes les 10 minutes. Le maire a un 🎩 devant son nom et touche 3 000 $ toutes les 5 minutes.",
+        "✈️ Jet privé : monte dans la cabine quand il est posé (bar, salon, télé, chambre, poste de pilotage).",
+        "🏠 Maison ouverte : ouvre ta maison depuis le téléphone, tes potes et ton gang peuvent venir la visiter."
+      ]
+    },
+    {
       "t": "2026-12-03T18:00:00+01:00",
       "title": "Version 1.1.23 · escaliers et étages, traqueur réparé, applis des magasins",
       "items": [
@@ -247,6 +257,18 @@
       "s": "fait",
       "n": "Bouton « 👥 Avec mes potes » sur chaque coup légendaire."
     },
+    "8": {
+      "s": "fait",
+      "n": "Cabine du jet privé avec bar, salon, chambre et poste de pilotage (la mitrailleuse de l’hélico existait déjà)."
+    },
+    "9": {
+      "s": "fait",
+      "n": "Élections du maire en multijoueur toutes les 10 minutes, salaire de maire et 🎩 devant le nom."
+    },
+    "10": {
+      "s": "fait",
+      "n": "Bureau des métiers : livreur, technicien, vendeur, policier et maire (si élu)."
+    },
     "11": {
       "s": "fait",
       "n": "Escaliers et étages dans l’appartement, les bureaux, le loft de luxe, l’entrepôt (mezzanine) et ta maison."
@@ -254,6 +276,10 @@
     "12": {
       "s": "fait",
       "n": "Appartement plus réaliste : salle de bain, 2e chambre avec ordinateur, coin lecture à l’étage."
+    },
+    "13": {
+      "s": "fait",
+      "n": "Maison ouverte : tes potes et ton gang peuvent visiter ta maison (téléphone)."
     }
   }
 }
