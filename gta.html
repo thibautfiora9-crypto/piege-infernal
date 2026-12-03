@@ -1835,7 +1835,8 @@ function repairCost(c){const pr=VT[c.type]&&VT[c.type].price||8000;return Math.m
 const KIT_PRICE=2500;
 function repairDo(){const c=P.car;if(!c){closeShop();return}const cost=repairCost(c);if(game.money<cost){shopMsg('Pas assez d’argent ('+fmt$(cost)+')',1);sfx('fail');return}
   game.money-=cost;c.hp=1000;c.flat=false;c.smokeT=0;c.panne=false;sfx('cash');shopMsg('🔧 Réparé comme neuf (−'+fmt$(cost)+')');say('🔧 Véhicule réparé (−'+fmt$(cost)+')',2.4);shopRender()}
-function kitBuy(){if(game.money<KIT_PRICE){shopMsg('Pas assez d’argent',1);sfx('fail');return}if((P.med.r|0)>=3){shopMsg('Tu as déjà 3 kits (maximum)',1);return}game.money-=KIT_PRICE;P.med.r=(P.med.r|0)+1;sfx('cash');shopMsg('🧰 Kit de réparation acheté ('+P.med.r+'/3) · utilise-le avec H dans un véhicule');shopRender();medUI()}
+const MED_CAP={b:40,k:20,v:6,r:6};
+function kitBuy(){if(game.money<KIT_PRICE){shopMsg('Pas assez d’argent',1);sfx('fail');return}if((P.med.r|0)>=MED_CAP.r){shopMsg('Tu as déjà '+MED_CAP.r+' kits (maximum)',1);return}game.money-=KIT_PRICE;P.med.r=(P.med.r|0)+1;sfx('cash');shopMsg('🧰 Kit de réparation acheté ('+P.med.r+'/'+MED_CAP.r+') · utilise-le avec H dans un véhicule');shopRender();medUI()}
 function useKit(){const c=P.car;if(!c||c.s.air)return false;if((P.med.r|0)<=0){say('Pas de kit de réparation (station-service ou garage)',2.2);sfx('fail');return true}if(c.hp>=990&&!c.flat){say('Ton véhicule est déjà en bon état',1.6);return true}
   P.med.r--;c.hp=min(1000,c.hp+500);c.flat=false;if(c.hp>=BROKE_HP)c.panne=false;sfx('pick');say('🧰 Kit de réparation : +50 % d’état',2);medUI();return true}
 function repairOffer(where){const c=P.car;if(!c||c.s.air||game.shopOpen||game.state!=='play')return;if(c.repOff&&game.t-c.repOff<25)return;if(c.hp>=990&&!c.flat&&(P.med.r|0)>=1)return;c.repOff=game.t;game.repWhere=where;openShopForce('repair')}
@@ -2609,9 +2610,9 @@ function luxBuild(){const X=game.lux||{},nm=String((typeof ACC==='function'&&ACC
   if(X.tower&&!LUXB.tower){LUXB.tower=1;let best=null;for(const b of BLDS)if(b.roof&&(!best||b.roof.h>best.roof.h))best=b;
     if(best){const r=best.roof,cx=(r.x0+r.x1)/2,cz=(r.z0+r.z1)/2,w=Math.min(r.x1-r.x0,r.z1-r.z0)*.95,d=best.door,nx=Math.sin(d.yaw),nz=Math.cos(d.yaw);
       for(const s2 of[1,-1])bannerPlane('TOUR\n'+nm,'#120018','#ffd84a',cx+nx*s2*.05,r.h+w*.28+.5,cz+nz*s2*.05,w,w*.55,nx*s2,nz*s2,'#ff2bd6')}}}
-function buyMed(k){if(wantedLevel()>0){refuseWanted();return}if(!P.med)P.med={b:0,k:0};const pr=k==='b'?60:150,cap=k==='b'?20:10;
-  if(P.med[k]>=cap){say('Tu en as déjà plein !',1.8);return}if(game.money<pr){say('Pas assez d’argent ('+pr+' $)',1.8);sfx('fail');return}
-  game.money-=pr;P.med[k]=min(cap,P.med[k]+(k==='b'?3:1));sfx('cash');say(k==='b'?'🩹 +3 pansements (H pour te soigner)':'🧰 +1 trousse de soin (H pour te soigner)',2.4);medUI();saveGame()}
+function buyMed(k){const M=(t,bad)=>{if(game.shopOpen){shopMsg(t,bad);shopRender()}else say(t,2.2)};if(!P.med)P.med={b:0,k:0,v:0};const pr=k==='b'?60:150,cap=MED_CAP[k];
+  if((P.med[k]|0)>=cap){M('Tu en as déjà '+cap+' (maximum)',1);return}if(game.money<pr){M('Pas assez d’argent ('+pr+' $)',1);sfx('fail');return}
+  game.money-=pr;P.med[k]=min(cap,(P.med[k]|0)+(k==='b'?3:1));sfx('cash');M(k==='b'?'🩹 +3 pansements ('+P.med.b+'/'+cap+') · H pour te soigner':'🧰 +1 trousse de soin ('+P.med.k+'/'+cap+') · H pour te soigner');medUI();saveGame()}
 function useMed(){if(!P.med||P.dead||game.state!=='play')return;if(P.car&&useKit())return;if(P.hp>=100){say('Ta vie est déjà au max',1.4);return}if(game.medT&&game.t-game.medT<2.5)return;
   const need=100-P.hp,k=(need>=45&&P.med.k>0)||P.med.b<=0?'k':'b';if(P.med[k]<=0){say('Plus de soins ! Achètes-en à la pharmacie ou à la supérette',2.2);sfx('fail');return}
   P.med[k]--;game.medT=game.t;const g=k==='k'?60:25;P.hp=min(100,P.hp+g);sfx('pick');say((k==='k'?'🧰 Trousse de soin':'🩹 Pansement')+' : +'+g+' de vie',1.8);medUI()}
@@ -2638,9 +2639,8 @@ function buildStore(side,bx,bz,kind){
   try{storeDecor(R,d,kind)}catch(e){}
   const s={kind,name:d.name,bx,bz,side,R,cashier:cl,cashPos:cash,door,inside:inn,cash:d.cash,x:cx,z:cz,pays:d.cash};
   STORES.push(s);
-  if(kind==='pharma'||kind==='conv'){const a=R.pt(-3.6,D-5.3),b2=R.pt(2.2,D-5.3);
-    POIS.push({id:'medb',x:a.x,z:a.z,r:1.7,y:1.2,l:-1,prompt:'🩹 Acheter 3 pansements (60 $) · +25 de vie chacun',act:()=>buyMed('b')});
-    POIS.push({id:'medk',x:b2.x,z:b2.z,r:1.7,y:1.2,l:-1,prompt:'🧰 Acheter une trousse de soin (150 $) · +60 de vie',act:()=>buyMed('k')})}
+  if(kind==='pharma'||kind==='conv'){const a=R.pt(0,D-5.6);
+    POIS.push({id:'medshop',x:a.x,z:a.z,r:3.2,y:1.2,l:-1,prompt:'💊 '+(kind==='pharma'?'Pharmacie':'Supérette')+' : pansements et trousses de soin',act:()=>openShop('pharma')})}
   if(d.food){const ep=R.pt(0,D-5.3),r={name:d.name,food:d.food,x:ep.x,z:ep.z,door,s};RESTOS.push(r);
     POIS.push({id:'eat',x:ep.x,z:ep.z,r:2.8,prompt:d.name+' : '+d.food.n+' ('+d.food.p+' $) — redonne de la vie',act:()=>eatAt(r),y:2.2,l:-1})}
   if(d.shop){const ep=R.pt(-2.2,D-5.3),gun=d.shop==='gun';
@@ -5396,7 +5396,7 @@ const fmt$=n=>n.toLocaleString('fr-FR')+' $';
 function shBar(p,c){return'<div class="bar"><i style="width:'+clamp(p,0,100)+'%;background:'+(c||'#ffb703')+'"></i></div>'}
 function shopRender(){
   const k=game.shopOpen;if(!k)return;$('shMoney').textContent=fmt$(game.money);
-  $('shTitle').textContent=k==='casino'?'CASINO FORTUNA · Tente ta chance':k==='ach'?'SUCCÈS · Tes trophées':k==='biz'?'IMMOBILIER · Rachète des commerces':k==='tune'?'GARAGE TURBO · Pièces auto':k==='gun'?'AMMU-FOLLE · Armes & munitions':k==='talk'?'💬 DISCUSSION':k==='yachtm'?'🛥️ TON YACHT':k==='pay'?'💸 ENVOYER DE L’ARGENT':k==='repair'?(game.repWhere==='gas'?'⛽ STATION-SERVICE · Atelier':'🔧 GARAGE · Réparations'):k==='leg'?'💀 COUPS LÉGENDAIRES':k==='taxi'?'⛴️ BATEAU-TAXI':k==='fish'?'🎣 PÊCHE':k==='gang'?'👥 GANG':k==='lux'?'⭐ ATOUTS & LUXE':k==='biz'?'🏢 IMMOBILIER':k==='phone'?'TÉLÉPHONE · Mes voitures':k==='missions'?'MISSIONS · Choisis ta prochaine mission':k==='style'?(SHOP_FOCUS==='salon'?'COIFFEUR · Change de tête':'MODE FOLLE · Change de tenue'):'AUTO FOLLE · Concessionnaire';
+  $('shTitle').textContent=k==='casino'?'CASINO FORTUNA · Tente ta chance':k==='ach'?'SUCCÈS · Tes trophées':k==='biz'?'IMMOBILIER · Rachète des commerces':k==='tune'?'GARAGE TURBO · Pièces auto':k==='gun'?'AMMU-FOLLE · Armes & munitions':k==='talk'?'💬 DISCUSSION':k==='yachtm'?'🛥️ TON YACHT':k==='pay'?'💸 ENVOYER DE L’ARGENT':k==='pharma'?'💊 PHARMACIE · Soins':k==='repair'?(game.repWhere==='gas'?'⛽ STATION-SERVICE · Atelier':'🔧 GARAGE · Réparations'):k==='leg'?'💀 COUPS LÉGENDAIRES':k==='taxi'?'⛴️ BATEAU-TAXI':k==='fish'?'🎣 PÊCHE':k==='gang'?'👥 GANG':k==='lux'?'⭐ ATOUTS & LUXE':k==='biz'?'🏢 IMMOBILIER':k==='phone'?'TÉLÉPHONE · Mes voitures':k==='missions'?'MISSIONS · Choisis ta prochaine mission':k==='style'?(SHOP_FOCUS==='salon'?'COIFFEUR · Change de tête':'MODE FOLLE · Change de tenue'):'AUTO FOLLE · Concessionnaire';
   let h='';
   if(k==='gun'){
     for(let i=1;i<WEAPONS.length;i++){const w=WEAPONS[i],own=P.own[i],am=P.ammo[i]|0;
@@ -5416,7 +5416,7 @@ function shopRender(){
     h+='<div class="it"><div class="ih"><span class="wi vest"><svg viewBox="0 0 120 50"><path d="M34 6h16l10 8 10-8h16l8 10v26H26V16z" fill="#2f6fd1"/><path d="M44 14l16 12 16-12" stroke="#10286a" stroke-width="3" fill="none"/><rect x="44" y="30" width="32" height="8" fill="#1d4fa0"/></svg></span><div class="tx"><b>Gilet pare-balles</b><small>Absorbe une partie des dégâts</small></div></div>'+
       '<div class="st"><span>Protection</span>'+shBar(P.armor,'#4a8fe8')+'<em>'+Math.round(P.armor)+' %</em></div>'+
       '<div class="bt2" style="display:grid;grid-template-columns:1fr 1fr;gap:6px">'+VESTS.map((v,i)=>'<button style="font-size:13px;padding:7px 4px" data-a="vest" data-i="'+i+'"'+(P.armor>=v.ar||game.money<v.p?' disabled':'')+'>'+v.s+' '+v.ar+'%<br>'+fmt$(v.p)+'</button>').join('')+
-      '<button style="font-size:13px;padding:7px 4px" data-a="vestx"'+(((P.med&&P.med.v)|0)>=3||game.money<300?' disabled':'')+'>🦺 Rechange '+(((P.med&&P.med.v)|0))+'/3<br>'+fmt$(300)+'</button></div><div class="tx"><small>Le gilet de rechange s’enfile n’importe quand, même recherché : touche I ou le compteur 🦺</small></div></div>'}
+      '<button style="font-size:13px;padding:7px 4px" data-a="vestx"'+(((P.med&&P.med.v)|0)>=MED_CAP.v||game.money<300?' disabled':'')+'>🦺 Rechange '+(((P.med&&P.med.v)|0))+'/'+MED_CAP.v+'<br>'+fmt$(300)+'</button></div><div class="tx"><small>Le gilet de rechange s’enfile n’importe quand, même recherché : touche I ou le compteur 🦺</small></div></div>'}
   else if(k==='style')h=styleRender(SHOP_FOCUS);
   else if(k==='fish'){const F=game.fishS||(game.fishS={st:'idle'}),bag=game.fishBag||[];
     h+='<div class="it"><div class="tx"><b>'+(F.st==='bite'?'<span style="color:#ff5a5a;font-size:20px">❗ ÇA MORD ! TIRE !</span>':'🎣 Pêche au ponton')+'</b><small style="font-size:15px;color:#fff">'+(F.msg||'Lance ta ligne, attends que ça morde, puis tire vite (mais pas trop tôt) !')+'</small></div><div class="bt2"><button data-a="fish" data-t="cast"'+(F.st!=='idle'?' disabled':'')+'>🎣 Lancer</button><button data-a="fish" data-t="pull" style="'+(F.st==='bite'?'background:#ff3d5a;color:#fff':'')+'">💪 Tirer</button></div></div>';
@@ -5439,9 +5439,13 @@ function shopRender(){
     ISL.forEach((I,i)=>{if(I.id==='priv'&&!isleOwned())return;const seen=(game.isles||[]).includes(I.id);h+='<div class="it"><div class="tx"><b>'+(seen?'✅ ':'❔ ')+I.n+'</b><small>'+({par:'Villas, bar de plage, véhicules · relié par le pont',car:'⚠️ Gardée par le cartel · caisse de billets',pha:'Le grand phare',pir:'Épave et coffre au trésor',mou:'Petit îlot sauvage',cor:'Petit îlot sauvage',fort:'⛔ Zone interdite gardée par l’armée · coffre de 60 000 $',vol:'🌋 Volcan de 80 m et bunker secret (loin !)',priv:'🏝️ Ton île privée',sau:'Grande île sauvage avec des collines',req:'Îlot isolé'}[I.id]||'')+'</small></div><div class="bt2"><button data-a="taxi" data-t="'+i+'"'+(game.money<300?' disabled':'')+'>Y aller</button></div></div>'})}
   else if(k==='leg'){const left=legLeft(),cd=left>0?0:1;h+='<div class="it" style="border-color:#ff3d5a"><div class="tx"><b>☠☠☠☠☠ Difficulté : presque impossible</b><small>Une seule vie, chrono serré, police et tueurs d’élite en masse. Si tu échoues, tu perds la préparation. Prépare-toi : gilet, soins, grosses armes, véhicule rapide.'+'<br>🎟️ Coups disponibles : <b>'+left+' / '+LEG_MAX+'</b> (10 coups toutes les 20 min)'+(left<=0?' · prochain dans '+legWait()+' min':'')+(game.legWins?'<br>👑 Coups légendaires réussis : '+game.legWins:'')+'</small></div></div>';
     for(const L of LEGS)h+='<div class="it"><div class="tx"><b>'+L.t+'</b><small><b style="color:#ffd84a">Prime : '+fmt$(L.r)+'</b> · préparation '+fmt$(L.cost)+'<br>'+L.d+(L.id==='myth'?(()=>{const mm=mythMissing();return '<br><b style="color:'+(mm.length?'#ff6b6b':'#3cff7a')+'">'+(mm.length?'🔒 Il te manque : '+mm.join(' · '):'✅ Tu as le meilleur équipement du jeu !')+'</b>'})():'')+'</small></div><div class="bt2" style="flex-wrap:wrap"><button data-a="leg" data-t="'+L.id+'"'+(cd>0||game.mission||game.money<L.cost?' disabled':'')+'>Lancer</button><button data-a="legco" data-t="'+L.id+'"'+(cd>0||game.mission||game.money<L.cost||!coopMates().length?' disabled':'')+'>👥 Avec mes potes</button></div></div>'}
+  else if(k==='pharma'){const m=P.med||{b:0,k:0};
+    h+='<div class="it"><div class="tx"><b>🩹 3 pansements · '+fmt$(60)+'</b><small>+25 de vie chacun. Tu en as '+(m.b|0)+' / '+MED_CAP.b+'.</small></div><div class="bt2"><button data-a="medbuy" data-t="b"'+(game.money<60||(m.b|0)>=MED_CAP.b?' disabled':'')+'>Acheter</button></div></div>';
+    h+='<div class="it"><div class="tx"><b>🧰 Trousse de soin · '+fmt$(150)+'</b><small>+60 de vie. Tu en as '+(m.k|0)+' / '+MED_CAP.k+'.</small></div><div class="bt2"><button data-a="medbuy" data-t="k"'+(game.money<150||(m.k|0)>=MED_CAP.k?' disabled':'')+'>Acheter</button></div></div>';
+    h+='<div class="it"><div class="tx"><small>Pour te soigner : touche H ou le compteur 🩹 en haut à gauche.</small></div></div>'}
   else if(k==='repair'){const c=P.car;if(!c){h+='<div class="it"><div class="tx"><b>Monte dans un véhicule pour le réparer</b></div></div>'}else{const pc=Math.round(clamp(c.hp,0,1000)/10),cost=repairCost(c);
     h+='<div class="it"><div class="tx"><b>🔧 '+c.s.name+' · état '+pc+' %'+(c.flat?' · pneus crevés':'')+'</b>'+shBar(pc,pc>60?'#39d98a':pc>30?'#ffb703':'#ff3d5a')+'<small>Le prix dépend du véhicule et des dégâts.</small></div><div class="bt2"><button data-a="repair" data-t="fix"'+(pc>=99&&!c.flat||game.money<cost?' disabled':'')+'>Réparer · '+fmt$(cost)+'</button></div></div>'}
-    h+='<div class="it"><div class="tx"><b>🧰 Kit de réparation · '+fmt$(KIT_PRICE)+'</b><small>Répare 50 % où tu veux (touche H ou bouton 🧰 dans un véhicule). Tu en as '+(P.med.r|0)+' / 3.</small></div><div class="bt2"><button data-a="repair" data-t="kit"'+(game.money<KIT_PRICE||(P.med.r|0)>=3?' disabled':'')+'>Acheter</button></div></div>'}
+    h+='<div class="it"><div class="tx"><b>🧰 Kit de réparation · '+fmt$(KIT_PRICE)+'</b><small>Répare 50 % où tu veux (touche H ou bouton 🧰 dans un véhicule). Tu en as '+(P.med.r|0)+' / '+MED_CAP.r+'.</small></div><div class="bt2"><button data-a="repair" data-t="kit"'+(game.money<KIT_PRICE||(P.med.r|0)>=MED_CAP.r?' disabled':'')+'>Acheter</button></div></div>'}
   else if(k==='pay'){const L=MP.on?[...MP.players.values()].filter(p=>p.x>-1000||p.n):[];
     h+='<div class="it"><div class="tx"><b>💸 Ton argent : '+fmt$(game.money)+'</b><small>Choisis un joueur et un montant. Tu peux aussi écrire /pay Pseudo Montant dans le chat.</small></div></div>';
     if(!L.length)h+='<div class="it"><div class="tx"><b>Personne en ligne</b><small>Il faut être en multijoueur avec d’autres joueurs.</small></div></div>';
@@ -5521,6 +5525,7 @@ $('shop').addEventListener('click',e=>{
   if(t.id==='shClose'){closeShop();return}
   const a=t.dataset.a,i=+t.dataset.i,ty=t.dataset.t;
   if(t.disabled)return;
+  if(a==='medbuy'){buyMed(ty==='k'?'k':'b');return}
   if(a==='hometaxi'){homeTaxi();return}
   if(a==='slot'){casinoSlot(i);return}
   if(a==='ctbj'){ctOpen('bj');return}
@@ -5570,7 +5575,7 @@ $('shop').addEventListener('click',e=>{
   if(a==='tune'){const l=P.tune[ty]|0,pr=TUNE[ty][3][l];if(l>=3||game.money<pr){sfx('fail');return}game.money-=pr;P.tune[ty]=l+1;shopMsg(TUNE[ty][0]+' niveau '+(l+1)+' installé sur toutes tes voitures !');sfx('cash');shopRender();return}
   if(a==='buy')buyWeapon(i);else if(a==='ammo')buyAmmo(i);else if(a==='eq'){P.wpn=i;shopMsg(WEAPONS[i].n+' équipé');sfx('pick');shopRender()}
   else if(a==='vest'){const v=VESTS[i|0]||VESTS[1];if(game.money<v.p||P.armor>=v.ar)return;game.money-=v.p;P.armor=v.ar;shopMsg(v.n+' enfilé ! (−'+v.p+' $)');sfx('cash');saveGame();shopRender()}
-  else if(a==='vestx'){if(!P.med)P.med={b:0,k:0,v:0};if(game.money<300||(P.med.v|0)>=3)return;game.money-=300;P.med.v=(P.med.v|0)+1;if(P.armor<=0){P.med.v--;P.armor=100;shopMsg('🦺 Gilet enfilé direct (tu n’en portais pas)')}else shopMsg('🦺 Gilet de rechange dans ton sac · pour l’enfiler : touche I, ou touche l’icône 🦺 en haut à gauche');sfx('cash');saveGame();medUI();shopRender()}
+  else if(a==='vestx'){if(!P.med)P.med={b:0,k:0,v:0};if(game.money<300||(P.med.v|0)>=MED_CAP.v)return;game.money-=300;P.med.v=(P.med.v|0)+1;if(P.armor<=0){P.med.v--;P.armor=100;shopMsg('🦺 Gilet enfilé direct (tu n’en portais pas)')}else shopMsg('🦺 Gilet de rechange dans ton sac · pour l’enfiler : touche I, ou touche l’icône 🦺 en haut à gauche');sfx('cash');saveGame();medUI();shopRender()}
   else if(a==='mgo')missionGo(i);else if(a==='mwp')missionWp(i);
   else if(a==='st')styleBuy(t.dataset.t,+t.dataset.j);
   else if(a==='col'){SHOP_COL[ty]=+t.dataset.j;shopRender()}
@@ -7760,7 +7765,7 @@ function titleCam(dt){const a=game.t*.07,r=70;CAM.x=SPAWN.x+cos(a)*r;CAM.z=SPAWN
     catch(e){m.textContent='Impossible de joindre le serveur'}b.disabled=false}};
   document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go()})();
 // ---------- version du jeu + mise à jour obligatoire ----------
-const GAME_VER='1.1.17',GAME_DATE='03/12/2026';
+const GAME_VER='1.1.18',GAME_DATE='03/12/2026';
 (function(){const t=document.createElement('div');t.id='verTag';t.textContent='Ville Folle 3D · v'+GAME_VER+' · '+GAME_DATE;t.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(2px + env(safe-area-inset-bottom));z-index:9999;font:600 10.5px system-ui,sans-serif;color:#fff;opacity:.55;text-shadow:0 1px 2px #000;pointer-events:none;white-space:nowrap';(document.body?Promise.resolve():new Promise(r=>addEventListener('DOMContentLoaded',r))).then(()=>document.body.appendChild(t))})();
 const verNum=v=>String(v||'0').split('.').map(n=>parseInt(n,10)||0);
 function verNewer(a,b){const A=verNum(a),B=verNum(b);for(let i=0;i<Math.max(A.length,B.length);i++){if((A[i]||0)>(B[i]||0))return true;if((A[i]||0)<(B[i]||0))return false}return false}
@@ -7899,7 +7904,7 @@ function loadGame(){try{const s=JSON.parse(localStorage.getItem(curKey())||'null
   if(s.dl&&typeof s.dl.d==='string')game.daily={d:s.dl.d.slice(0,12),s:Math.max(0,Math.min(7,s.dl.s|0))};
   if(s.dch&&typeof s.dch.d==='string'&&Array.isArray(s.dch.ids)){game.dch={d:s.dch.d.slice(0,12),ids:s.dch.ids.filter(i=>DCH.some(q=>q[0]===i)).slice(0,3),done:s.dch.done&&typeof s.dch.done==='object'?s.dch.done:{},b:s.dch.b&&typeof s.dch.b==='object'?s.dch.b:{}};game.dayJumps=s.dj|0;game.dayDrift=s.dd|0}
   if(s.st&&typeof s.st==='object'){game.bestJump=s.st.bj|0;game.jumps=s.st.jn|0;game.bestDrift=s.st.bd|0;game.heliKills=s.st.hk|0;game.raceWins=s.st.rw|0;game.roofV=s.st.rv|0;game.bigLoot=s.st.bl|0;game.jackpot=s.st.jp|0;game.legWins=s.st.lw|0;if(typeof s.st.is==='string')game.isles=s.st.is.split(',').filter(i=>ISL.some(q=>q.id===i))}game.robs=Math.max(0,s.rb|0);game.mpKills=Math.max(0,s.mk|0);
-  if(s.md&&typeof s.md==='object')P.med={b:clamp(s.md.b|0,0,20),k:clamp(s.md.k|0,0,10),v:clamp(s.md.v|0,0,3),r:clamp(s.md.r|0,0,3)};if(Number.isFinite(s.am))P.armor=clamp(s.am,0,150);
+  if(s.md&&typeof s.md==='object')P.med={b:clamp(s.md.b|0,0,MED_CAP.b),k:clamp(s.md.k|0,0,MED_CAP.k),v:clamp(s.md.v|0,0,MED_CAP.v),r:clamp(s.md.r|0,0,MED_CAP.r)};if(Number.isFinite(s.am))P.armor=clamp(s.am,0,150);
   if(Array.isArray(s.hm))P.homes=s.hm.filter(v=>Number.isInteger(v)&&APTS.some(a=>a.id===v));P.home=P.homes.includes(s.ho)?s.ho:P.homes[P.homes.length-1];
   if(!game.resume){const a=homeApt();if(a)game.resume={x:a.x+sin(a.yaw)*1.5,z:a.z+cos(a.yaw)*1.5,yaw:a.yaw+PI,car:null}}
   if(Array.isArray(s.ac))for(let i=1;i<NW;i++){const o=s.ac[i];P.acc[i]={};if(o&&typeof o==='object')for(const k in ACCS)if(o[k]&&accOK(i,k))P.acc[i][k]=1}

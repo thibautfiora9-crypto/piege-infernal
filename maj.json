@@ -8,6 +8,15 @@
   },
   "updates": [
     {
+      "t": "2026-12-03T13:00:00+01:00",
+      "title": "Version 1.1.18 · pharmacie facile et sac plus grand",
+      "items": [
+        "Pharmacies et supérettes : un seul grand comptoir au fond, facile à atteindre. Il ouvre un menu pour acheter tes pansements et trousses de soin.",
+        "Les trousses de soin s’achètent enfin sans galère.",
+        "Tu peux porter plus d’objets : 40 pansements, 20 trousses de soin, 6 gilets de rechange et 6 kits de réparation."
+      ]
+    },
+    {
       "t": "2026-12-03T12:00:00+01:00",
       "title": "Version 1.1.17 · la Fusée volante et pseudo bloqué",
       "items": [
