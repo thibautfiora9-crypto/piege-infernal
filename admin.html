@@ -56,7 +56,7 @@ input,select{background:#0d0f1a;color:var(--txt);border:1px solid var(--line);bo
   <div class="card"><h2>🚫 Bannis en ce moment</h2><div id="bans" class="scroll"></div></div>
  </section>
  <section class="sec" data-s="gift">
-  <div class="card" style="border-color:#39d98a66"><h2>🎁 Donner de l’argent dans Ville Folle 3D</h2><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input id="gP" placeholder="Pseudo du joueur" value="BIGBOSS" style="flex:1;min-width:140px"><input id="gN" type="number" min="1" placeholder="Montant $" value="10000" style="width:140px"><button class="g" id="gGo" style="font-weight:800">🎁 Envoyer</button></div><div class="mut" id="gMsg" style="margin-top:8px">Le joueur reçoit l’argent la prochaine fois qu’il ouvre Ville Folle 3D connecté à son compte.</div></div>
+  <div class="card" style="border-color:#39d98a66"><h2>🎁 Donner de l’argent dans Ville Folle 3D</h2><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input id="gP" placeholder="Pseudo du joueur" value="BIGBOSS" style="flex:1;min-width:140px"><input id="gN" type="text" inputmode="numeric" placeholder="Montant $" value="10000" style="width:140px"><button class="g" id="gGo" style="font-weight:800">🎁 Envoyer</button></div><div class="mut" id="gMsg" style="margin-top:8px">Le joueur reçoit l’argent la prochaine fois qu’il ouvre Ville Folle 3D connecté à son compte.</div></div>
  </section>
  <section class="sec" data-s="stats">
   <div class="card" style="margin-bottom:14px"><h2>🕑 Qui est venu ces dernières 24 h (heure, durée, où)</h2><div class="scroll" id="onRecent" style="max-height:420px"></div></div>
@@ -69,8 +69,15 @@ input,select{background:#0d0f1a;color:var(--txt);border:1px solid var(--line);bo
 'use strict';
 const URL='https://sbnkndyvmhmfyijilmqd.supabase.co',KEY='sb_publishable_aXvh-KEaBdyCWFpHaWI0IQ_g2rKlVAd',$=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.addEventListener('click',e=>{if(e.target.id!=='gGo')return;const p=$('gP').value.trim(),n=parseInt($('gN').value,10);if(!p||!(n>0)){$('gMsg').textContent='⚠️ Mets un pseudo et un montant';return}
-  $('gMsg').textContent='Envoi…';rpc('adm_gift',{p_pseudo:CR.p,p_pin:CR.pin,p_target:p,p_amount:n,p_reason:'Cadeau de BIGBOSS'}).then(r=>{$('gMsg').textContent=r&&r.ok?'✅ '+n.toLocaleString('fr-FR')+' $ envoyés à '+p+' ! Il les reçoit à sa prochaine connexion à Ville Folle 3D.':'❌ Erreur : '+(r&&(r.err||r.error||r.message)||'joueur introuvable ?')}).catch(()=>{$('gMsg').textContent='❌ Pas de connexion'})});
+// cadeaux : pseudo retrouvé sans tenir compte des majuscules, montant accepté avec espaces, erreur du serveur affichée en clair
+const giftName=p=>{const L=(typeof D!=='undefined'&&D&&D.list)||[];const m=L.find(x=>String(x.p).toLowerCase()===p.trim().toLowerCase());return m?m.p:p.trim()};
+const giftNum=v=>parseInt(String(v==null?'':v).replace(/[\s.,_$€]/g,''),10);
+const giftErr=r=>{if(!r)return'pas de réponse du serveur';const e=r.err||r.error||r.message||r.hint||r.details||r.code;const T={bad:'ton pseudo ou ton PIN admin est refusé (reconnecte-toi)',auth:'ton pseudo ou ton PIN admin est refusé (reconnecte-toi)',locked:'trop d’essais : attends 10 minutes',notfound:'ce joueur n’existe pas',nouser:'ce joueur n’existe pas',target:'ce joueur n’existe pas',amount:'montant refusé par le serveur (trop grand ?)',big:'montant trop grand'};return T[e]||String(e||JSON.stringify(r)).slice(0,200)};
+async function giftSend(p0,n){const p=giftName(p0);if(!p||!(n>0))return{ok:false,msg:'⚠️ Mets un pseudo et un montant (chiffres seulement)'};if(n>2000000000)return{ok:false,msg:'⚠️ Maximum 2 000 000 000 $ par cadeau'};
+  try{const r=await rpc('adm_gift',{p_pseudo:CR.p,p_pin:CR.pin,p_target:p,p_amount:n,p_reason:'Cadeau de BIGBOSS'});
+    return r&&r.ok?{ok:true,msg:'✅ '+n.toLocaleString('fr-FR')+' $ envoyés à '+p+' ! Il les reçoit quand il ouvre (ou recharge) Ville Folle 3D connecté à son compte.'}:{ok:false,msg:'❌ Pas envoyé à '+p+' : '+giftErr(r)}}
+  catch(e){return{ok:false,msg:'❌ Pas de connexion au serveur'}}}
+document.addEventListener('click',async e=>{if(e.target.id!=='gGo')return;$('gMsg').textContent='Envoi…';const r=await giftSend($('gP').value,giftNum($('gN').value));$('gMsg').textContent=r.msg});
 const dur=(a,b)=>{const s=Math.max(0,(new Date(b)-new Date(a))/1000);return s<60?'< 1 min':s<3600?Math.round(s/60)+' min':Math.floor(s/3600)+' h '+String(Math.round(s%3600/60)).padStart(2,'0')};
 const hm=t=>new Date(t).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
 let DEV={};
@@ -136,7 +143,7 @@ async function act(kind,target,unban,reason,hours){const r=await rpc('adm_ban',{
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.bp)ask('player',b.dataset.bp,'le compte '+b.dataset.bp);
   else if(b.dataset.bd)ask(b.dataset.who?'player':'device',b.dataset.who||b.dataset.bd,b.dataset.who?'le compte '+b.dataset.who:'l’appareil #'+b.dataset.bd.slice(0,6));
-  else if(b.dataset.gift){const n=parseInt(prompt('Combien de $ offrir à '+b.dataset.gift+' dans Ville Folle 3D ?','1000'),10);if(n>0)rpc('adm_gift',{p_pseudo:CR.p,p_pin:CR.pin,p_target:b.dataset.gift,p_amount:n,p_reason:'Cadeau de BIGBOSS'}).then(r=>alert(r&&r.ok?'🎁 Envoyé ! Il le recevra à sa prochaine connexion à Ville Folle.':'Erreur'))}
+  else if(b.dataset.gift){const n=giftNum(prompt('Combien de $ offrir à '+b.dataset.gift+' dans Ville Folle 3D ?','1000'));if(n>0)giftSend(b.dataset.gift,n).then(r=>alert(r.msg))}
   else if(b.dataset.unp)act('player',b.dataset.unp,true);else if(b.dataset.und)act('device',b.dataset.und,true);
   else if(b.dataset.t){tab=b.dataset.t;for(const x of document.querySelectorAll('.tabs button'))x.classList.toggle('on',x===b);drawTbl()}});
 $('dX').onclick=()=>$('dlg').classList.remove('on');$('dGo').onclick=async()=>{$('dlg').classList.remove('on');if(pend)await act(pend.kind,pend.target,false,$('dR').value.trim()||'Comportement interdit',+$('dH').value)};
