@@ -8,6 +8,15 @@
   },
   "updates": [
     {
+      "t": "2026-12-03T16:00:00+01:00",
+      "title": "Version 1.1.21 · drifts plus fous, freins plus forts, voitures achetées qui explosent",
+      "items": [
+        "Drift : avec le frein à main, l’arrière glisse beaucoup plus et la glisse dure plus longtemps. Remets les gaz pour tenir le drift.",
+        "Freinage plus puissant : à 100 km/h, tu t’arrêtes en 10 m au lieu de 15 m.",
+        "Tes voitures achetées peuvent maintenant exploser si elles prennent trop de dégâts. Il faudra l’assurance pour les récupérer."
+      ]
+    },
+    {
       "t": "2026-12-03T15:00:00+01:00",
       "title": "Version 1.1.20 · véhicule qui disparaît, vol sans brume, traque de joueur",
       "items": [

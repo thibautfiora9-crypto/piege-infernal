@@ -3367,7 +3367,7 @@ function fxBlast(x,y,z){for(let i=0;i<46;i++)PT.add(x+rnd(-1.5,1.5),y+rnd(0,1.5)
 let crashSound=()=>{},onCrime=()=>{};
 const BROKE_HP=120;
 function hurtCar(c,d){if(c.dead||d<=0)return;if(c.type==='samsam')d*=.35;if(c.owned&&!c.s.air)d*=.6;
-  if(c.owned&&!c.s.air&&!c.s.boat&&c.mode!=='wreck'){c.hp-=d*(perk('armor')&&!c.s.air?.5:1)*.5;c.hitT=.2;if(c===P.car)shake=Math.max(shake,clamp(d/40,.3,1.6));if(c.hp<BROKE_HP){c.hp=Math.max(1,c.hp);if(!c.panne){c.panne=true;sfx('fail');if(c===P.car)bigMsg('🚨 En panne !','<small>Ton '+c.s.name.toLowerCase()+' ne peut plus avancer · kit de réparation (H) ou remorquage au garage (téléphone → Mes voitures)</small>',4,'#ff9f1c')}}return}if((c===P.car||c.owned)&&!c.s.air&&perk('armor'))d*=.5;if(!c.s.air)d*=.5;/* les voitures encaissent 2 fois mieux */if(c===P.car&&P.tune.arm)d*=1-.2*P.tune.arm;if(c.mode==='wreck')return;c.hp-=d;c.hitT=.2;if(c===P.car)shake=Math.max(shake,clamp(d/40,.3,1.6));if(c.hp<=0&&!c.burn&&c.mode!=='burning'){c.hp=0;c.mode0=c.mode;c.mode='burning';c.burn=rnd(2,3.2);c.v0=0}}
+  if(c.owned&&!c.s.air&&!c.s.boat&&c.mode!=='wreck'&&c.mode!=='burning'){c.hp-=d*(perk('armor')&&!c.s.air?.5:1)*.5;c.hitT=.2;if(c===P.car)shake=Math.max(shake,clamp(d/40,.3,1.6));if(c.hp<=0){c.hp=0;c.panne=false;c.mode0=c.mode;c.mode='burning';c.burn=rnd(2,3.2);c.v0=0;return}if(c.hp<BROKE_HP){if(!c.panne){c.panne=true;sfx('fail');if(c===P.car)bigMsg('🚨 En panne !','<small>Ton '+c.s.name.toLowerCase()+' ne peut plus avancer · kit de réparation (H) ou remorquage au garage (téléphone → Mes voitures)</small>',4,'#ff9f1c')}}return}if((c===P.car||c.owned)&&!c.s.air&&perk('armor'))d*=.5;if(!c.s.air)d*=.5;/* les voitures encaissent 2 fois mieux */if(c===P.car&&P.tune.arm)d*=1-.2*P.tune.arm;if(c.mode==='wreck')return;c.hp-=d;c.hitT=.2;if(c===P.car)shake=Math.max(shake,clamp(d/40,.3,1.6));if(c.hp<=0&&!c.burn&&c.mode!=='burning'){c.hp=0;c.mode0=c.mode;c.mode='burning';c.burn=rnd(2,3.2);c.v0=0}}
 function explodeCar(c){fxBlast(c.x,c.y,c.z);crashSound(2,c.x,c.z);shake=Math.max(shake,P.car===c?2.5:(hyp(c.x-P.x,c.z-P.z)<30?1.2:0));
   c.mode='wreck';c.dead=1;c.life=0;c.burn=0;c.vx*=.2;c.vz*=.2;
   for(const o of cars)if(o!==c&&!o.dead&&hyp(o.x-c.x,o.z-c.z)<9)hurtCar(o,350);
@@ -3385,16 +3385,16 @@ function stepCar(c,inp,dt){
   const gm=c===P.car&&GB.man&&!s.air&&!s.boat?GB.g:0,GV=gm?GEARV[gm-1]:1,GA=gm?GEARA[gm-1]:1;
   if(thr>0)a+=thr*s.acc*dmg*tE*GA*clamp(1-max(vf,0)/(s.vmax*dmg*tV*GV),0,1);
   if(gm&&vf>s.vmax*tV*GV+.5)a-=min((vf-s.vmax*tV*GV)*2.2,12); // frein moteur après un rétrogradage
-  if(brk>0){if(vf>1)a-=brk*s.brake*tB;else a-=brk*s.acc*.5*clamp(1-(-vf)/(s.vmax*.28),0,1)}
+  if(brk>0){if(vf>1)a-=brk*s.brake*tB*1.5;else a-=brk*s.acc*.5*clamp(1-(-vf)/(s.vmax*.28),0,1)}
   if(thr===0&&brk===0&&abs(vf)>.01)a-=Math.sign(vf)*min(abs(vf)/dt,inp.park?9:1.4); // frein à main serré quand la voiture est garée
   a-=vf*abs(vf)*.0008;
   vf+=a*dt;if(inp.hb)vf*=(1-.55*dt);
-  c.gk=inp.hb?.2:inp.sb?1:min(1,(c.gk===undefined?1:c.gk)+dt*1.4); // adhérence arrière : chute au frein à main, revient doucement
-  const grip=(abs(vf)>25?5.4:7)*(s.boat?.35:1)*(inp.sb?1.8:1)*(s.boat?1:1-.32*WX.kr)*c.gk*((c.slip||0)>3.2&&thr>.3&&!inp.hb?(s.bike?.62:.55):1);vl*=Math.exp(-grip*dt);
+  c.gk=inp.hb?.1:inp.sb?1:min(1,(c.gk===undefined?1:c.gk)+dt*(c.slip>4?.7:1.2)); // adhérence arrière : chute au frein à main, revient doucement
+  const grip=(abs(vf)>25?5.4:7)*(s.boat?.35:1)*(inp.sb?1.8:1)*(s.boat?1:1-.32*WX.kr)*c.gk*((c.slip||0)>3.2&&thr>.3&&!inp.hb?(s.bike?.55:.4):1);vl*=Math.exp(-grip*dt);
   c.slip=abs(vl);
   const spd=abs(vf),maxSt=s.steer*tS/(1+spd/24);
-  let yr=vf*Math.tan((inp.steer||0)*maxSt)/s.wb;if(inp.hb)yr*=s.bike?2.3:1.8;
-  const maxYr=(inp.hb?24:16)/max(spd,4.5);yr=clamp(yr,-maxYr,maxYr);
+  let yr=vf*Math.tan((inp.steer||0)*maxSt)/s.wb;if(inp.hb)yr*=s.bike?2.6:2.3;
+  const maxYr=(inp.hb?30:(c.slip||0)>4?20:16)/max(spd,4.5);yr=clamp(yr,-maxYr,maxYr);
   c.yawRate=lerp(c.yawRate,yr,1-Math.exp(-(inp.hb?6:10)*dt));
   if(spd<.35&&thr===0&&brk===0){vf=0;c.yawRate*=.5}
   c.steerV=lerp(c.steerV,inp.steer||0,1-Math.exp(-9*dt));
@@ -7795,7 +7795,7 @@ function titleCam(dt){const a=game.t*.07,r=70;CAM.x=SPAWN.x+cos(a)*r;CAM.z=SPAWN
     catch(e){m.textContent='Impossible de joindre le serveur'}b.disabled=false}};
   document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go()})();
 // ---------- version du jeu + mise à jour obligatoire ----------
-const GAME_VER='1.1.20',GAME_DATE='03/12/2026';
+const GAME_VER='1.1.21',GAME_DATE='03/12/2026';
 (function(){const t=document.createElement('div');t.id='verTag';t.textContent='Ville Folle 3D · v'+GAME_VER+' · '+GAME_DATE;t.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(2px + env(safe-area-inset-bottom));z-index:9999;font:600 10.5px system-ui,sans-serif;color:#fff;opacity:.55;text-shadow:0 1px 2px #000;pointer-events:none;white-space:nowrap';(document.body?Promise.resolve():new Promise(r=>addEventListener('DOMContentLoaded',r))).then(()=>document.body.appendChild(t))})();
 const verNum=v=>String(v||'0').split('.').map(n=>parseInt(n,10)||0);
 function verNewer(a,b){const A=verNum(a),B=verNum(b);for(let i=0;i<Math.max(A.length,B.length);i++){if((A[i]||0)>(B[i]||0))return true;if((A[i]||0)<(B[i]||0))return false}return false}
