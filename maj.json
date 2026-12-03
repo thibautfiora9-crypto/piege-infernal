@@ -8,6 +8,15 @@
   },
   "updates": [
     {
+      "t": "2026-12-03T14:00:00+01:00",
+      "title": "Version 1.1.19 · les explosions de voiture font mal",
+      "items": [
+        "Quand ta voiture est détruite, elle prend feu : tu as 2 à 3 secondes pour sortir (F) et t’éloigner.",
+        "Si tu restes dedans quand elle explose, tu perds 90 points de vie (ton gilet en absorbe une partie). Si tu es déjà blessé, tu meurs.",
+        "Si tu sors mais que tu restes à côté, l’explosion te blesse aussi. Cours !"
+      ]
+    },
+    {
       "t": "2026-12-03T13:00:00+01:00",
       "title": "Version 1.1.18 · pharmacie facile et sac plus grand",
       "items": [
