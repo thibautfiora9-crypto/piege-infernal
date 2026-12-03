@@ -8,6 +8,16 @@
   },
   "updates": [
     {
+      "t": "2026-12-03T18:00:00+01:00",
+      "title": "Version 1.1.23 · escaliers et étages, traqueur réparé, applis des magasins",
+      "items": [
+        "Escaliers et étages : appartement, bureaux, loft de luxe, entrepôt (mezzanine) et ta maison ont maintenant un étage.",
+        "Appartement plus réaliste : salle de bain avec baignoire, 2e chambre avec ordinateur, coin lecture. Ta maison : salle de bain, salle de jeux et salle de sport à l’étage.",
+        "Traqueur réparé : le point suit vraiment le joueur, même très loin. Un bandeau orange montre la distance (touche-le pour arrêter). Sur la grande carte, touche un joueur pour le suivre.",
+        "Nouveau dans ⭐ Atouts & luxe : 📱 Applis de tous les magasins (10 000 000 $). Armurerie, voitures, garage turbo, mode, coiffeur, pharmacie, réparations et casino depuis ton téléphone."
+      ]
+    },
+    {
       "t": "2026-12-03T17:00:00+01:00",
       "title": "Version 1.1.22 · tes idées rapportent de l’argent",
       "items": [
@@ -236,6 +246,14 @@
     "7": {
       "s": "fait",
       "n": "Bouton « 👥 Avec mes potes » sur chaque coup légendaire."
+    },
+    "11": {
+      "s": "fait",
+      "n": "Escaliers et étages dans l’appartement, les bureaux, le loft de luxe, l’entrepôt (mezzanine) et ta maison."
+    },
+    "12": {
+      "s": "fait",
+      "n": "Appartement plus réaliste : salle de bain, 2e chambre avec ordinateur, coin lecture à l’étage."
     }
   }
 }
