@@ -9,6 +9,15 @@
   "updates": [
     {
       "t": "2026-12-04T03:00:00+01:00",
+      "title": "💸 Version 1.1.34 : les dettes",
+      "items": [
+        "🔴 Ton argent peut maintenant passer en négatif (dette) si l’admin t’en retire : il s’affiche en rouge",
+        "💀 Mourir ou aller en prison n’efface pas ta dette",
+        "🛒 Avec une dette, tu ne peux rien acheter tant que tu ne l’as pas remboursée en jouant"
+      ]
+    },
+    {
+      "t": "2026-12-04T03:00:00+01:00",
       "title": "🦈 Version 1.1.33 : poissons et requins",
       "items": [
         "🐠 Des bancs de poissons colorés nagent sous l’eau et s’enfuient quand tu approches",
