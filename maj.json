@@ -8,6 +8,14 @@
   },
   "updates": [
     {
+      "t": "2026-12-03T22:00:00+01:00",
+      "title": "Version 1.1.26 · on peut entrer dans tous les bâtiments",
+      "items": [
+        "🏢 Tous les bâtiments sont ouverts : colle-toi à n’importe quel mur et appuie sur F (ou le bouton) pour entrer, même loin de la porte.",
+        "🏝️ Ça marche aussi pour les maisons des îles, les bunkers et le chalet de la montagne. En sortant, tu ressors là où tu es entré."
+      ]
+    },
+    {
       "t": "2026-12-03T21:00:00+01:00",
       "title": "Version 1.1.25 · nouvelle Fusée volante, pont réparé, tir depuis l’hélico",
       "items": [
