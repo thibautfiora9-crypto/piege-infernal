@@ -48,7 +48,7 @@ input,select{background:#0d0f1a;color:var(--txt);border:1px solid var(--line);bo
   <div class="card" style="margin-bottom:14px;border-color:#00e0ff66"><h2>⏱️ Temps de jeu des joueurs</h2><div id="playT" style="font-size:20px;font-weight:900;margin-bottom:8px"></div><div class="scroll" id="play" style="max-height:400px"><div class="mut">Chargement…</div></div></div>
  </section>
  <section class="sec" data-s="ideas">
-  <div class="card" style="margin-bottom:14px;border-color:#ffc30066"><h2>🛠️ Défauts signalés par samsam</h2><div class="scroll" id="defs" style="max-height:300px"><div class="mut">Chargement…</div></div></div>
+  <div class="card" style="margin-bottom:14px;border-color:#ffc30066"><h2>🛠️ Défauts signalés par samsam et prepus</h2><div class="scroll" id="defs" style="max-height:300px"><div class="mut">Chargement…</div></div></div>
   <div class="card" style="margin-bottom:14px;border-color:#ffb70366"><h2>💡 Boîte à idées <a href="idees.html" style="color:#ffd166;font-size:12px">voir la page</a></h2><p class="help" style="margin:0 0 8px">Pour chaque idée : <b>🛠️ Prévu</b> · <b>✅ Fait</b> · <b>❌ Refuser</b> · <b>🗑️ Cacher</b></p><div class="scroll" id="ideas" style="max-height:600px"><div class="mut">Chargement…</div></div></div>
  </section>
  <section class="sec" data-s="bans">
@@ -99,7 +99,7 @@ const playDur=s=>{s=+s||0;const h=Math.floor(s/3600),m=Math.floor(s%3600/60);ret
 async function loadPlay(){const r=await rpc('adm_play',{p_pseudo:CR.p,p_pin:CR.pin}).catch(()=>null),el=$('play');if(!r||!r.ok){el.innerHTML='<div class="mut">Indisponible</div>';return}
   $('playT').textContent='Total de tous les joueurs : '+playDur(r.total);$('t-play').textContent=playDur(r.total);
   el.innerHTML=r.list.length?'<table><tr><th>#</th><th>Joueur</th><th>Temps de jeu</th></tr>'+r.list.map((p,i)=>'<tr><td>'+(i+1)+'</td><td><b>'+esc(p.p)+'</b></td><td>'+playDur(p.s)+'</td></tr>').join('')+'</table>':'<div class="mut">Pas encore de temps de jeu</div>'}
-async function loadDefs(){const r=await rpc('defect_list',{}).catch(()=>null),el=$('defs');if(!Array.isArray(r)){el.innerHTML='<div class="mut">Indisponible</div>';return}$('t-defs').textContent=r.length;el.innerHTML=r.length?'<table><tr><th>Quand</th><th>Défaut</th></tr>'+r.map(d=>'<tr><td>'+dt(d.t)+'</td><td>'+esc(d.b)+'</td></tr>').join('')+'</table>':'<div class="mut">Aucun défaut signalé pour l’instant</div>'}
+async function loadDefs(){const r=await rpc('defect_list',{}).catch(()=>null),el=$('defs');if(!Array.isArray(r)){el.innerHTML='<div class="mut">Indisponible</div>';return}$('t-defs').textContent=r.length;el.innerHTML=r.length?'<table><tr><th>Quand</th><th>Qui</th><th>Défaut</th></tr>'+r.map(d=>'<tr><td>'+dt(d.t)+'</td><td>'+esc(d.w||'samsam')+'</td><td>'+esc(d.b)+'</td></tr>').join('')+'</table>':'<div class="mut">Aucun défaut signalé pour l’instant</div>'}
 // ===== prime de 10 000 $ pour chaque bonne idée réalisée (à partir de l'idée n°7) =====
 const PRIME=10000,PRIME_FROM=7;let MAJS={};
 const primeGet=()=>{try{return JSON.parse(localStorage.getItem('adm-primes')||'{}')}catch(e){return{}}},primeSet=o=>{try{localStorage.setItem('adm-primes',JSON.stringify(o))}catch(e){}};

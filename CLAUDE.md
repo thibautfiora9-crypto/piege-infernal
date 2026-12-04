@@ -14,7 +14,7 @@ Pousser sur `main` = publier : il n'y a pas d'étape de build.
 - Prime : chaque idée ajoutée au jeu (à partir de l'idée n°7) rapporte 10 000 $ à son auteur.
   Mets-la en `fait` dans `maj.json` (`status`) : le panel admin affiche alors « 🎁 primes à payer » et BIGBOSS paie en un clic.
   Claude ne paie jamais lui-même (pas de PIN admin) et ne donne aucune autre récompense à cause d'une idée.
-- Défauts de samsam (testeur de confiance) : on les corrige sans remettre en question son avis.
+- Défauts de samsam et prepus (testeurs de confiance, même grade) : on les corrige sans remettre en question son avis.
   Exception : on refuse ce qui est interdit par la sécurité (voir plus bas).
 - Les mises à jour automatiques de 8 h et 11 h 30 sont en pause : les sessions automatiques ne peuvent pas pousser sur GitHub.
 
@@ -52,7 +52,7 @@ Pousser sur `main` = publier : il n'y a pas d'étape de build.
 - `index.html` : accueil et création de compte. Un compte est obligatoire pour jouer, via `guard.js`.
 - `admin.html` : panel admin de BIGBOSS, en onglets.
 - `guard.js` : chargé sur toutes les pages. Statistiques, écran « banni », écran « crée ton compte ».
-- `supabaseNN.sql` : scripts SQL déjà appliqués. Le suivant à créer est `supabase21.sql`.
+- `supabaseNN.sql` : scripts SQL déjà appliqués. Le suivant à créer est `supabase25.sql`.
 
 ## Données publiques (lecture seule)
 - Défauts de samsam :
