@@ -1,12 +1,83 @@
 {
-  "next": "bientôt",
+  "next": "Bientôt : encore plus de choses à faire à Folleville",
   "status": {
     "6": {
       "s": "fait",
       "n": "Fusée volante à 9 999 999 $, 350 km/h, elle vole (v1.1.17)"
+    },
+    "8": {
+      "s": "fait",
+      "n": "Bus, trains et arrêts visibles (v1.1.40)"
+    },
+    "9": {
+      "s": "fait",
+      "n": "Feu rouge grillé devant la police : amende de 50 $, poursuite si tu ne t’arrêtes pas, et prison avec caution, attente ou évasion (v1.1.41)"
+    },
+    "10": {
+      "s": "fait",
+      "n": "Casino Royal et 2 banques Raifolle extraordinaires à Folleville (v1.1.41)"
+    },
+    "11": {
+      "s": "fait",
+      "n": "Stade de foot avec matchs et tirs au but (v1.1.41)"
+    },
+    "12": {
+      "s": "refuse",
+      "n": "Refusé : pas de contenu pour adultes dans le jeu"
+    },
+    "13": {
+      "s": "fait",
+      "n": "Folleville, la 2e ville, à l’est par le pont (v1.1.41)"
+    },
+    "14": {
+      "s": "fait",
+      "n": "Circuit automobile avec chrono et pilotes (v1.1.41)"
+    },
+    "15": {
+      "s": "refuse",
+      "n": "Refusé : idée pas sérieuse"
+    },
+    "16": {
+      "s": "refuse",
+      "n": "Refusé : idée pas sérieuse"
+    },
+    "17": {
+      "s": "fait",
+      "n": "4 voitures de luxe : Kronigsegg, Bugatto, Lambordini, Ferrano (v1.1.41)"
+    },
+    "18": {
+      "s": "refuse",
+      "n": "Refusé : il y a déjà 2 casinos, et le reste n’est pas sérieux"
+    },
+    "19": {
+      "s": "fait",
+      "n": "Braquer la Banque Raifolle Centrale en équipe (v1.1.41)"
+    },
+    "20": {
+      "s": "fait",
+      "n": "Piste de ski avec portes, chrono et télécabine au Mont Folle (v1.1.41)"
+    },
+    "21": {
+      "s": "fait",
+      "n": "Plus de bus en ville, arrêts et gares bien visibles, train en boucle (v1.1.41)"
     }
   },
   "updates": [
+    {
+      "t": "2026-12-04T21:30:00+01:00",
+      "title": "🏒 Version 1.1.41 : arène géante, Folleville, circuit, ski et stade",
+      "items": [
+        "🚆 Le train fait maintenant une vraie boucle autour de la ville, avec 6 gares, et tu peux monter à bord (E pour descendre en gare)",
+        "🏒 Arène de glace géante de 15 000 places près du circuit : restos, boutique de maillots, vestiaires et écran géant",
+        "🏙️ Folleville, la 2e ville (à l’est, par le pont) : Casino Royal et 2 banques Raifolle, dont une à braquer en équipe",
+        "🏁 Circuit automobile avec chrono et pilotes bots · ⚽ stade de foot avec matchs et tirs au but · ⛷️ piste de ski et télécabine au Mont Folle",
+        "🚨 Feu rouge grillé devant la police = amende de 50 $ ou poursuite · ⛓️ prison : caution, attendre ou s’évader",
+        "💕 Les couples marchent main dans la main, bisous et mariage à la mairie · 🏛️ mairie agrandie (salle des mariages, conseil, fontaine)",
+        "🏎️ 4 voitures de luxe : Kronigsegg Jesko, Bugatto Chiron, Lambordini Aventa, Ferrano SF90 · 🚌 plus de bus en ville",
+        "🏝️ Île privée encore plus grande avec piste géante et golf 3 trous · ❄️ neige au sol et 🎄 marché de Noël · 💣 bombes plus visibles, plus rapides et 5× plus fortes",
+        "🛣️ Autoroute : plus de trous dans les virages et panneaux de sortie · 🗺️ carte mise à jour (train, Folleville, loisirs) · 🪑 les meubles sont revenus dans les bureaux et apparts"
+      ]
+    },
     {
       "t": "2026-12-04T21:00:00+01:00",
       "title": "🎄 Version 1.1.40 : Noël, transports, NASA et patinoire",
@@ -486,6 +557,86 @@
     "26": {
       "s": "fait",
       "n": "Centre NASA secret dans le Mont Folie (seulement BIGBOSS) : fusée, clones en cuves, bureaux, labos · cinéma · patinoire avec match un soir sur deux et stand de frites · amis bots : resto, ciné, hockey, amoureux, emménager et adopter un enfant · bombe collante (touche 9, explose après 1 vraie minute, jamais sur un enfant)"
+    },
+    "27": {
+      "s": "fait",
+      "n": "Autoroute : plus de trous dans les virages, lignes bien visibles"
+    },
+    "28": {
+      "s": "fait",
+      "n": "L’arène de glace est sur la carte"
+    },
+    "29": {
+      "s": "fait",
+      "n": "Carte mise à jour : train, Folleville, arène, circuit, stade, ski"
+    },
+    "30": {
+      "s": "fait",
+      "n": "Train en boucle fermée avec 6 gares"
+    },
+    "31": {
+      "s": "fait",
+      "n": "Rails du viaduc sans trous ni bugs d’affichage"
+    },
+    "32": {
+      "s": "fait",
+      "n": "Arène géante de 15 000 places : restos, vestiaires, boutique, écran géant"
+    },
+    "33": {
+      "s": "fait",
+      "n": "NASA : labo des robots, combinaisons, rover lunaire et fusée dehors"
+    },
+    "34": {
+      "s": "fait",
+      "n": "Les meubles sont revenus dans les pièces, avec des habitants"
+    },
+    "35": {
+      "s": "fait",
+      "n": "Panneaux de sortie sur l’autoroute et virages réparés"
+    },
+    "36": {
+      "s": "fait",
+      "n": "On peut monter dans le train et descendre en gare"
+    },
+    "37": {
+      "s": "fait",
+      "n": "Les couples marchent côte à côte, bisous et mariage"
+    },
+    "38": {
+      "s": "fait",
+      "n": "Mairie agrandie : salle des mariages, conseil municipal, fontaine, statue, fleurs"
+    },
+    "39": {
+      "s": "fait",
+      "n": "Bugs d’affichage de l’autoroute et des rails corrigés"
+    },
+    "40": {
+      "s": "fait",
+      "n": "Île privée plus grande, piste géante et golf 3 trous"
+    },
+    "41": {
+      "s": "fait",
+      "n": "Neige au sol en décembre"
+    },
+    "42": {
+      "s": "fait",
+      "n": "Marché de Noël et traîneau du Père Noël la nuit"
+    },
+    "43": {
+      "s": "fait",
+      "n": "Déjà fait en 1.1.40 : la torpille va au point de la carte"
+    },
+    "44": {
+      "s": "fait",
+      "n": "La NASA est ouverte à samsam et BIGBOSS"
+    },
+    "45": {
+      "s": "fait",
+      "n": "Grenade et bombe plus visibles, explosent plus vite"
+    },
+    "46": {
+      "s": "fait",
+      "n": "Bombes 5 fois plus puissantes"
     }
   }
 }
