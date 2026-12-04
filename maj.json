@@ -8,6 +8,18 @@
   },
   "updates": [
     {
+      "t": "2026-12-04T12:00:00+01:00",
+      "title": "🏝️ Version 1.1.35 : île privée de luxe et ascenseurs",
+      "items": [
+        "🛗 Dans les bâtiments, un ascenseur va à tous les étages (autant que dehors) et au toit",
+        "🛂 Île privée gardée : seuls les habitants entrent, les intrus se font tirer dessus",
+        "🕴️ Les gardes protègent le propriétaire et lui disent bonjour",
+        "🏡 Villa agrandie : penthouse vitré, palmiers, lampadaires, garage, poste de garde",
+        "🛫 Piste d’atterrissage privée : fais venir ton avion ou ton hélico",
+        "⚓ Port privé : grand ponton, cabane à bateaux, fais venir ton bateau"
+      ]
+    },
+    {
       "t": "2026-12-04T03:00:00+01:00",
       "title": "💸 Version 1.1.34 : les dettes",
       "items": [
@@ -368,6 +380,18 @@
     "13": {
       "s": "fait",
       "n": "Maison ouverte : tes potes et ton gang peuvent visiter ta maison (téléphone)."
+    },
+    "14": {
+      "s": "fait",
+      "n": "Ascenseur 🛗 dans les bâtiments : autant de niveaux que de fenêtres dehors, + le toit"
+    },
+    "15": {
+      "s": "fait",
+      "n": "Gardes sur l’île privée : seuls les habitants entrent, villa agrandie (penthouse, palmiers, garage, poste de garde)"
+    },
+    "16": {
+      "s": "fait",
+      "n": "Piste d’atterrissage et port privé sur l’île, avec bouton pour faire venir ton avion ou ton bateau"
     }
   }
 }

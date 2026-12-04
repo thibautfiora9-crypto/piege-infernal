@@ -26,6 +26,8 @@
   var cached=null;try{cached=JSON.parse(get('pi-ban')||'null')}catch(e){}
   if(cached&&(!cached.until||new Date(cached.until)>new Date()))document.readyState==='loading'?addEventListener('DOMContentLoaded',function(){banScreen(cached)}):banScreen(cached);
   var LOCAL=location.hostname==='localhost'||location.hostname==='127.0.0.1'; // pas de statistiques en test local
+  // appareil de BIGBOSS : on le marque (avec son PIN) pour qu'il ne soit jamais associé aux autres comptes ni banni
+  if(!LOCAL&&acct&&String(acct.p||'').toLowerCase()==='bigboss'&&acct.pin&&get('pi-admdev')!==did)fetch(URL+'/rest/v1/rpc/adm_device',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({p_pseudo:acct.p,p_pin:acct.pin,p_did:did})}).then(function(r){return r.json()}).then(function(r){if(r&&r.ok)set('pi-admdev',did)}).catch(function(){});
   if(!LOCAL)fetch(URL+'/rest/v1/rpc/site_hello',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({p_did:did,p_pseudo:acct&&acct.p||null,p_page:page,p_ua:dev})})
     .then(function(r){return r.json()}).then(function(r){if(!r||!r.ok)return;if(r.banned){set('pi-ban',JSON.stringify({reason:r.reason,until:r.until}));banScreen(r)}else if(cached){try{localStorage.removeItem('pi-ban')}catch(e){};var o=document.getElementById('pi-ban');if(o)location.reload()}}).catch(function(){});
   // présence : un battement toutes les 30 s tant que la page est visible (pour « qui est en ligne » et le statut des potes)

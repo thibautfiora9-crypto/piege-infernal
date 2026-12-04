@@ -1330,6 +1330,7 @@ function building(x0,z0,x1,z1,h,o){o=o||{};const cx=(x0+x1)/2,cz=(z0+z1)/2;addAA
   const kind=o.kind||'apart',tint=o.tint||[1,1,1],sh=o.shop?4.4:0,F=S[kind].mb(cx,cz),FL=S.flat.mb(cx,cz),sp=FSPEC[kind];
   let y0=0;
   if(sh){S.shop.mb(cx,cz).sides(x0,0,z0,x1,sh,z1,o.shopTint||[1,1,1],{nF:1,ao:.85,aoH:1.2,tile:FSPEC.shop.tw,uo:wint(0,400),vo:wint(0,400)});FL.box(x0-.25,sh,z0-.25,x1+.25,sh+.3,z1+.25,mulc(tint,.88),{ao:1});y0=sh+.3}
+  if(bd){const ff=sp&&sp.c?sp.fh/sp.c[1]:3.2;bd.fl=max(1,Math.round((h-y0)/ff))+(sh?1:0)}
   F.sides(x0,y0,z0,x1,h,z1,tint,{ao:sh?.95:.8,aoH:sh?1:4,tile:sp.tw,floor:sp.fh,uo:wint(0,400),vo:wint(0,400)});
   { // relief de façade : socle, bandeaux tous les 3 étages, corniche (ils accrochent la lumière et les ombres)
     const bc=mulc(tint,.78),e=.09;
@@ -2092,7 +2093,7 @@ function buildInteriors(){
     R.type=type;R.label=INT_LABEL[type][0];INTS[type]=R;o.fill(R);
     {const v=8,p=R.pt(o.hw-.9,v);R.box(R.I,o.hw-.14,v-.95,o.hw-.02,v+.95,.15,2.55,[.66,.68,.72]);R.box(R.I,o.hw-.16,v-.03,o.hw-.01,v+.03,.15,2.55,[.3,.3,.33]);
      R.box(R.I,o.hw-.16,v-1.15,o.hw-.01,v-1.0,1.15,1.45,[.95,.78,.2]);R.box(R.I,o.hw-.17,v-.5,o.hw-.01,v+.5,2.6,2.85,[.1,.1,.12]);
-     POIS.push({id:'lift',x:p.x,z:p.z,r:1.7,prompt:'Ascenseur : monter sur le toit 🏙️',act:()=>goRoof(),y:1.2,l:-1})}
+     POIS.push({id:'lift',x:p.x,z:p.z,r:1.7,prompt:()=>{const b=game.inside&&game.inside.b,n=b&&b.fl||1;return'🛗 Ascenseur · '+(n>1?n+' niveaux':'rez-de-chaussée')+(b&&b.roof?' + toit':'')+' (tu es au '+flName(b&&b.fl_c||0)+')'},act:()=>openShopForce('lift'),y:1.2,l:-1})}
     const lp=R.pt(o.loot[0],o.loot[1]);POIS.push({id:'loot',x:lp.x,z:lp.z,r:1.8,prompt:'Fouiller (un peu d’argent ?)',act:()=>lootHere(),y:1.2,l:-1});
     return R};
   const W=[.45,.3,.18],Wd=[.3,.2,.12],B=[.12,.12,.14];
@@ -2452,6 +2453,12 @@ function lootHere(){const b=game.inside&&game.inside.b;if(!b){say('Rien à fouil
   game.money+=m;say('Tu trouves '+m+' $ !',2.2);sfx('cash')}
 function roofLifts(){for(const b of BLDS){if(!b.roof||b.roofLift)continue;b.roofLift=1;const d=b.door,nx=Math.sin(d.yaw),nz=Math.cos(d.yaw),tx=nz,tz=-nx,x=d.x+tx*1.6,z=d.z+tz*1.6;
   POIS.push({id:'rlift',x,z,r:1.4,y:1.2,l:-1,prompt:'🛗 Ascenseur : monter sur le toit ('+Math.round(b.roof.h)+' m)',act:()=>{if(P.car)return;game.inside={b};goRoof()}})}}
+const flName=k=>k<=0?'rez-de-chaussée':k===1?'1er étage':k+'e étage';
+function liftGo(k){const I=game.inside;if(!I)return;closeShop();const b=I.b;if(k<0){b.fl_c=0;goRoof();return}
+  k=clamp(k|0,0,(b.fl||1)-1);if(k===(b.fl_c|0)){say('🛗 Tu y es déjà !',1.4);return}b.fl_c=k;doorShadeIn();sfx('door');say('🛗 Ding ! '+flName(k).replace(/^./,c=>c.toUpperCase()),2)}
+function flHud(){const I=game.inside,b=I&&I.b,on=!!(b&&(b.fl||1)>1&&!P.dead);let e=document.getElementById('flHud');
+  if(!e){if(!on)return;e=document.createElement('div');e.id='flHud';e.style.cssText='position:fixed;left:50%;top:calc(58px + env(safe-area-inset-top));transform:translateX(-50%);background:#0b0b12cc;color:#ffd84a;border:1px solid #ffd84a66;border-radius:10px;padding:4px 12px;font:800 14px sans-serif;z-index:5;pointer-events:none';document.body.appendChild(e)}
+  e.style.display=on?'block':'none';if(on){const t='🛗 '+flName(b.fl_c|0).replace(/^./,c=>c.toUpperCase())+' · '+b.fl+' niveaux';if(e.textContent!==t)e.textContent=t}}
 function goRoof(){const b=game.inside&&game.inside.b,r=b&&b.roof;if(!r){say('Pas d’accès au toit dans ce bâtiment.',2);return}
   game.inside=null;game.roofV=1;tpTo(r.hx,r.hz,r.hyaw);P.roof=r;P.y=r.h;sfx('door');say('🏙️ Sur le toit ! Idéal pour sniper · saute au bord pour plonger (parachute avec SAUT) · ou reprends la petite porte verte',4.5)}
 function roofDown(){const r=P.roof;if(!r)return;const d=r.b.door;tpTo(d.x,d.z,d.yaw);sfx('door');say('De retour dans la rue',1.5)}
@@ -2462,11 +2469,12 @@ function tpTo(x,z,yaw){P.roof=null;P.x=x;P.z=z;P.y=groundH(x,z);P.vx=P.vz=P.vy=0
 function enterBuilding(b){const R=INTS[b.type];if(!R||P.car||game.enterB)return;game.enterB={b,t:0};doorFx(b,'in')}
 function enterBuildingNow(b){const R=INTS[b.type];if(!R||P.car)return;game.inside={b};const p=R.pt(0,2.2);tpTo(p.x,p.z,atan2(R.vx,R.vz));say(R.label+(b.roof?' · un ascenseur mène au toit (porte grise)':''),2.6)}
 function doorShadeIn(){const sh=document.getElementById('doorShade')||(()=>{const d=document.createElement('div');d.id='doorShade';d.style.cssText='position:fixed;inset:0;background:#000;pointer-events:none;z-index:4';document.body.appendChild(d);return d})();sh.style.transition='none';sh.style.opacity=1;sh.style.display='block';requestAnimationFrame(()=>requestAnimationFrame(()=>{sh.style.transition='opacity .6s';sh.style.opacity=0}));setTimeout(()=>{sh.style.display='none'},800)}
-function indoorUpdate(){if(P.sit){if(!game.shopOpen)P.sit=null;else{P.x=P.sit.x;P.z=P.sit.z;P.yaw=P.sit.yaw;P.vx=P.vz=0}}if(!game.inside)return;const R=INTS[game.inside.b.type];
+function indoorUpdate(){flHud();if(P.sit){if(!game.shopOpen)P.sit=null;else{P.x=P.sit.x;P.z=P.sit.z;P.yaw=P.sit.yaw;P.vx=P.vz=0}}if(!game.inside)return;const R=INTS[game.inside.b.type];
   if(!R||P.car||P.dead){game.inside=null;return}
   if(!(P.x>INTZ.x0&&P.x<INTZ.x1&&P.z>INTZ.z0&&P.z<INTZ.z1)){game.inside=null;return} // réapparition ailleurs
   const v=(P.x-R.ox)*R.vx+(P.z-R.oz)*R.vz;
-  if(v<.2){const B=game.inside.b,d=B.door;game.inside=null;tpTo(d.x,d.z,d.yaw);doorShadeIn();if(BLDS.includes(B))doorFx(B,'out');else if(B.type==='egout'&&MH.on){MH.open=1;MH.want=0;sfx('door')}}}
+  if(v<.2&&(game.inside.b.fl_c|0)>0){const back=.7-v;P.x+=R.vx*back;P.z+=R.vz*back;P.vx=P.vz=0;if(!(game.flWarnT>game.t)){game.flWarnT=game.t+2.5;say('🛗 Tu es au '+flName(game.inside.b.fl_c)+' : prends l’ascenseur pour redescendre au rez-de-chaussée',2.6)}return}
+  if(v<.2){const B=game.inside.b,d=B.door;B.fl_c=0;game.inside=null;tpTo(d.x,d.z,d.yaw);doorShadeIn();if(BLDS.includes(B))doorFx(B,'out');else if(B.type==='egout'&&MH.on){MH.open=1;MH.want=0;sfx('door')}}}
 // ---------- monde ----------
 function worldGenSteps(){
   const st=[()=>{S.ground.mb(SIZE/2,SIZE/2).topUV(0,0,SIZE,SIZE,0,[1,1,1],0,0,SIZE/14,SIZE/14);
@@ -2532,7 +2540,31 @@ function islandGen(){const R=mulb(4242);
     f.box(x-12,g+.35,z+6,x+6,g+.5,z+10.5,[.95,.95,.95],{ao:.9});f.box(x-11.6,g+.5,z+6.4,x+5.6,g+.55,z+10.1,[.15,.6,.9],{ao:1}); // piscine
     for(let k=0;k<4;k++)f.box(x+8+k*1.8,g+.35,z+7,x+9.2+k*1.8,g+.75,z+9.2,[.96,.93,.85],{ao:.9}); // transats
     const hx=x+30,hz=z-18,hg=islandH(hx,hz);f.addMesh(cylMB(8,8,.4,20),sMat(hx,hg,hz,1,1,1),[.22,.22,.25]);f.box(hx-.5,hg+.4,hz-3.5,hx+.5,hg+.43,hz+3.5,[1,.85,.2],{ao:1});f.box(hx+2,hg+.4,hz-3.5,hx+3,hg+.43,hz+3.5,[1,.85,.2],{ao:1});f.box(hx-.5,hg+.4,hz-.5,hx+3,hg+.43,hz+.5,[1,.85,.2],{ao:1});
-    const dx=x+V.R*.92,dz=z+8;f.box(dx-10,.2,dz-2,dx+14,.6,dz+2,WD,{ao:.9});
+    const dx=x+V.R*.92,dz=z+8;
+    // villa améliorée : penthouse vitré, garde-corps, palmiers, lampadaires, garage, poste de garde
+    f.box(x-4,g+8.3,z-3,x+5,g+11,z+2,W,{ao:.85});f.box(x-4.05,g+8.9,z+.2,x+5.05,g+10.6,z+2.05,GL,{ao:1});f.box(x-4.5,g+11,z-3.5,x+5.5,g+11.3,z+2.5,GD,{ao:1});addAABB(x-4,z-3,x+5,z+2,g+11.3);
+    for(const[a0,a1,b0,b1]of[[-13.5,13.5,5.35,5.5],[-13.5,-13.35,-7.5,5.5],[13.35,13.5,-7.5,5.5]])f.box(x+a0,g+4.55,z+b0,x+a1,g+5.5,z+b1,[.75,.9,.95],{ao:1});
+    for(let k=-12;k<=12;k+=3)f.box(x+k-.05,g+4.55,z+5.4,x+k+.05,g+5.55,z+5.5,GD,{ao:1});
+    for(const[a,b]of[[-17,-10],[17,-10],[-17,12],[17,12],[-8,13],[8,13],[24,4],[-24,4]]){const px=x+a,pz=z+b,pg=islandH(px,pz);f.addMesh(cylMB(.26,.15,7,6),sMat(px,pg,pz,1,1,1),[.55,.42,.28]);
+      for(let i=0;i<7;i++){const an=i/7*TAU,L=3.2,ddx=cos(an),ddz=sin(an),qx=-ddz*.45,qz=ddx*.45,y=pg+7;f.qd([px,y,pz],[px+ddx*L*.55+qx,y+.6,pz+ddz*L*.55+qz],[px+ddx*L,y-.9,pz+ddz*L],[px+ddx*L*.55-qx,y+.6,pz+ddz*L*.55-qz],[.25,.62,.3],[px,y-4,pz])}}
+    for(let k=0;k<6;k++){const lx=x+18+k*7,lz=z+5.5,lg=islandH(lx,lz);f.box(lx-.08,lg,lz-.08,lx+.08,lg+3,lz+.08,[.15,.15,.17],{ao:1});f.box(lx-.25,lg+3,lz-.25,lx+.25,lg+3.3,lz+.25,[1,.92,.6],{ao:1})}
+    for(let k=16;k<58;k+=2){const px=x+k,pz=z+8,pg=islandH(px,pz)+.04;f.box(px,pg,pz-1.4,px+1.9,pg+.08,pz+1.4,[.86,.82,.74],{ao:1})} // allée vers le port
+    {const gx=x+40,gz=z+3.2,gg=islandH(gx,gz);f.box(gx-1.5,gg,gz-1.5,gx+1.5,gg+2.8,gz+1.5,W,{ao:.85});f.box(gx-1.55,gg+1.2,gz-1.55,gx+1.55,gg+2.2,gz+1.55,GL,{ao:1});f.box(gx-1.8,gg+2.8,gz-1.8,gx+1.8,gg+3.05,gz+1.8,GD,{ao:1});addAABB(gx-1.5,gz-1.5,gx+1.5,gz+1.5,gg+3);
+      const bx=x+44;f.box(bx-.25,gg,z+5.6,bx+.25,gg+1.6,z+6.1,[.2,.2,.22],{ao:1});f.box(bx-.08,gg+1,z+6,bx+.08,gg+1.2,z+10.5,[.95,.15,.15],{ao:1})}
+    {const gx=x-22,gz=z-1,gg=islandH(gx,gz);f.box(gx-5,gg,gz-5,gx+4,gg+3.4,gz+5,W,{ao:.85});f.box(gx+4,gg+.1,gz-3.6,gx+4.05,gg+2.8,gz+3.6,[.3,.3,.33],{ao:1});f.box(gx-5.3,gg+3.4,gz-5.3,gx+4.3,gg+3.7,gz+5.3,GD,{ao:1});addAABB(gx-5,gz-5,gx+4,gz+5,gg+3.7)}
+    // port : grand ponton, deuxième quai, cabane à bateaux, bittes d’amarrage
+    {f.box(dx-10,.2,dz-2,dx+20,.62,dz+2,WD,{ao:.9});f.box(dx+12,.2,dz-12,dx+15,.62,dz+2,WD,{ao:.9});f.box(dx+2,.2,dz+2,dx+5,.62,dz+12,WD,{ao:.9});
+      for(let k=-8;k<=20;k+=4)for(const o of[-2.1,2.1]){f.box(dx+k-.18,-3,dz+o-.18,dx+k+.18,.62,dz+o+.18,[.35,.25,.15],{ao:1});f.box(dx+k-.15,.62,dz+o-.15,dx+k+.15,1,dz+o+.15,[.15,.15,.15],{ao:1})}
+      f.box(dx-6,.62,dz-5.5,dx,3.4,dz-2.2,[.62,.42,.25],{ao:.85});f.box(dx-6.3,3.4,dz-5.8,dx+.3,3.7,dz-1.9,[.35,.2,.12],{ao:1})}
+    // piste d’atterrissage au nord de l’île (suit le terrain)
+    {const rz0=z-54,rz1=z-44,rx0=x-36,rx1=x+50,RF=S.flat.mb((rx0+rx1)/2,(rz0+rz1)/2),H=(a,b)=>max(.08,islandH(a,b)+.08);
+      for(let a=rx0;a<rx1;a+=2){const b=a+2;RF.qd([a,H(a,rz0),rz0],[b,H(b,rz0),rz0],[b,H(b,rz1),rz1],[a,H(a,rz1),rz1],[.2,.2,.23],[a+1,-5,(rz0+rz1)/2]);
+        for(const e of[rz0+.3,rz1-.6])RF.qd([a,H(a,e)+.02,e],[b,H(b,e)+.02,e],[b,H(b,e+.3)+.02,e+.3],[a,H(a,e+.3)+.02,e+.3],[.95,.95,.95],[a+1,-5,e]);
+        if(((a-rx0)/2|0)%3===0){const m=(rz0+rz1)/2;RF.qd([a,H(a,m-.15)+.03,m-.15],[b,H(b,m-.15)+.03,m-.15],[b,H(b,m+.15)+.03,m+.15],[a,H(a,m+.15)+.03,m+.15],[.95,.95,.95],[a+1,-5,m])}}
+      for(const e of[rx0+1,rx1-3])for(let k=0;k<6;k++){const zz=rz0+1.4+k*1.3;RF.qd([e,H(e,zz)+.03,zz],[e+2,H(e+2,zz)+.03,zz],[e+2,H(e+2,zz+.6)+.03,zz+.6],[e,H(e,zz+.6)+.03,zz+.6],[.95,.95,.95],[e+1,-5,zz])}
+      const wx=x+52,wz=z-42,wg=islandH(wx,wz);RF.box(wx-.06,wg,wz-.06,wx+.06,wg+5,wz+.06,[.8,.8,.82],{ao:1});RF.box(wx,wg+4.3,wz-.2,wx+1.6,wg+4.8,wz+.2,[1,.45,.1],{ao:1});
+      try{bannerPlane('PISTE\nPRIVÉE','#0b0b12','#ffd84a',x+7,H(x+7,z-41)+2.2,z-40.6,5,1.6,0,1,'#ffd84a')}catch(e){}}
+    try{bannerPlane('⚓ PORT\nPRIVÉ','#0b0b12','#ffd84a',dx-3,3.5,dz-1.8,4,1.5,0,1,'#ffd84a')}catch(e){}
     try{bannerPlane('ÎLE\nPRIVÉE','#0b0b12','#ffd84a',x,g+10.3,z+4.1,9,2.6,0,1,'#ffd84a')}catch(e){}}
   // Île aux Pirates : épave + rocher
   {const Q=ISL[3],x=Q.x+28,z=Q.z+40,g=islandH(x,z),f=S.flat.mb(x,z);f.box(x-9,g-1,z-2.6,x+9,g+2.4,z+2.6,[.4,.27,.15],{ao:.85});f.box(x-9,g+2.4,z-2.6,x+3,g+2.7,z+2.6,[.5,.35,.2],{ao:.9});f.box(x+5,g,z-.2,x+5.4,g+11,z+.2,[.35,.22,.12],{ao:1});f.box(x+2,g+7,z-.05,x+8.5,g+10,z+.05,[.85,.82,.72],{ao:1});addAABB(x-9,z-2.6,x+9,z+2.6,g+2.7);
@@ -2551,6 +2583,8 @@ function islandsInit(){
   {const V=ISL.find(q=>q.id==='priv');
     POIS.push({id:'priv_villa',x:V.x,z:V.z+7,r:3,y:1.4,l:-1,prompt:()=>isleOwned()?'🏝️ Ta villa : dormir (vie au max + sauvegarde)':'🏝️ Île privée à vendre : '+fmt$(ISLE_PRICE)+' (menu Luxe)',act:()=>{if(isleOwned())homeSleep(false);else{game.shopOpen='lux';openShopForce('lux')}}});
     POIS.push({id:'priv_heli',x:V.x+30,z:V.z-18,r:4,y:1.4,l:-1,prompt:()=>isleOwned()?(P.garage.helip?'🚁 Héliport : faire venir ton hélicoptère':'🚁 Héliport privé (achète un hélicoptère chez le concessionnaire)'):'🚁 Héliport privé',act:()=>{if(isleOwned()&&P.garage.helip)deliverCar('helip')}});
+    POIS.push({id:'priv_port',x:V.x+60,z:V.z+8,r:3,y:1.4,l:-1,prompt:()=>isleOwned()?'⚓ Port privé : faire venir un de tes bateaux':'🔒 Port privé (réservé au propriétaire de l’île)',act:()=>{if(!isleOwned())return;P.yaw=PI/2;game.privCat='boat';openShopForce('privgar')}});
+    POIS.push({id:'priv_air',x:V.x+7,z:V.z-49,r:3,y:1.4,l:-1,prompt:()=>isleOwned()?'🛫 Piste privée : faire venir ton avion ou ton hélico':'🔒 Piste privée (réservée au propriétaire de l’île)',act:()=>{if(!isleOwned())return;P.yaw=PI/2;game.privCat='air';openShopForce('privgar')}});
     POIS.push({id:'priv_bar',x:V.x+7,z:V.z+9,r:2.4,y:1.4,l:-1,prompt:()=>isleOwned()?'🍾 Bar de la villa : champagne (+100 PV)':'🔒 Propriété privée',act:()=>{if(!isleOwned())return;P.hp=100;sfx('pick');say('🍾 Champagne sur ton île privée ! Vie au max',2.5)}})}
   POIS.push({id:'isl_bar',x:P0.x+95,z:P0.z-24,r:2.2,y:1.4,l:-1,prompt:'🍹 Bar de plage : cocktail (+50 PV · 50 $)',act:()=>{if(game.money<50){say('Il te faut 50 $',2);return}game.money-=50;P.hp=min(100,P.hp+50);sfx('pick');say('🍹 « Un cocktail des îles pour toi ! » +50 PV',2.5)}});
   POIS.push({id:'isl_chest',x:Q.x-15,z:Q.z-8.6,r:2.8,y:1,l:-1,prompt:()=>game.t<(game.chestT||0)?'🏴‍☠️ Coffre vide… reviens plus tard ('+Math.ceil((game.chestT-game.t)/60)+' min)':'🏴‍☠️ Ouvrir le coffre au trésor',act:()=>{if(game.t<(game.chestT||0)){say('Le coffre est vide pour l’instant',2);return}const v=rint(4000,9000);game.chestT=game.t+1800;game.money+=v;sfx('cash');sfx('win');bigMsg('🏴‍☠️ Trésor trouvé !','<small>+'+fmt$(v)+' · le coffre se remplit en 30 min</small>',3.2,'#ffd84a');saveGame()}});
@@ -5364,6 +5398,19 @@ function drawPSubs(){if(!PSUBS.length&&!UWON)return;const g=carGeo('sub');
     if(!q.dead)bGlow.bill(q.x+sin(q.yaw)*4.6,q.y+.3,q.z+cos(q.yaw)*4.6,1.6,[1,.15,.1,.8])}
   for(const e of ETORP)bGlow.bill(e.x,e.y,e.z,1.2,[1,.3,.2,.8]);
   if(UWON)for(const T of TEMPLES)if(!T.looted&&hyp(CAM.x-T.x,CAM.z-T.z)<ENV.fogF+20)bGlow.bill(T.x,T.b+3.3,T.z,5,[1,.82,.3,.75])}
+// ----- île privée : gardes (seuls les habitants entrent) -----
+const PRIVG={list:[],t:0,warn:0,hi:0};
+function privIsleUpdate(dt){if(game.state!=='play')return;const V=ISL.find(q=>q.id==='priv'),c=P.car,px=c?c.x:P.x,pz=c?c.z:P.z,d=hyp(px-V.x,pz-V.z),own=isleOwned();
+  if(d<180&&!PRIVG.list.length){for(const[a,b]of[[18,-11],[18,14],[-18,14],[-18,-11],[40,0.5],[46,11],[6,-40]]){const p=mkPed('gang',V.x+a,V.z+b);p.y=islandH(p.x,p.z);p.look=mkLook({shirt:hexc(0x15151b),pants:hexc(0x15151b),cap:null,shoe:[.05,.05,.05]});
+    p.amb=1;p.keep=true;p.privG=1;p.hp=p.hp0=200;p.gunK=2;p.state='walk';p.home=[p.x,p.z];p.post=[p.x,p.z];p.yaw=atan2(a,b);PRIVG.list.push(p)}}
+  if(d>320&&PRIVG.list.length){for(const p of PRIVG.list){const i=peds.indexOf(p);if(i>=0)peds.splice(i,1)}PRIVG.list.length=0;PRIVG.warn=0;PRIVG.t=0;PRIVG.hi=0}
+  if(!PRIVG.list.length)return;
+  if(own){for(const p of PRIVG.list){p.hot=false;p.fight=false;p.alert=0;if(p.post)p.home=p.post}
+    if(d<60&&!PRIVG.hi){PRIVG.hi=1;say('🕴️ « Bienvenue chez vous, patron ! » Tes gardes protègent ton île',3)}if(d>120)PRIVG.hi=0;return}
+  const air=c&&c.s.air&&c.y-groundH(c.x,c.z)>4,inside=d<44&&!air;
+  if(inside){PRIVG.t+=dt;if(!PRIVG.warn){PRIVG.warn=1;sfx('fail');say('🛂 « Propriété privée ! Seuls les habitants de l’île peuvent entrer. Fais demi-tour ! » (achète l’île dans le menu Luxe pour y habiter)',4)}
+    if(PRIVG.t>5&&PRIVG.warn<2){PRIVG.warn=2;for(const p of PRIVG.list)if(p.state!=='dead'){p.hot=true;p.alert=10}bigMsg('🛂 Intrus !','<small>Les gardes de l’île privée ouvrent le feu</small>',2.6,'#ff3d5a')}}
+  else{PRIVG.t=max(0,PRIVG.t-dt);if(d>75&&PRIVG.warn){PRIVG.warn=0;PRIVG.t=0;for(const p of PRIVG.list){p.hot=false;p.fight=false;if(p.post)p.home=p.post}}}}
 // ---------- vie marine : poissons et requins ----------
 const SEAFISH=[],SHARKS=[];
 function fishMesh(c1,c2){const m=new MB(),C=[0,0,0];m.box(-.07,-.11,-.22,.07,.11,.2,c1,{ao:1});m.box(-.05,-.08,.2,.05,.07,.28,c1,{ao:1});m.box(-.075,-.02,-.1,.075,.1,.12,c2,{ao:1});
@@ -5739,7 +5786,7 @@ function anyBuilding(){let it=null,bd=1.3;
   if(l<.01){const g=[P.x-it.x0,it.x1-P.x,P.z-it.z0,it.z1-P.z],k=g.indexOf(min(...g));nx=k===0?-1:k===1?1:0;nz=k===2?-1:k===3?1:0}else{nx/=l;nz/=l}
   const w=it.x1-it.x0,dd=it.z1-it.z0,hh=it.h-groundH(cx,cz),hs=(Math.round(it.x0)*31+Math.round(it.z0)*17)>>>0;
   const type=hh>24?'luxe':w*dd>420&&hh<14?'entrepot':hs%2?'bureau':'appart';
-  if(!it.anyb)it.anyb={id:'any'+hs,type,door:{x:0,z:0,yaw:0}};const b=it.anyb;
+  if(!it.anyb)it.anyb={id:'any'+hs,type,door:{x:0,z:0,yaw:0},fl:max(1,Math.round(hh/3.2))};const b=it.anyb;
   b.door.x=cx+nx*1.1;b.door.z=cz+nz*1.1;b.door.yaw=atan2(nx,nz);
   ANYB.b=b;ANYB.x=P.x;ANYB.z=P.z;ANYB.prompt='Entrer dans le bâtiment ('+INT_LABEL[type][0].toLowerCase()+')';return ANYB}
 function poiPrompt(p){return typeof p.prompt==='function'?p.prompt():p.prompt}
@@ -5800,7 +5847,7 @@ const fmt$=n=>n.toLocaleString('fr-FR')+' $';
 function shBar(p,c){return'<div class="bar"><i style="width:'+clamp(p,0,100)+'%;background:'+(c||'#ffb703')+'"></i></div>'}
 function shopRender(){
   const k=game.shopOpen;if(!k)return;$('shMoney').textContent=fmt$(game.money);
-  $('shTitle').textContent=k==='casino'?'CASINO FORTUNA · Tente ta chance':k==='ach'?'SUCCÈS · Tes trophées':k==='biz'?'IMMOBILIER · Rachète des commerces':k==='tune'?'GARAGE TURBO · Pièces auto':k==='gun'?'AMMU-FOLLE · Armes & munitions':k==='talk'?'💬 DISCUSSION':k==='yachtm'?'🛥️ TON YACHT':k==='pay'?'💸 ENVOYER DE L’ARGENT':k==='track'?'📍 TRAQUER UN JOUEUR':k==='metier'?'🏛️ BUREAU DES MÉTIERS & MAIRIE':k==='pharma'?'💊 PHARMACIE · Soins':k==='repair'?(game.repWhere==='gas'?'⛽ STATION-SERVICE · Atelier':'🔧 GARAGE · Réparations'):k==='leg'?'💀 COUPS LÉGENDAIRES':k==='taxi'?'⛴️ BATEAU-TAXI':k==='fish'?'🎣 PÊCHE':k==='gang'?'👥 GANG':k==='lux'?'⭐ ATOUTS & LUXE':k==='biz'?'🏢 IMMOBILIER':k==='phone'?'TÉLÉPHONE · Mes voitures':k==='missions'?'MISSIONS · Choisis ta prochaine mission':k==='style'?(SHOP_FOCUS==='salon'?'COIFFEUR · Change de tête':'MODE FOLLE · Change de tenue'):'AUTO FOLLE · Concessionnaire';
+  $('shTitle').textContent=k==='lift'?'🛗 ASCENSEUR':k==='privgar'?(game.privCat==='boat'?'⚓ TON PORT PRIVÉ':'🛫 TA PISTE PRIVÉE'):k==='casino'?'CASINO FORTUNA · Tente ta chance':k==='ach'?'SUCCÈS · Tes trophées':k==='biz'?'IMMOBILIER · Rachète des commerces':k==='tune'?'GARAGE TURBO · Pièces auto':k==='gun'?'AMMU-FOLLE · Armes & munitions':k==='talk'?'💬 DISCUSSION':k==='yachtm'?'🛥️ TON YACHT':k==='pay'?'💸 ENVOYER DE L’ARGENT':k==='track'?'📍 TRAQUER UN JOUEUR':k==='metier'?'🏛️ BUREAU DES MÉTIERS & MAIRIE':k==='pharma'?'💊 PHARMACIE · Soins':k==='repair'?(game.repWhere==='gas'?'⛽ STATION-SERVICE · Atelier':'🔧 GARAGE · Réparations'):k==='leg'?'💀 COUPS LÉGENDAIRES':k==='taxi'?'⛴️ BATEAU-TAXI':k==='fish'?'🎣 PÊCHE':k==='gang'?'👥 GANG':k==='lux'?'⭐ ATOUTS & LUXE':k==='biz'?'🏢 IMMOBILIER':k==='phone'?'TÉLÉPHONE · Mes voitures':k==='missions'?'MISSIONS · Choisis ta prochaine mission':k==='style'?(SHOP_FOCUS==='salon'?'COIFFEUR · Change de tête':'MODE FOLLE · Change de tenue'):'AUTO FOLLE · Concessionnaire';
   let h='';
   if(k==='gun'){
     for(let i=1;i<WEAPONS.length;i++){const w=WEAPONS[i],own=P.own[i],am=P.ammo[i]|0;
@@ -5839,6 +5886,14 @@ function shopRender(){
     {const L=MP.on?[...MP.players.values()].filter(p=>mpLinked(p)&&(p.gar||[]).length):[];
       h+='<div class="it" style="border-color:#4aa3ff88"><div class="tx"><b>🔗 Gang et potes liés</b><small>Avec les membres de ton gang et tes potes : si l’un de vous est recherché près de l’autre, la police vous traque tous les deux. Et vous pouvez vous prêter vos véhicules.</small></div></div>';
       for(const p of L)for(const t of p.gar)if(!VT[t].air||VT[t].heli||t==='pjet')h+='<div class="it"><div class="tx"><b>'+hx(VT[t].name)+'</b><small>de '+hx(pN(p))+'</small></div><div class="bt2"><button data-a="borrow" data-t="'+hx(p.id)+'|'+t+'">🔑 Emprunter</button></div></div>'}}
+  else if(k==='lift'){const b=game.inside&&game.inside.b,n=b&&b.fl||1,cur=b&&b.fl_c|0;
+    h+='<div class="it"><div class="tx"><b>🛗 Choisis ton étage</b><small>Ce bâtiment a '+n+(n>1?' niveaux':' niveau')+' comme dehors · tu es au '+flName(cur)+'</small></div></div><div class="it"><div class="tx" style="display:flex;flex-wrap:wrap;gap:6px">';
+    if(b&&b.roof)h+='<button data-a="liftgo" data-t="-1" style="min-width:64px">🏙️ Toit</button>';
+    for(let i=n-1;i>=0;i--)h+='<button data-a="liftgo" data-t="'+i+'" style="min-width:64px"'+(i===cur?' disabled':'')+'>'+(i===0?'RDC':i)+'</button>';h+='</div></div>'}
+  else if(k==='privgar'){const boat=game.privCat==='boat',L=Object.keys(P.garage).filter(t=>VT[t]&&(boat?VT[t].boat:VT[t].air));
+    h+='<div class="it"><div class="tx"><b>'+(boat?'⚓ Port privé de ton île':'🛫 Piste privée de ton île')+'</b><small>'+(boat?'Fais venir un de tes bateaux au ponton':'Fais venir un de tes avions ou hélicos sur la piste')+'</small></div></div>';
+    if(!L.length)h+='<div class="it"><div class="tx"><b>'+(boat?'Tu n’as pas encore de bateau':'Tu n’as pas encore d’avion ni d’hélico')+'</b><small>Achète-en un chez le concessionnaire</small></div></div>';
+    for(const t of L)h+='<div class="it"><div class="tx"><b>'+VT[t].name+'</b><small>'+(P.garage[t].lost?'⚠️ Détruit : l’assurance le remplace':'Prêt à partir')+'</small></div><div class="bt2"><button data-a="deliver" data-t="'+t+'">Faire venir</button></div></div>'}
   else if(k==='taxi'){h+='<div class="it"><div class="tx"><b>⛴️ Bateau-taxi · 300 $ la traversée</b><small>Choisis ton île. Pour revenir, il y a un ponton-taxi sur chaque île.</small></div></div>';
     ISL.forEach((I,i)=>{if(I.id==='priv'&&!isleOwned())return;const seen=(game.isles||[]).includes(I.id);h+='<div class="it"><div class="tx"><b>'+(seen?'✅ ':'❔ ')+I.n+'</b><small>'+({par:'Villas, bar de plage, véhicules · relié par le pont',car:'⚠️ Gardée par le cartel · caisse de billets',pha:'Le grand phare',pir:'Épave et coffre au trésor',mou:'Petit îlot sauvage',cor:'Petit îlot sauvage',fort:'⛔ Zone interdite gardée par l’armée · coffre de 60 000 $',vol:'🌋 Volcan de 80 m et bunker secret (loin !)',priv:'🏝️ Ton île privée',sau:'Grande île sauvage avec des collines',req:'Îlot isolé'}[I.id]||'')+'</small></div><div class="bt2"><button data-a="taxi" data-t="'+i+'"'+(game.money<300?' disabled':'')+'>Y aller</button></div></div>'})}
   else if(k==='leg'){const left=legLeft(),cd=left>0?0:1;h+='<div class="it" style="border-color:#ff3d5a"><div class="tx"><b>☠☠☠☠☠ Difficulté : presque impossible</b><small>Une seule vie, chrono serré, police et tueurs d’élite en masse. Si tu échoues, tu perds la préparation. Prépare-toi : gilet, soins, grosses armes, véhicule rapide.'+'<br>🎟️ Coups disponibles : <b>'+left+' / '+LEG_MAX+'</b> (10 coups toutes les 20 min)'+(left<=0?' · prochain dans '+legWait()+' min':'')+(game.legWins?'<br>👑 Coups légendaires réussis : '+game.legWins:'')+'</small></div></div>';
@@ -5969,6 +6024,7 @@ $('shop').addEventListener('click',e=>{
   if(a==='gangm'){game.shopOpen='gang';shopRender();return}
   if(a==='gang'){gangAct(ty);shopRender();return}
   if(a==='taxi'){taxiGo(ty);return}
+  if(a==='liftgo'){liftGo(+ty);return}
   if(a==='legm'){game.shopOpen='leg';shopRender();return}
   if(a==='leg'){legStart(ty);return}
   if(a==='legco'){COOP.next=true;legStart(ty);if(!game.mission)COOP.next=false;return}
@@ -7582,7 +7638,7 @@ function elecRecv(p,d){if((d.r|0)!==elecRound())return;if(d.c)ELEC.cand.set(p.id
   if(typeof d.v==='string'&&d.v&&d.v.length<=12)ELEC.votes.set(p.id,d.v);else ELEC.votes.delete(p.id);
   if(!ELEC.mayor&&typeof d.m==='string'&&d.m&&d.m.length<=12){ELEC.mayor=d.m;ELEC.mayorN=mpCleanName(String(d.mn||''))||'?'}}
 function trackHudOff(){const el=document.getElementById('trackHud');if(el)el.style.display='none'}
-function routeUpdate(dt){trackUpdate(dt);templeUpdate(dt);seaLifeUpdate(dt);metierUpdate(dt);elecUpdate(dt);
+function routeUpdate(dt){trackUpdate(dt);templeUpdate(dt);seaLifeUpdate(dt);privIsleUpdate(dt);metierUpdate(dt);elecUpdate(dt);
   ROUTE.t-=dt;if(ROUTE.t>0)return;ROUTE.t=.6;
   const px=P.car?P.car.x:P.x,pz=P.car?P.car.z:P.z;
   if(game.wp){const k=(game.wp.x|0)+','+(game.wp.z|0)+','+Math.round(px/CELL)+','+Math.round(pz/CELL);if(k!==ROUTE.wk){ROUTE.wk=k;ROUTE.wp=routePath(px,pz,game.wp.x,game.wp.z)}}else{ROUTE.wp=[];ROUTE.wk=''}
@@ -8250,7 +8306,7 @@ function titleCam(dt){const a=game.t*.07,r=70;CAM.x=SPAWN.x+cos(a)*r;CAM.z=SPAWN
     catch(e){m.textContent='Impossible de joindre le serveur'}b.disabled=false}};
   document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go()})();
 // ---------- version du jeu + mise à jour obligatoire ----------
-const GAME_VER='1.1.34',GAME_DATE='04/12/2026';
+const GAME_VER='1.1.35',GAME_DATE='04/12/2026';
 (function(){const t=document.createElement('div');t.id='verTag';t.textContent='Ville Folle 3D · v'+GAME_VER+' · '+GAME_DATE;t.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(2px + env(safe-area-inset-bottom));z-index:9999;font:600 10.5px system-ui,sans-serif;color:#fff;opacity:.55;text-shadow:0 1px 2px #000;pointer-events:none;white-space:nowrap';(document.body?Promise.resolve():new Promise(r=>addEventListener('DOMContentLoaded',r))).then(()=>document.body.appendChild(t))})();
 const verNum=v=>String(v||'0').split('.').map(n=>parseInt(n,10)||0);
 function verNewer(a,b){const A=verNum(a),B=verNum(b);for(let i=0;i<Math.max(A.length,B.length);i++){if((A[i]||0)>(B[i]||0))return true;if((A[i]||0)<(B[i]||0))return false}return false}
