@@ -8,6 +8,17 @@
   },
   "updates": [
     {
+      "t": "2026-12-04T15:00:00+01:00",
+      "title": "🛣️ Version 1.1.36 : autoroute, objets cassables et crashs",
+      "items": [
+        "🛣️ Autoroute A1 : 2×2 voies sur une digue au-dessus de l’eau, elle fait le tour de la ville (nord, est, sud)",
+        "🚗 Circulation rapide sur l’autoroute, bretelles d’accès avec panneaux verts",
+        "💥 Les petits objets cassent quand tu fonces dedans : bornes à incendie (geyser !), poubelles, boîtes aux lettres, bancs, panneaux",
+        "💥 Animation de crash quand tu tapes un mur ou une voiture : la carrosserie rebondit, éclats de verre, flash « CRASH ! », fumée du capot",
+        "🤕 À très grande vitesse, tu passes à travers le pare-brise (ou par-dessus ta moto)"
+      ]
+    },
+    {
       "t": "2026-12-04T12:00:00+01:00",
       "title": "🏝️ Version 1.1.35 : île privée de luxe et ascenseurs",
       "items": [
