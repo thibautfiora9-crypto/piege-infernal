@@ -1344,7 +1344,7 @@ function building(x0,z0,x1,z1,h,o){o=o||{};const cx=(x0+x1)/2,cz=(z0+z1)/2;addAA
   F.sides(x0,y0,z0,x1,h,z1,tint,{ao:sh?.95:.8,aoH:sh?1:4,tile:sp.tw,floor:sp.fh,uo:wint(0,400),vo:wint(0,400)});
   { // relief de façade : socle, bandeaux tous les 3 étages, corniche (ils accrochent la lumière et les ombres)
     const bc=mulc(tint,.78),e=.09;
-    if(!o.gable){FL.box(x0-.22,h-.42,z0-.22,x1+.22,h-.12,z1+.22,mulc(tint,.88),{ao:.9});FL.box(x0-.12,h-.12,z0-.12,x1+.12,h,z1+.12,mulc(tint,.8),{ao:1})}
+    if(!o.gable){FL.box(x0-.22,h-.42,z0-.22,x1+.22,h-.12,z1+.22,mulc(tint,.88),{ao:.9});FL.box(x0-.12,h-.12,z0-.12,x1+.12,h-.04,z1+.12,mulc(tint,.8),{ao:1})}
     FL.box(x0-.06,0,z0-.06,x1+.06,.55,z1+.06,[.32,.32,.34],{ao:.85});
     const fh=(sp&&sp.fh)||3.2;if(h>9&&kind!=='glass')for(let y=y0+fh*3;y<h-2;y+=fh*3)FL.box(x0-e,y-.1,z0-e,x1+e,y+.08,z1+e,bc,{ao:.95});
     // piliers d'angle + éléments sur le toit : les immeubles sont moins « boîtes »
@@ -3911,10 +3911,10 @@ const CGEOH=Object.assign({},CGEO,{
   torso:loftG([[.88,.185,.115],[.97,.205,.125],[1.12,.188,.115],[1.27,.222,.135],[1.36,.24,.135],[1.42,.228,.122],[1.47,.17,.1],[1.505,.085,.07],[1.53,.062,.058]],14,{ao:1}),
   pelvis:loftG([[.74,.19,.115],[.84,.225,.13],[.97,.21,.125]],12,{ao:1}),
   head:loftG([[1.48,.045,.05,0,0],[1.515,.068,.078,0,.012],[1.55,.088,.1,0,.018],[1.59,.102,.116,0,.014],[1.64,.11,.124,0,.007],[1.69,.113,.126,0,.002],[1.74,.104,.118,0,-.004],[1.775,.08,.094,0,-.007],[1.8,.042,.052,0,-.006],[1.81,.01,.012,0,-.005]],18,{}),
-  hair:loftG([[1.64,.118,.128,0,-.006],[1.71,.122,.134,0,-.006],[1.77,.096,.11,0,-.004],[1.81,.03,.04]],12,{capB:false}),
+  hair:loftG([[1.645,.121,.131,0,-.008],[1.70,.127,.142,0,-.005],[1.765,.114,.13,0,-.006],[1.805,.082,.096,0,-.006],[1.832,.03,.036,0,-.006]],12,{capB:false}),
   hairB:loftG([[1.5,.1,.075,0,-.075],[1.6,.125,.1,0,-.06],[1.7,.128,.115,0,-.04],[1.76,.1,.1,0,-.02]],12,{capB:false}),
   hairL:loftG([[1.0,.12,.07,0,-.1],[1.3,.14,.085,0,-.09],[1.55,.135,.11,0,-.065],[1.72,.128,.12,0,-.04]],12,{capB:false}),
-  cap:loftG([[1.69,.125,.135],[1.75,.13,.14],[1.8,.1,.108],[1.825,.03,.04]],12,{capB:false}),
+  cap:loftG([[1.69,.127,.137],[1.75,.132,.143],[1.805,.104,.114],[1.835,.03,.04]],12,{capB:false}),
   leg:loftG([[0,.105,.115],[-.18,.095,.105],[-.42,.075,.082],[-.62,.062,.068],[-.8,.052,.056]],12,{ao:1,capT:false}),
   shoe:loftG([[-.93,.058,.14,0,.07],[-.87,.062,.145,0,.07],[-.8,.055,.1,0,.02]],12,{}),
   arm:loftG([[.1,.04,.045],[.06,.07,.07],[-.1,.062,.062],[-.32,.05,.05],[-.56,.042,.042]],12,{capT:false}),
@@ -3928,7 +3928,7 @@ const CGEOH=Object.assign({},CGEO,{
   thigh:loftG([[0,.105,.115],[-.18,.095,.105],[-.42,.075,.082]],12,{ao:1,capT:false,capB:false}),
   shin:loftG([[0,.075,.082],[-.2,.062,.068],[-.38,.052,.056]],12,{ao:1,capT:false,capB:false}),
   shoeR:loftG([[-.51,.058,.14,0,.07],[-.45,.062,.145,0,.07],[-.38,.055,.1,0,.02]],12,{}),
-  buzz:loftG([[1.66,.113,.126,0,-.004],[1.72,.116,.13,0,-.004],[1.78,.09,.104],[1.8,.03,.04]],12,{capB:false}),
+  buzz:loftG([[1.66,.116,.13,0,-.003],[1.72,.12,.135,0,-.004],[1.78,.099,.113,0,-.006],[1.81,.062,.072,0,-.006],[1.826,.02,.025,0,-.006]],12,{capB:false}),
   pony:loftG([[1.52,.03,.03,0,-.15],[1.62,.04,.05,0,-.16],[1.72,.03,.03,0,-.13]],10,{}),
   beard:loftG([[1.5,.05,.06,0,.014],[1.55,.092,.104,0,.013],[1.6,.11,.122,0,.01]],12,{capT:false}),
   brows:ellG([[-.044,1.697,.117,.022,.0055,.008],[.044,1.697,.117,.022,.0055,.008]]),
@@ -8413,7 +8413,7 @@ function titleCam(dt){const a=game.t*.07,r=70;CAM.x=SPAWN.x+cos(a)*r;CAM.z=SPAWN
     catch(e){m.textContent='Impossible de joindre le serveur'}b.disabled=false}};
   document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go()})();
 // ---------- version du jeu + mise à jour obligatoire ----------
-const GAME_VER='1.1.36',GAME_DATE='04/12/2026';
+const GAME_VER='1.1.37',GAME_DATE='04/12/2026';
 (function(){const t=document.createElement('div');t.id='verTag';t.textContent='Ville Folle 3D · v'+GAME_VER+' · '+GAME_DATE;t.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(2px + env(safe-area-inset-bottom));z-index:9999;font:600 10.5px system-ui,sans-serif;color:#fff;opacity:.55;text-shadow:0 1px 2px #000;pointer-events:none;white-space:nowrap';(document.body?Promise.resolve():new Promise(r=>addEventListener('DOMContentLoaded',r))).then(()=>document.body.appendChild(t))})();
 const verNum=v=>String(v||'0').split('.').map(n=>parseInt(n,10)||0);
 function verNewer(a,b){const A=verNum(a),B=verNum(b);for(let i=0;i<Math.max(A.length,B.length);i++){if((A[i]||0)>(B[i]||0))return true;if((A[i]||0)<(B[i]||0))return false}return false}

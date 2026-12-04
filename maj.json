@@ -8,6 +8,14 @@
   },
   "updates": [
     {
+      "t": "2026-12-04T16:00:00+01:00",
+      "title": "🛠️ Version 1.1.37 : toits et cheveux réparés",
+      "items": [
+        "🏢 Les toits des immeubles ne clignotent plus entre gris clair et gris foncé",
+        "💇 Les cheveux restent bien collés sur la tête (plus de bouts de crâne qui apparaissent), pareil pour la coupe rasée et la casquette"
+      ]
+    },
+    {
       "t": "2026-12-04T15:00:00+01:00",
       "title": "🛣️ Version 1.1.36 : autoroute, objets cassables et crashs",
       "items": [
