@@ -8,6 +8,16 @@
   },
   "updates": [
     {
+      "t": "2026-12-04T18:00:00+01:00",
+      "title": "🎄 Version 1.1.39 : calendrier de l’Avent",
+      "items": [
+        "🎄 Calendrier de l’Avent (Pause → 🎄 Calendrier) : une case à ouvrir chaque jour du 1er au 24 décembre",
+        "🎁 Récompenses : de l’argent (jusqu’à 100 000 $), des munitions, des gilets pare-balles",
+        "🦌 Le 24 décembre : le skin exclusif Renne (bois, nez rouge) + 100 000 $",
+        "⏪ Les cases ratées peuvent encore s’ouvrir"
+      ]
+    },
+    {
       "t": "2026-12-04T17:00:00+01:00",
       "title": "🎭 Version 1.1.38 : skins au choix",
       "items": [
