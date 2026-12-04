@@ -8,6 +8,20 @@
   },
   "updates": [
     {
+      "t": "2026-12-04T21:00:00+01:00",
+      "title": "🎄 Version 1.1.40 : Noël, transports, NASA et patinoire",
+      "items": [
+        "🎁 Chasse aux 50 cadeaux en ville : le skin Père Noël à la clé · nouveaux skins Lutin et Bonhomme de neige dans le calendrier",
+        "❄️ Neige, sapins illuminés et guirlandes en ville tout le mois de décembre",
+        "🚌 Bus dans la circulation et 16 arrêts de bus · 🚆 train sur un viaduc autour de la ville avec 3 gares",
+        "💣 Grenades (touche G) et 🧲 bombe collante (touche 9) à l’armurerie",
+        "🌊 Sous-marin : place un point sur la carte et tes torpilles y vont",
+        "🏛️ Mairie avec le bureau du maire · 🎬 cinéma · 🏒 patinoire avec match un soir sur deux",
+        "👥 Fais-toi des amis parmi les passants : resto, ciné, hockey, amoureux, famille",
+        "🏝️ Île privée plus grande avec une vraie piste · 🛣️ autoroute sans trous et à 3 voies · 🏠 cuisines et salles de bain réalistes"
+      ]
+    },
+    {
       "t": "2026-12-04T18:00:00+01:00",
       "title": "🎄 Version 1.1.39 : calendrier de l’Avent",
       "items": [
@@ -432,6 +446,46 @@
     "16": {
       "s": "fait",
       "n": "Piste d’atterrissage et port privé sur l’île, avec bouton pour faire venir ton avion ou ton bateau"
+    },
+    "17": {
+      "s": "fait",
+      "n": "Calendrier de l’Avent enrichi : argent, munitions, guirlande pour voiture et skins Lutin (8 déc.), Bonhomme de neige (16 déc.), Renne (24 déc.)"
+    },
+    "18": {
+      "s": "fait",
+      "n": "Chasse aux 50 cadeaux cachés en ville en décembre : un cadeau = 500 à 2 000 $, les 50 = skin Père Noël + 50 000 $"
+    },
+    "19": {
+      "s": "fait",
+      "n": "Île privée agrandie, piste sans arbres et toute plate, villa refaite dedans (cuisine, bar, jacuzzi, chambre, télé)"
+    },
+    "20": {
+      "s": "fait",
+      "n": "Autoroute : nids-de-poule et fissures enlevés, 3 voies dans chaque sens (on a compris « trous » = nids-de-poule)"
+    },
+    "21": {
+      "s": "fait",
+      "n": "Bus dans la circulation + 16 arrêts de bus (20 $), train sur un viaduc autour de la ville avec 3 gares (50 $)"
+    },
+    "22": {
+      "s": "fait",
+      "n": "Grenades à l’armurerie (touche G à pied ou icône 💣)"
+    },
+    "23": {
+      "s": "fait",
+      "n": "Sous-marin : place un point sur la carte, tes torpilles foncent dessus. Mairie avec bureau du maire : météo, feu d’artifice, annonces"
+    },
+    "24": {
+      "s": "fait",
+      "n": "Ambiance de Noël en décembre : neige, sapins illuminés, grand sapin devant la mairie, guirlandes dans les parcs"
+    },
+    "25": {
+      "s": "fait",
+      "n": "Maisons et appartements plus réalistes : vraie cuisine (évier, plaques, four, hotte, micro-ondes, frigo), salle de bain (douche vitrée, serviettes, machine à laver)"
+    },
+    "26": {
+      "s": "fait",
+      "n": "Centre NASA secret dans le Mont Folie (seulement BIGBOSS) : fusée, clones en cuves, bureaux, labos · cinéma · patinoire avec match un soir sur deux et stand de frites · amis bots : resto, ciné, hockey, amoureux, emménager et adopter un enfant · bombe collante (touche 9, explose après 1 vraie minute, jamais sur un enfant)"
     }
   }
 }
