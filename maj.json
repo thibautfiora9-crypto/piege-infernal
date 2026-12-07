@@ -60,9 +60,60 @@
     "21": {
       "s": "fait",
       "n": "Plus de bus en ville, arrêts et gares bien visibles, train en boucle (v1.1.41)"
+    },
+    "22": {
+      "s": "fait",
+      "n": "Banque nerfée : casse de la Raifolle 150 000 $ / 1 h, banques 10 min (v1.1.52)"
+    },
+    "23": {
+      "s": "fait",
+      "n": "NASA : combinaisons, rover, capsule, salle de contrôle, revoir la vidéo (v1.1.52)"
+    },
+    "24": {
+      "s": "fait",
+      "n": "En voiture, les balles abîment la voiture et pas toi, sauf à moto (v1.1.52)"
+    },
+    "25": {
+      "s": "fait",
+      "n": "Maison sous le pont déjà enlevée en v1.1.46"
+    },
+    "26": {
+      "s": "fait",
+      "n": "Vendre ses voitures à 40 % du prix dans le téléphone (v1.1.52)"
+    },
+    "27": {
+      "s": "fait",
+      "n": "Vitrines de bijouterie à casser pour voler des bijoux (v1.1.52)"
+    },
+    "28": {
+      "s": "fait",
+      "n": "Marché noir dans une ruelle de la zone industrielle (v1.1.52)"
+    },
+    "29": {
+      "s": "fait",
+      "n": "Décembre : lacs gelés et verglas sur les routes (v1.1.52)"
+    },
+    "30": {
+      "s": "fait",
+      "n": "Chasse-neige qui enlève le verglas, payé pour déneiger (v1.1.52)"
     }
   },
   "updates": [
+    {
+      "t": "2026-12-08T03:00:00+01:00",
+      "title": "❄️ Version 1.1.52 : hiver, marché noir, bijouterie et NASA améliorée (idées des joueurs)",
+      "items": [
+        "❄️ Hiver (idée de Giuliano) : en décembre, les lacs et les bassins gèlent (tu peux marcher dessus) et il y a du verglas sur les routes, ça glisse !",
+        "🚜 Chasse-neige (idée de Giuliano) : un chasse-neige t'attend au centre-ville en décembre (et en vente à 18 000 $). Il enlève le verglas et tu es payé pour déneiger",
+        "🕶️ Marché noir (idée de Giuliano) : une longue ruelle de conteneurs à côté de la zone industrielle. Revends tes bijoux volés et tes voitures volées, achète des faux papiers",
+        "💎 Bijouterie (idée de Giuliano) : casse les vitrines pour voler les bijoux… mais la police arrive !",
+        "💸 Vendre ses voitures (idée de Giuliano) : téléphone → Voiture → « Vendre » (40 % du prix neuf)",
+        "🚗 En voiture, les balles abîment la voiture, plus toi (idée de yazimix). À moto, tu prends toujours les balles",
+        "🏦 Banque moins facile (idée de SAMSAM) : le casse de la Raifolle rapporte 150 000 $ toutes les heures, les banques se remplissent en 10 min",
+        "🚀 NASA améliorée (idée de SAMSAM) : combinaisons d'astronaute, rover lunaire, capsule, salle de contrôle et tu peux revoir la vidéo du décollage",
+        "🌉 La maison sous le pont (idée de Giuliano) était déjà corrigée en 1.1.46"
+      ]
+    },
     {
       "t": "2026-12-08T02:00:00+01:00",
       "title": "🎬 Version 1.1.51 : la vidéo du décollage de la fusée",
