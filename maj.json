@@ -1,5 +1,5 @@
 {
-  "next": "Bientôt : encore plus de choses à faire à Folleville",
+  "next": "Bientôt : encore plus de choses à faire sur la Lune",
   "status": {
     "6": {
       "s": "fait",
@@ -63,6 +63,22 @@
     }
   },
   "updates": [
+    {
+      "t": "2026-12-07T21:00:00+01:00",
+      "title": "🌕 Version 1.1.42 : la Lune, l’aéroport, le parc d’attractions et la station de ski",
+      "items": [
+        "🌕 La Lune ! Base secrète NASA cachée au Mont Folle : en décembre tu peux voler la fusée, sinon elle coûte 20 000 000 $",
+        "✈️ Aéroport public près de Folleville : avions de ligne et vols vers 6 destinations (150 $)",
+        "🎢 Parc d’attractions Folleland : grande roue, manège, montagnes russes et stands",
+        "⛷️ Station de ski Folle-Neige au nord : 3 pistes, télésiège, chalet et resto au sommet",
+        "🕶️ Voiture « Agent 00-Folle » avec gadgets : fumée, huile, missile et siège éjectable",
+        "🚀 Fusée NASA à 4 étages · NASA plus grande avec labos · villa privée améliorée",
+        "🏒 Patinoire plus grande : 2e étage de gradins, vestiaires, infirmerie, matchs tout le temps",
+        "🏙️ Folleville : vrais immeubles avec portes, on entre dans le casino et les banques · braquage plus dur",
+        "📸 8 radars (100 $ au-dessus de 90 km/h) · vraies entrées/sorties d’autoroute · plus de lumières de Noël",
+        "🏢 Nouveaux intérieurs (studio, atelier, start-up) où les gens marchent et parlent · les torpilles vont sur la terre"
+      ]
+    },
     {
       "t": "2026-12-04T21:30:00+01:00",
       "title": "🏒 Version 1.1.41 : arène géante, Folleville, circuit, ski et stade",
@@ -637,6 +653,106 @@
     "46": {
       "s": "fait",
       "n": "Bombes 5 fois plus puissantes"
+    },
+    "47": {
+      "s": "fait",
+      "n": "Bâtiment NASA avec labos et fusée Folle-2 en construction au centre"
+    },
+    "48": {
+      "s": "fait",
+      "n": "Villa privée : salle de sport, piscine, salle de jeux et majordome"
+    },
+    "49": {
+      "s": "fait",
+      "n": "Vraies entrées et sorties d’autoroute avec marquages et panneaux"
+    },
+    "50": {
+      "s": "fait",
+      "n": "Patinoire et NASA agrandies"
+    },
+    "51": {
+      "s": "fait",
+      "n": "Station de ski Folle-Neige : pistes verte, rouge et noire"
+    },
+    "52": {
+      "s": "fait",
+      "n": "Folleville après la baie, avec un aéroport public"
+    },
+    "53": {
+      "s": "fait",
+      "n": "NASA améliorée : labos, ouvriers, fusée 4 étages"
+    },
+    "54": {
+      "s": "fait",
+      "n": "Encore plus de guirlandes de Noël dans la ville"
+    },
+    "55": {
+      "s": "fait",
+      "n": "Les gens des apparts et bureaux marchent et se parlent"
+    },
+    "56": {
+      "s": "fait",
+      "n": "Les torpilles du sous-marin continuent sur la terre"
+    },
+    "57": {
+      "s": "fait",
+      "n": "Parc d’attractions Folleland : grande roue, manège, montagnes russes, stands"
+    },
+    "58": {
+      "s": "fait",
+      "n": "Voiture d’agent secret « Agent 00-Folle » avec gadgets (fumée, huile, missile, siège éjectable)"
+    },
+    "59": {
+      "s": "fait",
+      "n": "Fusée NASA à 4 étages, prête au décollage, avec séparation des étages"
+    },
+    "60": {
+      "s": "fait",
+      "n": "Patinoire : vestiaires des 2 équipes, infirmerie et salle de presse"
+    },
+    "61": {
+      "s": "fait",
+      "n": "Nouveaux intérieurs : studio, atelier et start-up"
+    },
+    "62": {
+      "s": "fait",
+      "n": "8 radars : flash au-dessus de 90 km/h, amende de 100 $"
+    },
+    "63": {
+      "s": "fait",
+      "n": "Énorme station de ski au nord, à l’opposé de l’aéroport militaire"
+    },
+    "64": {
+      "s": "fait",
+      "n": "Carte agrandie : aéroport, parc d’attractions, station de ski et la Lune"
+    },
+    "65": {
+      "s": "fait",
+      "n": "Parc d’attractions Folleland (même que le n°57)"
+    },
+    "66": {
+      "s": "fait",
+      "n": "Aéroport public avec avions de ligne et vols vers 6 destinations"
+    },
+    "67": {
+      "s": "fait",
+      "n": "Vraies portes sur les immeubles de Folleville"
+    },
+    "68": {
+      "s": "fait",
+      "n": "On entre dans le Casino Royal et les 2 banques Raifolle"
+    },
+    "69": {
+      "s": "fait",
+      "n": "2e étage de gradins (25 000 places) et matchs tout le temps"
+    },
+    "70": {
+      "s": "fait",
+      "n": "Folleville a maintenant les mêmes graphismes que le reste de la ville"
+    },
+    "71": {
+      "s": "fait",
+      "n": "Braquage plus dur : 2 complices, 60 s, 4 étoiles et des gardes armés"
     }
   }
 }

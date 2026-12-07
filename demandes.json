@@ -46,6 +46,11 @@
       "date": "2026-12-01",
       "texte": "Page d'accueil (index.html) : les boutons « 💬 Potes » et « 🛡️ Admin » sont trop en haut et difficiles à toucher sur iPad. Les descendre (par exemple sur une deuxième ligne sous la barre du haut, ou dans une barre de boutons bien visible sous l'en-tête), avec des zones de clic plus grandes.",
       "resultat": "Fait tout de suite (version 1.1.7)."
+    },
+    {
+      "date": "2026-12-07",
+      "texte": "Ville Folle 3D : créer la Lune et une base secrète NASA au Mont Folle. En décembre on peut voler la fusée pour aller sur la Lune, sinon il faut 20 millions pour en acheter une.",
+      "resultat": "Fait (version 1.1.42)."
     }
   ]
 }
