@@ -64,6 +64,16 @@
   },
   "updates": [
     {
+      "t": "2026-12-08T01:00:00+01:00",
+      "title": "💪 Version 1.1.49 : puissance des gangs et bagarre générale à la patinoire",
+      "items": [
+        "💪 Puissance des gangs (téléphone) : 10 rangs, de « Petite frappe » à « Légende de Ville Folle »",
+        "🎁 Chaque rang donne un bonus aux missions, des revenus toutes les 5 min, et au rang 4 les gangs de rue arrêtent de te racketter",
+        "☠️ Les 3 gangs rivaux ont une barre de force : élimine leurs membres pour les anéantir (+5 000 $)",
+        "🥊 Bagarre générale à la patinoire : saute sur la glace et mets les 10 joueurs K.-O. (+800 $)"
+      ]
+    },
+    {
       "t": "2026-12-08T00:30:00+01:00",
       "title": "🎄 Version 1.1.48 : le vol de la fusée devient l’événement de décembre",
       "items": [
