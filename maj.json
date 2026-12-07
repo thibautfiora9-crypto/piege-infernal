@@ -64,6 +64,16 @@
   },
   "updates": [
     {
+      "t": "2026-12-08T02:00:00+01:00",
+      "title": "🎬 Version 1.1.51 : la vidéo du décollage de la fusée",
+      "items": [
+        "🚀 Quand tu pars pour la Lune, une vraie petite vidéo se lance : compte à rebours 3… 2… 1…",
+        "🔥 Flammes, fumée, la caméra tremble au décollage, vue d'en bas puis vue de côté",
+        "💥 On voit les étages de la fusée se séparer un par un dans le ciel",
+        "⏩ Touche l'écran (ou Échap) pour passer la vidéo"
+      ]
+    },
+    {
       "t": "2026-12-08T01:30:00+01:00",
       "title": "🏪 Version 1.1.50 : intérieurs des commerces et des petits bâtiments plus beaux",
       "items": [
