@@ -64,6 +64,15 @@
   },
   "updates": [
     {
+      "t": "2026-12-07T22:00:00+01:00",
+      "title": "🚗 Version 1.1.43 : crashs sans éjection, fini les amendes aux feux",
+      "items": [
+        "💥 Pendant un crash, tu restes dans ta voiture : c’est le décor qui casse",
+        "🔁 Le décor cassé revient plus vite (au bout de 40 s environ)",
+        "🚦 Plus d’amende ni de policier quand tu grilles un feu rouge"
+      ]
+    },
+    {
       "t": "2026-12-07T21:00:00+01:00",
       "title": "🌕 Version 1.1.42 : la Lune, l’aéroport, le parc d’attractions et la station de ski",
       "items": [
