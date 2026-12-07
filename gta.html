@@ -6506,7 +6506,7 @@ function shopRender(){
     for(const type of owned){const s=VT[type],g=P.garage[type],c=OWN[type],lost=g.lost||carLost(c),fee=lost?insFee(type):deliverFee(type),inside=c&&c===P.car,
       dist=(!lost&&c)?Math.round(hyp(c.x-P.x,c.z-P.z)):0;
       h+='<div class="it car"><div class="ih"><span class="ci">'+carSVG(type,g.col)+'</span><div class="tx"><b>'+s.name+'</b><small>'+(lost?'Détruite : l’assurance la remplace':(c&&c.panne?'🚨 En panne · ':'')+(inside?'Tu es dedans':'À '+dist+' m de toi')+(c&&!lost?' · état '+Math.round(clamp(c.hp,0,1000)/10)+' %':''))+'</small></div></div>'+
-        '<div class="bt2">'+(!lost&&c&&c.panne?'<button data-a="tow" data-t="'+type+'"'+(game.money<SPAWN_FEE?' disabled':'')+'>🛻 En panne : remorquer au garage · '+fmt$(SPAWN_FEE)+'</button>':'<button data-a="deliver" data-t="'+type+'"'+(inside||game.money<fee?' disabled':'')+'>'+(lost?'Assurance + livraison · ':'Faire venir ici · ')+fmt$(fee)+'</button>')+'</div></div>'}}
+        '<div class="bt2">'+(!lost&&c&&c.panne?'<button data-a="tow" data-t="'+type+'"'+(game.money<SPAWN_FEE?' disabled':'')+'>🛻 En panne : remorquer au garage · '+fmt$(SPAWN_FEE)+'</button>':'<button data-a="deliver" data-t="'+type+'"'+(inside||game.money<fee?' disabled':'')+'>'+(lost?'Assurance + livraison · ':'Faire venir ici · ')+fmt$(fee)+'</button>')+'<button data-a="fav" data-t="'+type+'" title="Favori : touche V">'+(favCar()===type?'⭐ Favori (V)':'☆ Mettre en favori')+'</button></div></div>'}}
   else{
     for(const type of SHOPCARS){const s=VT[type],ci=SHOP_COL[type]|0,col=s.cols[ci]||s.cols[0],g=P.garage[type];
       const lost=g&&g.lost,ins=insFee(type);
@@ -6607,7 +6607,7 @@ $('shop').addEventListener('click',e=>{
   else if(a==='mgo')missionGo(i);else if(a==='mwp')missionWp(i);
   else if(a==='st')styleBuy(t.dataset.t,t.dataset.t==='out'?(t.dataset.j||''):+t.dataset.j);
   else if(a==='col'){SHOP_COL[ty]=+t.dataset.j;shopRender()}
-  else if(a==='buycar')buyCar(ty);else if(a==='call')callCar(ty);else if(a==='insure')insureCar(ty);else if(a==='deliver')deliverCar(ty);else if(a==='tow')towCar(ty)});
+  else if(a==='buycar')buyCar(ty);else if(a==='call')callCar(ty);else if(a==='insure')insureCar(ty);else if(a==='deliver')deliverCar(ty);else if(a==='fav'){const X=X2(),i=SHOPCARS.indexOf(ty);if(i<0||!P.garage[ty])return;X.fav=favCar()===ty?0:i+1;sfx('pick');shopRender();shopMsg(X.fav?'⭐ '+VT[ty].name+' en favori : appuie sur V pour le faire venir':'Favori enlevé');saveGame()}else if(a==='tow')towCar(ty)});
 function buyWeapon(i){const w=WEAPONS[i];if(P.own[i])return;
   if(game.money<w.price){shopMsg('Pas assez d’argent ('+fmt$(w.price)+')',1);sfx('fail');return}
   game.money-=w.price;P.own[i]=1;addAmmo(i,w.pack);P.wpn=i;shopMsg('Achat réussi : '+w.n+' (+'+w.pack+' munitions)');sfx('cash');shopRender()}
@@ -6688,6 +6688,12 @@ function hereSpot(type){const s0=VT[type];if(game.inside||P.roof||P.car)return n
     let ok=true;const pts=[[0,0],[fx*s.L*.45,fz*s.L*.45],[-fx*s.L*.45,-fz*s.L*.45]];for(const[px,pz]of pts){for(const it of queryNear(x+px,z+pz,s.W*.6))if(!it.water&&circHit(it,x+px,z+pz,s.W*.5)){ok=false;break}if(!ok)break}
     if(ok&&!cars.some(c=>c!==OWN[type]&&hyp(c.x-x,c.z-z)<(c.s.L+s.L)/2))return{x,z,yaw:yaw0,here:true}}
   return null}
+function favCar(){const t=SHOPCARS[(X2().fav|0)-1];return t&&P.garage[t]?t:null}
+function favGo(){if(game.state!=='play'||game.inside||P.dead)return;const t=favCar();if(!t){say('⭐ Aucun favori : téléphone → Mes voitures → « Mettre en favori »',3);sfx('fail');return}
+  const g=P.garage[t],c=OWN[t],lost=g.lost||carLost(c),fee=lost?insFee(t):deliverFee(t);
+  if(!lost&&c&&c===P.car){say('Tu es déjà dans ton favori !',1.6);return}if(!lost&&c&&c.panne){say('🚨 Ton favori est en panne : fais-le remorquer (téléphone → Mes voitures)',2.6);sfx('fail');return}
+  if(game.money<fee){say('Pas assez d’argent pour faire venir ton favori ('+fmt$(fee)+')',2.4);sfx('fail');return}
+  deliverCar(t);say('⭐ '+VT[t].name+' arrive ! (−'+fmt$(fee)+')',2.4)}
 function deliverCar(type){const g=P.garage[type],s=VT[type];if(!g)return;
   let c=OWN[type];const lost=g.lost||carLost(c),fee=lost?insFee(type):deliverFee(type);
   if(!lost&&c&&c.panne){shopMsg('🚨 Il est en panne : fais-le remorquer au garage pour le réparer',1);sfx('fail');return}
@@ -9287,7 +9293,7 @@ addEventListener('keydown',e=>{
     case'Digit0':IN.sel=0;break;case'Digit1':IN.sel=1;break;case'Digit2':IN.sel=2;break;case'Digit3':IN.sel=3;break;case'Digit4':IN.sel=4;break;case'Digit5':IN.sel=5;break;case'Digit6':IN.sel=6;break;case'Digit7':IN.sel=7;break;case'Digit8':IN.sel=8;break;case'Digit9':if(game.state==='play'&&!game.paused)stickPlace();break;
     case'KeyC':camCycle();break;
     case'KeyR':radioToggle();break;
-    case'KeyV':flyToggle();break;case'Backspace':vanishCar();break;case'KeyH':useMed();break;case'KeyI':useVest();break;
+    case'KeyV':if(P.car&&P.car.s.fly)flyToggle();else favGo();break;case'Backspace':vanishCar();break;case'KeyH':useMed();break;case'KeyI':useVest();break;
     case'KeyJ':openShop('missions');break;
     case'KeyM':if(game.state==='play'&&!game.paused)togglePause(true);break;
     case'KeyT':if(game.state==='play'&&!game.paused)openShop('phone');break;
@@ -9734,7 +9740,7 @@ function titleCam(dt){const a=game.t*.07,r=70;CAM.x=SPAWN.x+cos(a)*r;CAM.z=SPAWN
     catch(e){m.textContent='Impossible de joindre le serveur'}b.disabled=false}};
   document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go()})();
 // ---------- version du jeu + mise à jour obligatoire ----------
-const GAME_VER='1.1.44',GAME_DATE='07/12/2026';
+const GAME_VER='1.1.45',GAME_DATE='07/12/2026';
 (function(){const t=document.createElement('div');t.id='verTag';t.textContent='Ville Folle 3D · v'+GAME_VER+' · '+GAME_DATE;t.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(2px + env(safe-area-inset-bottom));z-index:9999;font:600 10.5px system-ui,sans-serif;color:#fff;opacity:.55;text-shadow:0 1px 2px #000;pointer-events:none;white-space:nowrap';(document.body?Promise.resolve():new Promise(r=>addEventListener('DOMContentLoaded',r))).then(()=>document.body.appendChild(t))})();
 const verNum=v=>String(v||'0').split('.').map(n=>parseInt(n,10)||0);
 function verNewer(a,b){const A=verNum(a),B=verNum(b);for(let i=0;i<Math.max(A.length,B.length);i++){if((A[i]||0)>(B[i]||0))return true;if((A[i]||0)<(B[i]||0))return false}return false}
@@ -9871,7 +9877,7 @@ function loadGame(){try{const s=JSON.parse(localStorage.getItem(curKey())||'null
   const L3=v=>Math.max(0,Math.min(3,v|0));if(Array.isArray(s.u))for(let i=1;i<NW;i++){const o=s.u[i]||{};P.up[i]={rate:L3(o.rate),mag:L3(o.mag),dmg:L3(o.dmg)}}
   game.hotLoot=Math.max(0,Math.min(1e6,s.hl|0));game.rep=Math.max(0,Math.min(400,+s.rp||0));if(s.lx&&typeof s.lx==='object'){game.lux={spent:Math.max(0,+s.lx.spent||0),statue:s.lx.statue?1:0,tower:s.lx.tower?1:0,title:s.lx.title?1:0,isle:s.lx.isle?1:0,diam:s.lx.diam?1:0,crown:s.lx.crown?1:0,pk:{}};if(s.lx.pk&&typeof s.lx.pk==='object')for(const it of PERKS)if(s.lx.pk[it.k])game.lux.pk[it.k]=1;setTimeout(luxBuild,500)}
   game.ach={};if(s.ach&&typeof s.ach==='object')for(const a of ACH)if(s.ach[a[0]])game.ach[a[0]]=1;
-  game.x2=(()=>{const o={},v=s.x2;if(v&&typeof v==='object')for(const k of['ski','ski2','skib','cab','trk','golf','heist','heistT','train','love'])if(isFinite(+v[k])&&+v[k]>=0)o[k]=+v[k];return o})();
+  game.x2=(()=>{const o={},v=s.x2;if(v&&typeof v==='object')for(const k of['ski','ski2','skib','cab','trk','golf','heist','heistT','train','love','rkOwn','fav',...Object.keys(v).filter(q=>/^skb_[a-z0-9]{1,12}$/.test(q))])if(isFinite(+v[k])&&+v[k]>=0)o[k]=+v[k];return o})();
   game.xs=Array.isArray(s.xs)?[...new Set(s.xs.filter(k=>['lutin','neige','renne','noel','xcar','hockey','foot'].includes(k)))]:[];
   if(s.gf&&typeof s.gf==='object'&&Array.isArray(s.gf.g))game.gf={y:s.gf.y|0,g:[...new Set(s.gf.g.map(x=>x|0).filter(x=>x>=0&&x<50))]};
   game.dayN=clamp(s.dn|0,0,1e6);P.gren=clamp(s.gr|0,0,10);P.c4=clamp(s.c4|0,0,5);

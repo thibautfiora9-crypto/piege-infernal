@@ -64,6 +64,15 @@
   },
   "updates": [
     {
+      "t": "2026-12-07T23:00:00+01:00",
+      "title": "⭐ Version 1.1.45 : véhicule favori sur la touche V",
+      "items": [
+        "⭐ Mets un véhicule en favori (téléphone → Mes voitures) puis appuie sur V pour le faire venir près de toi (même prix que la livraison)",
+        "🚀 La fusée volante garde V pour passer en mode vol",
+        "🛠️ La fusée lunaire achetée et tes records de ski sont maintenant bien sauvegardés"
+      ]
+    },
+    {
       "t": "2026-12-07T22:30:00+01:00",
       "title": "✈️ Version 1.1.44 : on ne traverse plus les immeubles en vol",
       "items": [
