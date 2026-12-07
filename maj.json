@@ -64,6 +64,16 @@
   },
   "updates": [
     {
+      "t": "2026-12-08T00:15:00+01:00",
+      "title": "🪖 Version 1.1.47 : base NASA dans la montagne, gardée par l’armée",
+      "items": [
+        "⛰️ La base secrète NASA est creusée dans le Mont Folle : tunnel, portes blindées, barrière, guérite, projecteurs et jeeps",
+        "🪖 Des militaires gardent l’entrée et la fusée : avertissements au mégaphone, puis ils tirent",
+        "🚀 Élimine les militaires et VOLE la fusée pour aller sur la Lune, toute l’année (ou achète-la 20 000 000 $, et ils te saluent)",
+        "🎯 Tous les PNJ adultes peuvent maintenant être touchés (employés, passants dans les bâtiments…)"
+      ]
+    },
+    {
       "t": "2026-12-07T23:45:00+01:00",
       "title": "🔁 Version 1.1.46 : missions qui reprennent, jeu en allemand, bouton Voitures",
       "items": [
