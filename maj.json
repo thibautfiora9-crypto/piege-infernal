@@ -64,6 +64,16 @@
   },
   "updates": [
     {
+      "t": "2026-12-07T23:45:00+01:00",
+      "title": "🔁 Version 1.1.46 : missions qui reprennent, jeu en allemand, bouton Voitures",
+      "items": [
+        "🔁 Si tu quittes le jeu pendant une mission ou un coup légendaire, elle reprend quand tu reviens (sans repayer la préparation)",
+        "🇩🇪 Plus de 1 200 textes en plus traduits en allemand : tout le jeu est en allemand",
+        "🌉 La gare de la plage ne bloque plus la rampe du grand pont : on passe sans problème",
+        "🚗 Nouveau bouton « Mes voitures » dans le téléphone : le téléphone est plus rangé"
+      ]
+    },
+    {
       "t": "2026-12-07T23:00:00+01:00",
       "title": "⭐ Version 1.1.45 : véhicule favori sur la touche V",
       "items": [
