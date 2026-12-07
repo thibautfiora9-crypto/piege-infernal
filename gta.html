@@ -3970,9 +3970,22 @@ function stepHeli(c,inp,dt){const pl=c.mode==='player',g=heliGround(c),alt=c.y-g
   c.hyr=lerp(c.hyr||0,(alt>.3||ok)?(inp.steer||0)*1.25:0,1-Math.exp(-4*dt));c.yaw-=c.hyr*dt;const fx=sin(c.yaw),fz=cos(c.yaw);
   // l'hélico garde son élan : la vitesse rejoint doucement la direction du nez
   const VM=c.fly?97.3:c.s.vmax,tvx=fx*fwd*VM,tvz=fz*fwd*VM,kk=1-Math.exp(-(fwd?.9:.7)*dt);c.vx=lerp(c.vx||0,tvx,kk);c.vz=lerp(c.vz||0,tvz,kk);c.vf=c.vx*fx+c.vz*fz;c.x+=c.vx*dt;c.z+=c.vz*dt;c.y+=vy*dt;
+  airWall(c,c.x-c.vx*dt,c.z-c.vz*dt);
   const g2=heliGround(c);if(c.y<=g2){if(vy<-10&&c.mode!=='wreck')hurtCar(c,(-vy-10)*90);c.y=g2;if(vy<0)vy=0;c.vf*=.9}
   c.vy=vy;c.yawRate=c.hyr;c.pitch=lerp(c.pitch||0,clamp(fwd,-1,1)*.22+clamp(c.vf/c.s.vmax,-1,1)*.08,min(1,dt*2.5));c.roll=lerp(c.roll||0,-c.hyr*.2*clamp(abs(c.vf)/8,.3,1),min(1,dt*2.5));
   collideStatic(c,dt)}
+// ---------- murs pour avions, hélicos et voitures volantes (on ne traverse plus les bâtiments) ----------
+function airWall(c,ox,oz){const dx=c.x-ox,dz=c.z-oz,L=hyp(dx,dz),r=c.s.air&&!c.s.heli?min(2.2,c.s.W*.6):c.s.W*.55,n=max(1,Math.ceil(L/.8));let lx=ox,lz=oz;
+  for(let k=1;k<=n;k++){const px=ox+dx*k/n,pz=oz+dz*k/n;const items=queryNear(px,pz,r+1);
+    for(let i=0;i<items.length;i++){const it=items[i];if(it.water||it.frag||!(it.h>0)||c.y>=it.h-.3)continue;if(it.h-groundH(px,pz)<2.5)continue;
+      if(ox>it.x0-r&&ox<it.x1+r&&oz>it.z0-r&&oz<it.z1+r&&!it.circ)continue;if(!circHit(it,px,pz,r))continue;
+      const nx=HIT.nx,nz=HIT.nz;c.x=lx+nx*.05;c.z=lz+nz*.05;const vn=c.vx*nx+c.vz*nz;
+      if(vn<0){const imp=-vn;c.vx-=nx*vn*1.3;c.vz-=nz*vn*1.3;
+        if(c.s.air&&!c.s.heli){c.vf=max(0,(c.vf||0)*.25);c.vx=sin(c.yaw)*c.vf;c.vz=cos(c.yaw)*c.vf}else c.vf=c.vx*sin(c.yaw)+c.vz*cos(c.yaw);
+        if(imp>3){hurtCar(c,(imp-2)*(c.s.air&&!c.s.heli?22:14));fxSpark(px-nx*r,c.y+.6,pz-nz*r,8);crashSound(min(1.5,imp/14),c.x,c.z);if(c===P.car){shake=max(shake,min(2,imp/14));if(imp>10)say('💥 Tu t’es pris un immeuble !',1.4)}}}
+      return true}
+    lx=px;lz=pz}
+  return false}
 function stepPlane(c,inp,dt){
   const s=c.s,fx=sin(c.yaw),fz=cos(c.yaw),pl=c.mode==='player';let vf=c.vf||0,vy=c.vy||0;
   const gh0=groundH(c.x,c.z),alt=c.y-gh0,onG=alt<=.15&&vy<=.6,dmg=c.hp<250?.6:1;
@@ -3996,6 +4009,7 @@ function stepPlane(c,inp,dt){
   c.yawRate=lerp(c.yawRate,yr,1-Math.exp(-5*dt));c.yaw-=c.yawRate*dt;
   c.vx=fx*vf;c.vz=fz*vf;c.vf=vf;c.vy=vy;c.slip=0;
   c.x+=c.vx*dt;c.z+=c.vz*dt;c.y+=vy*dt;
+  if(airWall(c,c.x-c.vx*dt,c.z-c.vz*dt)){vf=c.vf;}
   const gh=groundH(c.x,c.z);
   if(c.y<=gh){
     const slope=(gh-gh0)/max(vf*dt,.01);
@@ -9035,6 +9049,7 @@ function padPoi(){const ph=PI+.32,x=MT.cx+cos(ph)*(MT.R0+34),z=MT.cz+sin(ph)*(MT
 function x12Out(){for(const f of[padPoi,parkOut,airOut,ski2Out,radOut,hwRamps,moonOut,nbaseOut])try{f()}catch(e){console.warn('x12',f.name,e)}}
 function x12In(){try{x12NewInts()}catch(e){console.warn('x12ints',e)}try{x12Banks()}catch(e){console.warn('x12banks',e)}try{nbaseIn()}catch(e){console.warn('nbase',e)}try{x12Rink(INTS.rink)}catch(e){console.warn('rink2',e)}try{x12NasaIn(INTS.nasa)}catch(e){console.warn('nasa2',e)}try{x12Villa(INTS.villa)}catch(e){console.warn('villa2',e)}}
 function x12Update(dt){if(game.inside&&game.inside.b&&game.inside.b.id==='cas2')game.cas2=1;if(game.state!=='play')return;
+  if(!game.staffCars&&staffName()){game.staffCars=1;let n=0;for(const t of SHOPCARS)if(VT[t]&&!P.garage[t]){P.garage[t]={col:(VT[t].cols||['#ffffff'])[0]};n++}try{const X=X2();if(!X.rkOwn){X.rkOwn=1;n++}}catch(e){}if(n){try{saveGame()}catch(e){}bigMsg('🎁 Cadeau admin','<small>Tous les véhicules du jeu sont dans ton garage, et la fusée lunaire est à toi !</small>',3.2,'#ffd84a')}}
   for(const f of[x12Walk,radUpdate,agentUpdate,moonUpdate,x12PadUpdate])try{f(dt)}catch(e){}try{x12GuardsClean()}catch(e){}
   if(!RIDE.k||RIDE.m!=='coaster'){const a=CO.a;CO.a=(a+coSpeed(a)*dt*coDa(a))%TAU}
   _x12zt-=dt;if(_x12zt<=0){_x12zt=.7;const c=P.car,x=c?c.x:P.x,z=c?c.z:P.z;let n='';if(onMoon())n='🌕 La Lune';else if(hyp(x-SK2.cx,z-SK2.cz)<SK2.R)n='Station de ski Folle-Neige';else if(x>2195&&x<AIR.x1&&z>AIR.z0&&z<AIR.z1)n='Aéroport international de Folleville';else if(x>PARK.x0&&x<PARK.x1&&z>PARK.z0+15&&z<PARK.z1)n='Parc d’attractions Folleland';
@@ -9719,7 +9734,7 @@ function titleCam(dt){const a=game.t*.07,r=70;CAM.x=SPAWN.x+cos(a)*r;CAM.z=SPAWN
     catch(e){m.textContent='Impossible de joindre le serveur'}b.disabled=false}};
   document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go()})();
 // ---------- version du jeu + mise à jour obligatoire ----------
-const GAME_VER='1.1.43',GAME_DATE='07/12/2026';
+const GAME_VER='1.1.44',GAME_DATE='07/12/2026';
 (function(){const t=document.createElement('div');t.id='verTag';t.textContent='Ville Folle 3D · v'+GAME_VER+' · '+GAME_DATE;t.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(2px + env(safe-area-inset-bottom));z-index:9999;font:600 10.5px system-ui,sans-serif;color:#fff;opacity:.55;text-shadow:0 1px 2px #000;pointer-events:none;white-space:nowrap';(document.body?Promise.resolve():new Promise(r=>addEventListener('DOMContentLoaded',r))).then(()=>document.body.appendChild(t))})();
 const verNum=v=>String(v||'0').split('.').map(n=>parseInt(n,10)||0);
 function verNewer(a,b){const A=verNum(a),B=verNum(b);for(let i=0;i<Math.max(A.length,B.length);i++){if((A[i]||0)>(B[i]||0))return true;if((A[i]||0)<(B[i]||0))return false}return false}

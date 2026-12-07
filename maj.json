@@ -64,6 +64,14 @@
   },
   "updates": [
     {
+      "t": "2026-12-07T22:30:00+01:00",
+      "title": "✈️ Version 1.1.44 : on ne traverse plus les immeubles en vol",
+      "items": [
+        "🏢 Avions, hélicos et voitures volantes s’écrasent contre les immeubles au lieu de passer à travers",
+        "🎁 Les 3 admins ont tous les véhicules du jeu dans leur garage"
+      ]
+    },
+    {
       "t": "2026-12-07T22:00:00+01:00",
       "title": "🚗 Version 1.1.43 : crashs sans éjection, fini les amendes aux feux",
       "items": [
