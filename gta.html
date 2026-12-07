@@ -2105,11 +2105,51 @@ function freeRoom(ox,oz,hw,D,H){const R=Object.create(Room.prototype),n=[0,-1];
 function fixDoors(){setTimeout(roofLifts,0);for(const b of BLDS){const d=b.door,fx=sin(d.yaw),fz=cos(d.yaw);
     for(let k=0;k<8;k++){if(!queryNear(d.x,d.z,.35).some(it=>circHit(it,d.x,d.z,.35)))break;d.x+=fx*.5;d.z+=fz*.5}
     const q=POIS.find(p=>p.id==='door'&&p.act&&p.bld===b);if(q){q.x=d.x;q.z=d.z}}}
+
+// ================= 1.1.50 : intérieurs plus détaillés (commerces + petits bâtiments) =================
+const X13ART=[[.95,.45,.2],[.2,.55,.9],[.95,.8,.2],[.6,.25,.7],[.2,.7,.45],[.9,.3,.45]];
+function x13Base(R,col){const I=R.I,hw=R.hw,D=R.D,c=col||[.18,.18,.2];R.box(I,-hw+.01,.2,-hw+.09,D-.2,.15,.38,c);R.box(I,hw-.09,.2,hw-.01,D-.2,.15,.38,c);R.box(I,-hw+.2,D-.09,hw-.2,D-.01,.15,.38,c)}
+function x13Art(R,side,v,y,w,h,r){const I=R.I,hw=R.hw,s=side,u=s*hw;const a=s<0?u+.02:u-.08,b=s<0?u+.08:u-.02,a2=s<0?u+.08:u-.12,b2=s<0?u+.12:u-.08,c=X13ART[(r()*X13ART.length)|0],c2=X13ART[(r()*X13ART.length)|0];
+  R.box(I,a,v-w/2,b,v+w/2,y,y+h,[.12,.1,.08]);R.box(I,a2,v-w/2+.1,b2,v+w/2-.1,y+.1,y+h-.1,c);R.box(I,s<0?u+.12:u-.14,v-w/4,s<0?u+.14:u-.12,v+w/6,y+.25,y+h*.55,c2)}
+function x13Plant(R,u,v,s){const p=R.pt(u,v);s=s||1;R.F.addMesh(cylMB(.28*s,.22*s,.5*s,8),sMat(p.x,.15,p.z,1,1,1),[.5,.32,.2]);R.F.addMesh(ICO,sMat(p.x,.15+.95*s,p.z,.5*s,.75*s,.5*s),[.16,.48,.2]);R.F.addMesh(ICO,sMat(p.x+.15*s,.15+1.35*s,p.z,.32*s,.4*s,.32*s),[.22,.58,.25])}
+function x13Win(R,side,v,w){const I=R.I,hw=R.hw,u=side*hw,a=side<0?u+.02:u-.07,b=side<0?u+.07:u-.02,H=R.H;R.box(I,a,v-w/2-.12,b,v+w/2+.12,1.05,min(H-.6,3.3)+.12,[.9,.9,.92]);R.box(I,side<0?u+.07:u-.1,v-w/2,side<0?u+.1:u-.07,v+w/2,1.17,min(H-.6,3.3),[.62,.82,.98]);R.box(I,side<0?u+.1:u-.12,v-.04,side<0?u+.12:u-.1,v+.04,1.17,min(H-.6,3.3),[.9,.9,.92])}
+function x13StoreUp(R,d,kind){const I=R.I,hw=R.hw,D=R.D,H=R.H,T=hexs(d.trim),r=mulb((R.ox*3+R.oz*5)|0);
+  x13Base(R,mulc(T,.6));
+  R.flatQ(I,-1.4,.35,1.4,1.7,.162,[.12,.12,.14]);R.flatQ(I,-1.2,.5,1.2,1.55,.164,mulc(T,.8));      // tapis d'entrée
+  for(const v of[D*.5])lightPanel(R,0,v,2.4,.6,[1,.98,.92]);
+  // caméra de surveillance + écran
+  {const u=hw-.5,v=D-.6;R.box(I,u-.25,v-.2,u+.1,v+.05,H-.55,H-.3,[.9,.9,.92]);R.box(I,u-.32,v-.32,u-.18,v-.18,H-.5,H-.38,[.08,.08,.1]);R.box(I,u-.05,v-.05,u+.05,v+.05,H-.3,H-.05,[.3,.3,.32])}
+  if(!d.food&&kind!=='jewel'&&kind!=='ammu'&&kind!=='tune'){
+    // panneaux de rayon suspendus
+    for(const v0 of[4.2,7.4])for(const[u0,u1]of[[-6.4,-1.8],[1.8,6.4]]){const m=(u0+u1)/2;R.box(I,m-.04,v0+.47,m+.04,v0+.53,H-.9,H-.05,[.4,.4,.42]);R.box(I,m-1.1,v0+.42,m+1.1,v0+.58,H-1.5,H-.9,T);R.box(I,m-.95,v0+.38,m+.95,v0+.62,H-1.4,H-1,[.97,.97,.95])}
+    // frigos lumineux le long du mur gauche
+    if(kind==='conv'||kind==='pharma'||kind==='electro'){for(let v=2.6;v<D-5.8;v+=1.3){R.solid(-hw+.05,v,-hw+.95,v+1.2,.15,2.3,[.82,.84,.88],.9);R.box(I,-hw+.95,v+.06,-hw+.98,v+1.14,.3,2.15,kind==='electro'?[.12,.14,.2]:[.72,.9,1]);
+      for(let k=0;k<4;k++)R.box(I,-hw+.35,v+.12,-hw+.9,v+1.08,.42+k*.45,.7+k*.45,STOREPROD[((v*3|0)+k)%STOREPROD.length])}}
+    else{x13Art(R,-1,3,1.6,1.6,1.1,r);x13Art(R,-1,D-6,1.6,1.6,1.1,r)}
+    // présentoir et paniers près de l'entrée
+    R.solid(hw-2.2,1.6,hw-1,2.6,.15,1.3,mulc(T,.9));for(let k=0;k<3;k++)R.box(I,hw-2.15,1.65,hw-1.05,2.55,1.3+k*.12,1.38+k*.12,[.85,.15,.15]);
+    if(kind==='conv'){R.solid(hw-.9,3.2,hw-.1,4.1,.15,1.7,[.25,.27,.3]);R.box(I,hw-.95,3.35,hw-.9,3.95,1.1,1.5,[.2,.7,.95]);R.box(I,hw-.96,3.4,hw-.91,3.9,.9,1,[.08,.08,.1])} // distributeur
+  }else{x13Art(R,-1,3,1.8,1.4,1,r);x13Art(R,1,3,1.8,1.4,1,r);x13Plant(R,hw-1.2,D-1.2,1.1);x13Plant(R,-hw+1.2,D-1.2,1.1)}
+  // fenêtres côté rue (lumière)
+  x13Win(R,1,D-6.5,1.6)}
+function x13RoomUp(R,type){const I=R.I,hw=R.hw,D=R.D,H=R.H,r=mulb((R.ox*11+R.oz*7)|0);
+  x13Base(R,type==='luxe'?[.85,.75,.4]:[.2,.18,.16]);
+  for(const s of[-1,1])for(let v=4;v<D-3;v+=7)x13Win(R,s,v,2.2);
+  for(const s of[-1,1])x13Art(R,s,D-3.2,1.7,1.8,1.2,r);
+  x13Plant(R,-hw+1,D-1,1.1);x13Plant(R,hw-1,1.4,1);
+  // lampes suspendues
+  for(const v of[D*.33,D*.66]){const p=R.pt(0,v);R.box(I,-.03,v-.03,.03,v+.03,H-1.4,H,[.2,.2,.2]);R.F.addMesh(cylMB(.55,.25,.4,10),sMat(p.x,H-1.7,p.z,1,1,1),type==='luxe'?[1,.85,.35]:[.95,.95,.9])}
+  if(type==='appart'){R.solid(4.5,1,7.5,1.5,.15,2.2,[.45,.3,.2]);for(let k=0;k<4;k++)for(let i=0;i<6;i++)R.box(I,4.6+i*.47,.95,4.9+i*.47,1.05,.5+k*.5,.85+k*.5,X13ART[(i+k)%6]);
+    R.solid(-7.4,8.2,-6.9,8.7,.15,.6,[.6,.5,.4]);R.F.addMesh(cylMB(.08,.08,.8,6),sMat(R.X(-7.15,8.45),.75,R.Z(-7.15,8.45),1,1,1),[.3,.3,.3]);R.F.addMesh(cylMB(.3,.18,.35,8),sMat(R.X(-7.15,8.45),1.55,R.Z(-7.15,8.45),1,1,1),[1,.92,.7])}
+  else if(type==='bureau'){R.box(I,-4,D-.08,4,D-.02,1.2,2.6,[.97,.97,.97]);R.box(I,-4.1,D-.09,4.1,D-.07,1.1,2.7,[.6,.6,.62]);for(let k=0;k<5;k++)R.box(I,-3.5+k*1.4,D-.12,-2.8+k*1.4,D-.08,1.6+(k%2)*.4,1.75+(k%2)*.4,X13ART[k]);
+    R.solid(hw-1.2,D-2.2,hw-.5,D-1.5,.15,1.1,[.9,.9,.92]);R.F.addMesh(cylMB(.25,.25,.5,10),sMat(R.X(hw-.85,D-1.85),1.1,R.Z(hw-.85,D-1.85),1,1,1),[.55,.8,1])}
+  else if(type==='entrepot'){for(const[u,v]of[[-hw+2,D-2],[-hw+2,D-4.2],[hw-2,D-2]]){R.solid(u-1,v-.8,u+1,v+.8,.15,.3,[.6,.45,.28]);R.solid(u-.9,v-.7,u+.9,v+.7,.3,1.5,[.7,.55,.35])}R.box(I,-hw+.05,2,-hw+.1,6,.15,H-.5,[.95,.8,.1])}
+  else if(type==='luxe'){R.flatQ(I,-4,D*.3,4,D*.7,.168,[.55,.1,.15]);R.flatQ(I,-3.6,D*.3+.4,3.6,D*.7-.4,.17,[.75,.6,.25]);const p=R.pt(0,D/2);R.F.addMesh(cylMB(1.1,.5,.8,14),sMat(p.x,H-1.6,p.z,1,1,1),[1,.9,.5])}}
 function buildInteriors(){
   const mk=(type,i,o)=>{const R=freeRoom(INTZ.b+60+i*100,INTZ.z0+30,o.hw,o.D,o.H);
     shell(R,{out:[.3,.3,.32],trim:[.2,.2,.22],roof:[.25,.25,.27],inCb:o.cb,inCt:o.ct,tile:o.tile,floor:o.floor,du:1.3,dh:2.6,wins:[]});
     for(const u of[-4,4])for(let v=4;v<R.D-2;v+=6)lightPanel(R,u,v,2.4,1.2,[1,.98,.9]);
-    R.type=type;R.label=INT_LABEL[type][0];INTS[type]=R;o.fill(R);try{x11Bots(R,type,o)}catch(e){}
+    R.type=type;R.label=INT_LABEL[type][0];INTS[type]=R;o.fill(R);try{x13RoomUp(R,type)}catch(e){console.warn('x13room',e)}try{x11Bots(R,type,o)}catch(e){}
     {const v=8,p=R.pt(o.hw-.9,v);R.box(R.I,o.hw-.14,v-.95,o.hw-.02,v+.95,.15,2.55,[.66,.68,.72]);R.box(R.I,o.hw-.16,v-.03,o.hw-.01,v+.03,.15,2.55,[.3,.3,.33]);
      R.box(R.I,o.hw-.16,v-1.15,o.hw-.01,v-1.0,1.15,1.45,[.95,.78,.2]);R.box(R.I,o.hw-.17,v-.5,o.hw-.01,v+.5,2.6,2.85,[.1,.1,.12]);
      POIS.push({id:'lift',x:p.x,z:p.z,r:1.7,prompt:()=>{const b=game.inside&&game.inside.b,n=b&&b.fl||1;return'🛗 Ascenseur · '+(n>1?n+' niveaux':'rez-de-chaussée')+(b&&b.roof?' + toit':'')+' (tu es au '+flName(b&&b.fl_c||0)+')'},act:()=>openShopForce('lift'),y:1.2,l:-1})}
@@ -3109,6 +3149,7 @@ function buildStore(side,bx,bz,kind){
   const sp=R.pt(0,-.3);bannerPlane(d.sign[0],d.sign[1],d.sign[2],sp.x+R.nx*.05,H+.3,sp.z+R.nz*.05,9,2.4,R.nx,R.nz,d.sign[2]);
   const door=R.pt(0,-3),inn=R.pt(0,2.5),cash=R.pt(-2.2,D-5.6),cx=R.X(0,D/2),cz=R.Z(0,D/2);
   try{storeDecor(R,d,kind)}catch(e){}
+  try{x13StoreUp(R,d,kind)}catch(e){console.warn('x13store',e)}
   const s={kind,name:d.name,bx,bz,side,R,cashier:cl,cashPos:cash,door,inside:inn,cash:d.cash,x:cx,z:cz,pays:d.cash};
   STORES.push(s);
   if(kind==='pharma'||kind==='conv'){const a=R.pt(0,D-5.6);
@@ -9825,7 +9866,7 @@ function titleCam(dt){const a=game.t*.07,r=70;CAM.x=SPAWN.x+cos(a)*r;CAM.z=SPAWN
     catch(e){m.textContent='Impossible de joindre le serveur'}b.disabled=false}};
   document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go()})();
 // ---------- version du jeu + mise à jour obligatoire ----------
-const GAME_VER='1.1.49',GAME_DATE='07/12/2026';
+const GAME_VER='1.1.50',GAME_DATE='07/12/2026';
 (function(){const t=document.createElement('div');t.id='verTag';t.textContent='Ville Folle 3D · v'+GAME_VER+' · '+GAME_DATE;t.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(2px + env(safe-area-inset-bottom));z-index:9999;font:600 10.5px system-ui,sans-serif;color:#fff;opacity:.55;text-shadow:0 1px 2px #000;pointer-events:none;white-space:nowrap';(document.body?Promise.resolve():new Promise(r=>addEventListener('DOMContentLoaded',r))).then(()=>document.body.appendChild(t))})();
 const verNum=v=>String(v||'0').split('.').map(n=>parseInt(n,10)||0);
 function verNewer(a,b){const A=verNum(a),B=verNum(b);for(let i=0;i<Math.max(A.length,B.length);i++){if((A[i]||0)>(B[i]||0))return true;if((A[i]||0)<(B[i]||0))return false}return false}
