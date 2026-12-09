@@ -116,6 +116,17 @@
   },
   "updates": [
     {
+      "t": "2026-12-09T18:00:00+01:00",
+      "title": "🕶️ Version 1.1.55 : nouveaux styles de persos et 5 nouvelles voitures",
+      "items": [
+        "🕶️ Nouveaux accessoires : lunettes de soleil, chaîne en or et dreadlocks",
+        "👕 6 nouveaux skins gratuits au magasin de vêtements : Blouson universitaire, Style street, Maillot vert & dreads, Costume & lunettes noires, Robe de soirée rouge, Look d'été",
+        "🚶 Les passants sont plus variés : certains portent des lunettes de soleil, des chaînes ou des dreads",
+        "🚗 5 nouvelles voitures chez le concessionnaire : Berline de prestige (220 000 $, calandre chromée), Cabriolet (85 000 $, sans toit), GT Aileron (135 000 $, gros aileron), SUV de luxe (95 000 $) et Pick-up Titan (65 000 $, rampe de phares)",
+        "🛣️ Tu croises aussi ces nouvelles voitures dans la circulation"
+      ]
+    },
+    {
       "t": "2026-12-09T15:00:00+01:00",
       "title": "🌅 Version 1.1.54 : graphismes « coucher de soleil » et belvédère du Mont Folle",
       "items": [
