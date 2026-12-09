@@ -1,5 +1,5 @@
 {
-  "next": "Bientôt : encore plus de quartiers et de missions à Folleville",
+  "next": "Bientôt : encore plus de détails dans la ville (palmiers, enseignes, circulation)",
   "status": {
     "6": {
       "s": "fait",
@@ -115,6 +115,18 @@
     }
   },
   "updates": [
+    {
+      "t": "2026-12-09T15:00:00+01:00",
+      "title": "🌅 Version 1.1.54 : graphismes « coucher de soleil » et belvédère du Mont Folle",
+      "items": [
+        "🌅 Nouveau coucher de soleil : le ciel passe de l'orange au rose puis au violet, le soleil descend bien bas et la ville reste nette (avant, tout était caché dans une brume orange)",
+        "🌇 L'heure dorée dure plus longtemps, avant que les lumières de la nuit s'allument",
+        "🏙️ La nuit, on voit beaucoup plus loin : les fenêtres allumées de toute la ville brillent au loin",
+        "🌴 Belvédère du Mont Folle : une terrasse avec rambarde, bancs, palmiers, longue-vue, une voiture garée et un grand panneau « Bienvenue à Ville Folle ». La meilleure vue sur la ville !",
+        "🌅 Au belvédère, appuie sur F pour admirer le coucher de soleil derrière les gratte-ciel",
+        "🚁 Un hélicoptère tourne au-dessus du centre-ville, avec ses lumières qui clignotent"
+      ]
+    },
     {
       "t": "2026-12-09T03:00:00+01:00",
       "title": "👽 Version 1.1.53 : aliens, train militaire, JO, aéroport public et Folleville plus grande",
