@@ -116,6 +116,17 @@
   },
   "updates": [
     {
+      "t": "2026-12-09T20:00:00+01:00",
+      "title": "✨ Version 1.1.56 : persos et voitures plus réalistes",
+      "items": [
+        "🧍 Les persos ont des proportions plus réalistes : têtes plus petites, comme de vrais adultes",
+        "💇 Les dreads sont maintenant de vraies mèches arrondies",
+        "🛞 Toutes les voitures ont des jantes à 5 branches",
+        "💡 Nouveaux phares : boîtier noir, verre et deux ampoules",
+        "🏎️ L’aileron de la GT est plus fin et plus bas, il ne flotte plus"
+      ]
+    },
+    {
       "t": "2026-12-09T18:00:00+01:00",
       "title": "🕶️ Version 1.1.55 : nouveaux styles de persos et 5 nouvelles voitures",
       "items": [
