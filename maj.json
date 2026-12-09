@@ -1,5 +1,5 @@
 {
-  "next": "Bientôt : encore plus de choses à faire sur la Lune",
+  "next": "Bientôt : encore plus de quartiers et de missions à Folleville",
   "status": {
     "6": {
       "s": "fait",
@@ -96,9 +96,43 @@
     "30": {
       "s": "fait",
       "n": "Chasse-neige qui enlève le verglas, payé pour déneiger (v1.1.52)"
+    },
+    "31": {
+      "s": "fait",
+      "n": "Nouveau quartier sud à Folleville (v1.1.53)"
+    },
+    "32": {
+      "s": "refuse",
+      "n": "Déjà dans le jeu : l’hélicoptère existe (concessionnaire)"
+    },
+    "33": {
+      "s": "refuse",
+      "n": "Déjà dans le jeu : le tank militaire existe"
+    },
+    "34": {
+      "s": "fait",
+      "n": "Snowboard au magasin de ski de la station (v1.1.53)"
     }
   },
   "updates": [
+    {
+      "t": "2026-12-09T03:00:00+01:00",
+      "title": "👽 Version 1.1.53 : aliens, train militaire, JO, aéroport public et Folleville plus grande",
+      "items": [
+        "👽 Aliens (défauts 76, 77, 80, 81) : du 10 au 14 décembre, des soucoupes déposent des aliens dangereux en ville. Élimine-en 40 : skin alien, peinture verte pour tes voitures et laser alien !",
+        "👑 Royaume alien sur la Lune : bats le roi des extraterrestres pour gagner la soucoupe volante, le méga-laser et un téléporteur (téléphone → Aliens)",
+        "🪖 Train militaire (défaut 82) : un train blindé passe sur le viaduc avec 100 000 $. Fais-le dérailler avec des explosifs, élimine les soldats et prends le butin",
+        "🏅 JO Folles (défaut 79) : en janvier, sprint 60 m et saut en longueur au stade. Médailles d'or, d'argent et de bronze !",
+        "✈️ Aéroport public (défauts 74, 78) : l'aéroport international a maintenant un terminal où entrer et des vols vers toutes les îles et le marché noir",
+        "🚓 Police de Folleville (défaut 84) : un poste de police, et les flics te poursuivent maintenant dans Folleville",
+        "🗺️ Carte à jour (défaut 83) : aéroport, marché noir, NASA, police, train et aliens sont sur la carte",
+        "🎢 Parc d'attractions (défaut 72) : nouvelles attractions ! Chute libre de 40 m, bateau pirate, autos tamponneuses que tu conduis, et une fontaine",
+        "🏝️ Villa de l'île privée (défaut 73) : lustre en cristal, piano à queue, mur des trophées, cheminée et coffre-fort",
+        "🎿 Magasin de ski (défaut 73, idée de lars) : snowboard, skis dorés et combinaison de ski à la station Folle-Neige",
+        "🏢 Intérieurs (défaut 75) : l'aéroport, les gares et le chalet ont leur vrai intérieur. Et dans les immeubles, chaque étage est différent",
+        "🏙️ Folleville plus grande (idée de lars) : un nouveau quartier au sud avec la rue du Sud, des immeubles et la place de Folleville"
+      ]
+    },
     {
       "t": "2026-12-08T03:00:00+01:00",
       "title": "❄️ Version 1.1.52 : hiver, marché noir, bijouterie et NASA améliorée (idées des joueurs)",
@@ -886,6 +920,58 @@
     "71": {
       "s": "fait",
       "n": "Braquage plus dur : 2 complices, 60 s, 4 étoiles et des gardes armés"
+    },
+    "72": {
+      "s": "fait",
+      "n": "Parc : chute libre, bateau pirate, autos tamponneuses, fontaine (v1.1.53)"
+    },
+    "73": {
+      "s": "fait",
+      "n": "Villa améliorée (piano, lustre, trophées, cheminée) + magasin de ski (v1.1.53)"
+    },
+    "74": {
+      "s": "fait",
+      "n": "Aéroport public avec terminal et vols (v1.1.53)"
+    },
+    "75": {
+      "s": "fait",
+      "n": "Vrais intérieurs aéroport/gare/chalet, étages différents dans les immeubles (v1.1.53)"
+    },
+    "76": {
+      "s": "fait",
+      "n": "Aliens dangereux qui attaquent (v1.1.53)"
+    },
+    "77": {
+      "s": "fait",
+      "n": "Soucoupe volante en tuant le roi des aliens (v1.1.53)"
+    },
+    "78": {
+      "s": "fait",
+      "n": "Vols vers toutes les îles et le marché noir (v1.1.53)"
+    },
+    "79": {
+      "s": "fait",
+      "n": "JO en janvier : sprint et saut en longueur (v1.1.53)"
+    },
+    "80": {
+      "s": "fait",
+      "n": "Royaume alien sur la Lune + invasion du 10 au 14 décembre avec récompenses (v1.1.53)"
+    },
+    "81": {
+      "s": "fait",
+      "n": "Laser alien, méga-laser du roi et téléporteur (v1.1.53)"
+    },
+    "82": {
+      "s": "fait",
+      "n": "Train militaire à 100 000 $ à faire dérailler (v1.1.53)"
+    },
+    "83": {
+      "s": "fait",
+      "n": "Carte mise à jour (v1.1.53)"
+    },
+    "84": {
+      "s": "fait",
+      "n": "Poste de police et flics à Folleville (v1.1.53)"
     }
   }
 }
