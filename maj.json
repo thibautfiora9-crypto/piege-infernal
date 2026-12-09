@@ -116,6 +116,14 @@
   },
   "updates": [
     {
+      "t": "2026-12-09T21:00:00+01:00",
+      "title": "⚖️ Version 1.1.57 : PvP plus juste contre le staff",
+      "items": [
+        "⚖️ Quand un admin ou un semi-admin (BIGBOSS, samsam, prepus) se fait éliminer en PvP, il perd au maximum 5 000 $ par mort",
+        "💰 Celui qui l’élimine gagne donc au maximum 5 000 $ par mort"
+      ]
+    },
+    {
       "t": "2026-12-09T20:00:00+01:00",
       "title": "✨ Version 1.1.56 : persos et voitures plus réalistes",
       "items": [
