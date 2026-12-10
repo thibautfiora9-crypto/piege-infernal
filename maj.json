@@ -116,6 +116,15 @@
   },
   "updates": [
     {
+      "t": "2026-12-10T14:00:00+01:00",
+      "title": "🧍 Version 1.1.59 : un perso réaliste en 3D",
+      "items": [
+        "🧍 Nouveau skin gratuit au magasin de vêtements : « Perso réaliste (blouson bleu) », un vrai modèle 3D détaillé (visage, blouson, jean, baskets)",
+        "🏃 Il marche, court, saute, vise, salue et s’assoit avec les animations du jeu",
+        "🙌 Modèle 3D créé par BIGBOSS avec Meshy"
+      ]
+    },
+    {
       "t": "2026-12-10T12:00:00+01:00",
       "title": "🏎️ Version 1.1.58 : la Sportive en vrai modèle 3D",
       "items": [
