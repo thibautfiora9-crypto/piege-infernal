@@ -1613,8 +1613,8 @@ function buildGarage(bx,bz,X0,Z0,X1,Z1){
   const sv=D-t-.05;R.wallQ(I,-hw+t,sv,hw-t,sv,.15,1.2,[.1,.3,.7],[.16,.4,.85]);R.wallQ(I,-hw+t+.04,t,-hw+t+.04,D-t,.15,1.2,[.1,.3,.7],[.16,.4,.85]);R.wallQ(I,hw-t-.04,t,hw-t-.04,D-t,.15,1.2,[.1,.3,.7],[.16,.4,.85]);
   bannerPlane('AUTO FOLLE','#0f3a8a','#ffffff',R.X(0,D-t-.12),3.6,R.Z(0,D-t-.12),15,3.4,R.nx,R.nz,'#ffd60a');
   // 9 plateaux tournants + voitures d'exposition
-  const order=['moto','motoS','mini','suv','muscle','sport','limo','super','sedan'];let k=0;
-  for(let row=0;row<3;row++)for(let col=0;col<3;col++){const type=order[k++],u=-14+col*14,v=10+row*9.2,x=R.X(u,v),z=R.Z(u,v),s=VT[type];
+  const order=['motoS',null,'suv',null,'sport',null,'neon',null,'samsam'];let k=0;
+  for(let row=0;row<3;row++)for(let col=0;col<3;col++){const type=order[k++];if(!type)continue;const u=-14+col*14,v=10+row*9.2,x=R.X(u,v),z=R.Z(u,v),s=VT[type];
     I.addMesh(cylMB(3.7,3.7,.2,24),sMat(x,.15,z,1,1,1),[.18,.2,.26]);I.addMesh(cylMB(3.35,3.35,.1,24),sMat(x,.35,z,1,1,1),[.9,.92,.98]);
     addCirc(x,z,3.0,1.9);DISPLAY.push({x,z,type,col:s.cols[0],off:rnd(0,6)});
     R.box(I,u-.06,v-4.4,u+.06,v-4.3,.15,.6,[.2,.2,.26],1);const p=R.pt(u,v-4.3);bannerPlane(s.name+'\n'+s.price.toLocaleString('fr-FR')+' $','#10286a','#ffd60a',p.x,1.2,p.z,2.8,1.25,R.nx,R.nz,'#ffffff');
@@ -3667,7 +3667,10 @@ const VT={
   yacht:{L:24,W:6.6,vmax:34,acc:7.5,brake:7,steer:.4,wb:13,boat:1,price:750000,cols:['#f8f9fa','#111827','#1d3fbf'],name:'Yacht'}
 };
 const HYPER={agent:{w:[.08,.08,.1],s:[.75,.6,.2]},hkoen:{w:[.1,.1,.12],s:[1,.42,0]},hbug:{w:[.1,.1,.12],s:[.1,.2,.6]},hlam:{w:[.05,.05,.05],s:[.55,.8,.1]},hfer:{w:[.6,.05,.05],s:[.95,.8,.1]}};
-const SHOPCARS=['moto','mini','sedan','pickup','titan','suv','suvlux','van','muscle','sport','cabrio','gt','lux','motoS','limo','super','hfer','hlam','hkoen','hbug','neon','agent','samsam','rocket','tank','helip','jet','pjet','boat','yacht','sub','plow','ufo'];
+const SHOPCARS=['suv','sport','motoS','neon','samsam','tank','helip','jet','pjet','boat','yacht','sub','plow','ufo'];
+// voitures dessinées par Claude enlevées (demande de BIGBOSS) : remplacées par ses modèles
+const CARMAP={sedan:'suv',taxi:'suv',van:'suv',bus:'suv',pickup:'suv',titan:'suv',suvlux:'suv',lux:'suv',limo:'suv',mini:'sport',muscle:'sport',cabrio:'sport',gt:'sport',agent:'sport',super:'neon',hfer:'neon',hlam:'neon',hkoen:'neon',hbug:'neon',rocket:'neon',moto:'motoS'};
+function garMig(){const G=P.garage;for(const t in CARMAP)if(G[t]){const n=CARMAP[t];if(!G[n]){G[n]=G[t];delete G[n].hp}delete G[t]}}
 const paintMats={};function paintMat(hex,fin){const k=hex+(fin||'');if(!paintMats[k]){const t=hexc(parseInt(hex.slice(1),16));paintMats[k]=fin==='mat'?mkMat({tint:t,spec:.08,shin:8,refl:.03}):fin==='chrome'?mkMat({tint:t.map(v=>min(1,v*.75+.25)),spec:2.2,shin:160,refl:.85}):mkMat({tint:t,spec:.95,shin:90,refl:.32})}return paintMats[k]}
 const wreckMat=mkMat({tint:[.1,.1,.1],spec:.02}),detailMat=mkMat({spec:.45,shin:60,refl:.22}),detailNC=mkMat({spec:.45,shin:60,refl:.22,cull:false});
 const copRedMat=mkMat({lit:false,tint:[1,.1,.1],fog:true}),copBlueMat=mkMat({lit:false,tint:[.1,.3,1],fog:true});
@@ -3681,7 +3684,7 @@ function loadModel(type,url){fetch(url).then(r=>r.ok?r.arrayBuffer():null).then(
   MODELS[type]={paint:new GMesh(Pm),detail:new GMesh(D),two:true}}).catch(()=>{})}
 // voiture texturée (modèle Meshy tel quel) : active seulement quand la texture est prête
 function loadTexCar(type,f){fetch('modeles/'+f+'.bin').then(r=>r.ok?r.arrayBuffer():null).then(b=>{const m=b&&vfbMesh(b,1);if(!m)return;const im=new Image();im.onload=()=>{try{MODELS[type]={tex:m,mat:mkMat({tex:mkTex(im),cull:false,spec:.7,shin:70,refl:.2,nosnow:1}),two:true};stTex=null}catch(e){}};im.src='modeles/'+f+'.jpg'}).catch(()=>{})}
-loadTexCar('sport','muscle_bb');loadModel('motoS','modeles/motosport.bin');loadModel('neon','modeles/hypercar.bin');loadModel('jet','modeles/avionchasse.bin');
+loadTexCar('sport','muscle_bb');loadTexCar('suv','suv_bb');loadTexCar('cop','suv_bb');loadModel('motoS','modeles/motosport.bin');loadModel('neon','modeles/hypercar.bin');loadModel('jet','modeles/avionchasse.bin');
 // anneau « rectangle arrondi » (x,y) ; k pas par coin
 function rrRing(hw,yb,yt,rc,rcb,k){k=k||3;const pts=[],hh=(yt-yb)/2;rc=Math.max(.005,Math.min(rc,hw*.95,hh*.95));rcb=Math.max(.005,Math.min(rcb===undefined?rc*.5:rcb,hw*.95,hh*.95));
   const C=[[hw-rcb,yb+rcb,rcb,-PI/2],[hw-rc,yt-rc,rc,0],[-hw+rc,yt-rc,rc,PI/2],[-hw+rcb,yb+rcb,rcb,PI]];
@@ -3993,6 +3996,7 @@ const HOT_UNTIL=new Map();
 function flagPlate(c){return; // relevé de plaque désactivé
   if(!c||!c.plate||c.s.air)return;HOT_UNTIL.set(c.plate,Date.now()+86400000);if(HOT.has(c.plate))return;HOT.add(c.plate);if(c===P.car)say('🚨 La police a relevé ta plaque '+c.plate+' !',3.2)}
 function mkCar(type,x,z,yaw,mode,col){
+  if(CARMAP[type]){type=CARMAP[type];col=null}
   const s=VT[type],c={id:++carIdN,type,s,x,y:groundH(x,z),z,yaw,vx:0,vz:0,yawRate:0,hp:1000,mode,col:col||pick(s.cols),roll:0,pitch:0,steerV:0,
     ai:null,burn:0,dead:0,hitT:0,stuck:0,rev:0,deployed:false,hornT:0,life:0,wasPlayer:false,smokeT:0,cop:type==='cop',vf:0,lastHit:0,drvPed:true};
   c.mat=paintMat(c.col);c.plate=genPlate();if(type==='neon'&&!c.neon)c.neon='#00e5ff';if(mode==='ai'||mode==='cop')c.hasDriver=true;cars.push(c);return c}
@@ -4006,7 +4010,7 @@ function doorMesh(){if(DOORMESH)return DOORMESH;const B=new MB(),wh=[1,1,1],gl=[
   return DOORMESH=new GMesh(B)}
 function drawCar(c){
   if(!farOK(c.x,c.y+1,c.z,4,c.type==='jet'||c.type==='pjet'||c.type==='plane'?600:330*LOD)||!visSphere(c.x,c.y+1,c.z,4))return;
-  const g=(MODELS[c.type]&&(c.x-CAM.x)*(c.x-CAM.x)+(c.z-CAM.z)*(c.z-CAM.z)<(c.s.air?90000:8100))?MODELS[c.type]:carGeo(c.type);{const t=c.crashT0!==undefined?game.t-c.crashT0:9;if(t<1.2){const e=Math.exp(-t*4.5),w=sin(t*16)*e;mtrs(_M,c.x,c.y+abs(w)*.22*c.crashA,c.z,c.yaw,c.pitch+w*c.crashA*c.crashS,c.roll+w*c.crashA*.5*c.crashR)}else mtrs(_M,c.x,c.y,c.z,c.yaw,c.pitch,c.roll)}
+  const g=(MODELS[c.type]&&(MODELS[c.type].tex||(c.x-CAM.x)*(c.x-CAM.x)+(c.z-CAM.z)*(c.z-CAM.z)<(c.s.air?90000:8100)))?MODELS[c.type]:carGeo(c.type);{const t=c.crashT0!==undefined?game.t-c.crashT0:9;if(t<1.2){const e=Math.exp(-t*4.5),w=sin(t*16)*e;mtrs(_M,c.x,c.y+abs(w)*.22*c.crashA,c.z,c.yaw,c.pitch+w*c.crashA*c.crashS,c.roll+w*c.crashA*.5*c.crashR)}else mtrs(_M,c.x,c.y,c.z,c.yaw,c.pitch,c.roll)}
   {const pm=c.mode==='wreck'?wreckMat:MODELS[c.type]&&MODELS[c.type].tex?paintMat('#2b2d31'):c.mat;if(g.tex)drawMesh(g.tex,c.mode==='wreck'?wreckMat:g.mat,_M);else if(g.two){drawMesh(g.paint,pm.nc||(pm.nc=Object.assign({},pm,{cull:false})),_M);drawMesh(g.detail,detailNC,_M)}else{drawMesh(g.paint,pm,_M);drawMesh(g.detail,detailMat,_M)}}
   if(c.doorA>.02&&!c.s.bike&&!c.s.air){const hz=c.s.L*.14,hx=c.s.W/2;const wx=_M[0]*hx+_M[8]*hz+_M[12],wy=_M[1]*hx+_M[9]*hz+_M[13]+.0,wz=_M[2]*hx+_M[10]*hz+_M[14];mtrs(_L,wx,wy,wz,c.yaw-c.doorA,c.pitch,c.roll);drawMesh(doorMesh(),c.mat,_L)}
   if(c.s.bike&&(c.mode==='player'||c.mode==='ai'||c.mode==='cop'))drawMesh(riderMesh(c.type),detailMat,_M);
@@ -4023,11 +4027,11 @@ function drawCar(c){
       if(on>.5&&Math.random()<.5)fxFire(wx-sin(c.yaw)*.4,wy,wz-cos(c.yaw)*.4,.35)}}
   if(c.type==='plane'&&c.mode!=='wreck'){const sp=(c.mode==='player'?(c.th||0):0),ang=gtime.t*(sp>.05?90:2)%TAU,lx=0,ly=1.25,lz=3.12;
     const wx=_M[0]*lx+_M[4]*ly+_M[8]*lz+_M[12],wy=_M[1]*lx+_M[5]*ly+_M[9]*lz+_M[13],wz=_M[2]*lx+_M[6]*ly+_M[10]*lz+_M[14];mtrs(_L,wx,wy,wz,c.yaw,c.pitch,c.roll+ang);drawMesh(PROPMESH,detailMat,_L)}
-  if(c.cop&&c.mode!=='wreck'&&c.mode!=='parked'){const f=floor(gtime.t*7)%2;
-    for(const sx of[-1,1]){const on=(sx>0)===(f===0),lx=sx*.45,ly=1.43,lz=-.1;
+  if(c.cop&&c.mode!=='wreck'&&(c.mode!=='parked'||g.tex)){const f=floor(gtime.t*7)%2;
+    for(const sx of[-1,1]){const on=c.mode!=='parked'&&(sx>0)===(f===0),lx=sx*.45,ly=g.tex?1.74:1.43,lz=-.1;
       const wx=_M[0]*lx+_M[4]*ly+_M[8]*lz+_M[12],wy=_M[1]*lx+_M[5]*ly+_M[9]*lz+_M[13],wz=_M[2]*lx+_M[6]*ly+_M[10]*lz+_M[14];
       mtrs(_L,wx,wy,wz,c.yaw,c.pitch,c.roll);const mt=sx>0?copRedMat:copBlueMat;
-      mt.tint=on?(sx>0?[1,.15,.12]:[.15,.35,1]):(sx>0?[.22,.03,.03]:[.03,.06,.22]);drawMesh(LBMESH,mt,_L);
+      mt.tint=on?(sx>0?[1,.15,.12]:[.15,.35,1]):(sx>0?[.22,.03,.03]:[.03,.06,.22]);drawMesh(LBMESH,mt,_L);mt.tint=sx>0?[1,.15,.12]:[.15,.35,1];
       if(on)bGlow.bill(wx,wy+.2,wz,sx>0?4.6:4.6,sx>0?[1,.2,.15,.55]:[.2,.4,1,.55])}}
   // ombre
   if(c.s.air){const gh=groundH(c.x,c.z),al=max(0,c.y-gh);bShadow.flat(c.x,gh+.06,c.z,(c.s.span||8)*.5,c.s.L*.5,c.yaw,[0,0,0,clamp(.45-al*.01,.1,.45)])}
@@ -4759,27 +4763,27 @@ function jobStart(k){if(game.job)return;if(game.mission){say('Termine d’abord 
   else if(k==='ransom'){const sp=farSpot(250,700),p=mkPed('gang',sp.x,sp.z);p.ransom=1;p.keep=true;p.hp=120;p.home=[sp.x,sp.z];p.look=mkLook({shirt:hexc(0xf2f2f2),jacket:hexc(0x1a1a22),tie:hexc(0x8a1010),pants:hexc(0x1a1a22),tophat:hexc(0x111111),hair:hexc(0x555555)});const gs=[];
     for(let i=0;i<3;i++){const g=mkPed('gang',sp.x+rnd(-4,4),sp.z+rnd(-4,4));g.keep=true;g.hot=true;g.hp=90;g.home=[g.x,g.z];g.look=mkLook({shirt:hexc(0x16181d),pants:hexc(0x16181d),cap:hexc(0x111111)});gs.push(g)}
     game.job={k,title:'💼 Rançon : '+nm,info:'Enlève ce patron mafieux (point jaune), ramène-le à ta planque et tiens bon pendant la négociation.',p,gs,val:rint(25,40)*1000,stage:'hunt'};game.wp={x:sp.x,z:sp.z}}
-  else{const sp=farSpot(200,600,['indus','port','gang']);game.job={k,title:'🚐 Contrebande',info:'Prends une camionnette (Van) et va charger la cargaison (point jaune).',pick:sp,val:rint(40,80)*100,stage:'pick'};game.wp={x:sp.x,z:sp.z}}
+  else{const sp=farSpot(200,600,['indus','port','gang']);game.job={k,title:'🚐 Contrebande',info:'Prends un SUV et va charger la cargaison (point jaune).',pick:sp,val:rint(40,80)*100,stage:'pick'};game.wp={x:sp.x,z:sp.z}}
   ROUTE.wk='';sfx('pick');bigMsg(game.job.title,'<small>'+game.job.info+'</small>',4,'#ffd84a')}
 function jobEnd(msg,good){const J=game.job;if(!J)return;if(J.p&&!J.done){J.p.gone=true}if(J.gs)for(const g of J.gs)if(g.state!=='dead'&&!good)g.gone=true;game.job=null;game.wp=null;if(msg)say(msg,3)}
 function jobCaptureTarget(){const J=game.job;if(!J||!J.p||J.stage!=='hunt'||P.dead)return null;const p=J.p;if(!p.surr||p.state==='dead'||hyp(p.x-P.x,p.z-P.z)>2.8)return null;return p}
 function jobCapture(p){const J=game.job;p.carried=1;p.surr=0;J.stage='deliver';sfx('door');
-  if(J.k==='bounty'){J.dest={x:POLS.x,z:POLS.z};J.info='Livre-le au commissariat (point bleu). Bonus +50 % en camionnette !';}
+  if(J.k==='bounty'){J.dest={x:POLS.x,z:POLS.z};J.info='Livre-le au commissariat (point bleu). Bonus +50 % en SUV !';}
   else{let best=null,bd=1e9;for(const h of HIDE){const d=hyp(h.x-P.x,h.z-P.z);if(d<bd&&d>60){bd=d;best=h}}if(!best)best={x:P.x+200,z:P.z};J.dest={x:best.x,z:best.z};J.info='Ramène-le à la planque (point bleu) puis tiens 45 s pendant la négociation.'}
   game.wp=J.dest;ROUTE.wk='';say('🔗 Embarqué ! '+J.info,3.5)}
 function jobsUpdate(dt){const J=game.job;if(!J)return;if(P.dead&&J.k!=='bounty'){jobEnd('💀 Contrat raté');return}
   if(J.p&&J.p.state==='dead'&&!J.done){if(J.k==='bounty'&&J.stage==='hunt'){const v=Math.round(J.val/2);J.done=1;game.money+=v;sfx('cash');bigMsg('🎯 Prime (mort)','<small>+'+v.toLocaleString('fr-FR')+' $ · vivant, ça aurait payé le double</small>',3,'#ffd84a');jobEnd()}else{J.done=1;jobEnd('💀 L’otage est mort : pas de rançon')}return}
   if(J.p&&J.stage==='hunt'&&!J.p.surr)game.wp={x:J.p.x,z:J.p.z};
   if(J.k==='smug'){
-    if(J.stage==='pick'&&P.car&&P.car.type==='van'&&hyp(P.car.x-J.pick.x,P.car.z-J.pick.z)<10){J.stage='deliver';J.van=P.car;J.dest=farSpot(450,1100);game.wp=J.dest;ROUTE.wk='';J.info='Livre la cargaison au receleur (point bleu). Si la camionnette est détruite, tout est perdu !';sfx('door');
+    if(J.stage==='pick'&&P.car&&P.car.type==='suv'&&hyp(P.car.x-J.pick.x,P.car.z-J.pick.z)<10){J.stage='deliver';J.van=P.car;J.dest=farSpot(450,1100);game.wp=J.dest;ROUTE.wk='';J.info='Livre la cargaison au receleur (point bleu). Si la camionnette est détruite, tout est perdu !';sfx('door');
       if(Math.random()<.4){setWanted(2);game.lastSeen={x:P.x,z:P.z};say('🚨 Un indic a balancé la livraison ! La police arrive',3)}else say('📦 Cargaison chargée ! '+J.info,3.5)}
-    else if(J.stage==='pick'&&P.car&&P.car.type!=='van'&&hyp(P.car.x-J.pick.x,P.car.z-J.pick.z)<10&&!J.vanTip){J.vanTip=1;say('🚐 Il faut une camionnette (Van) pour charger la cargaison',2.5)}
-    if(J.stage==='deliver'){if(J.van&&(J.van.hp<=0||J.van.mode==='wreck')){jobEnd('💥 La camionnette est détruite : cargaison perdue');return}
+    else if(J.stage==='pick'&&P.car&&P.car.type!=='suv'&&hyp(P.car.x-J.pick.x,P.car.z-J.pick.z)<10&&!J.vanTip){J.vanTip=1;say('🚙 Il faut un SUV pour charger la cargaison',2.5)}
+    if(J.stage==='deliver'){if(J.van&&(J.van.hp<=0||J.van.mode==='wreck')){jobEnd('💥 Le SUV est détruit : cargaison perdue');return}
       if(P.car===J.van&&hyp(P.car.x-J.dest.x,P.car.z-J.dest.z)<10&&hyp(P.car.vx,P.car.vz)<4){game.money+=J.val;sfx('cash');bigMsg('🚐 Livraison réussie','<small>+'+J.val.toLocaleString('fr-FR')+' $ · le receleur est satisfait</small>',3,'#8f5');jobEnd(null,true)}}
     return}
   if(J.stage==='deliver'){const d=hyp(P.x-J.dest.x,P.z-J.dest.z);
     if(d<14&&(!P.car||hyp(P.car.vx,P.car.vz)<4)){
-      if(J.k==='bounty'){const v=Math.round(J.val*(P.car&&P.car.type==='van'?1.5:1));J.done=1;game.money+=v;sfx('cash');bigMsg('🎯 Prime encaissée','<small>+'+v.toLocaleString('fr-FR')+' $'+(v>J.val?' (bonus camionnette)':'')+'</small>',3,'#ffd84a');jobEnd(null,true)}
+      if(J.k==='bounty'){const v=Math.round(J.val*(P.car&&P.car.type==='suv'?1.5:1));J.done=1;game.money+=v;sfx('cash');bigMsg('🎯 Prime encaissée','<small>+'+v.toLocaleString('fr-FR')+' $'+(v>J.val?' (bonus SUV)':'')+'</small>',3,'#ffd84a');jobEnd(null,true)}
       else{J.stage='hold';J.t=45;J.wave=0;setWanted(2);game.lastSeen={x:P.x,z:P.z};J.info='Tiens bon pendant la négociation !';bigMsg('💼 Négociation en cours','<small>Survis 45 s : son gang et la police arrivent !</small>',3,'#ffd84a')}}}
   else if(J.stage==='hold'){J.t-=dt;if(((J.t*2)|0)!==J.lastS){J.lastS=(J.t*2)|0;if(J.t>0&&(J.t|0)%5===0&&J.t%1<.5)say('💼 Rançon dans '+Math.ceil(J.t)+' s…',1.2)}
     if((J.wave===0&&J.t<40)||(J.wave===1&&J.t<22)){J.wave++;for(let i=0;i<3;i++){const a=rnd(0,TAU),g=mkPed('gang',P.x+Math.cos(a)*35,P.z+Math.sin(a)*35);g.hot=true;g.keep=true;g.hp=90;g.look=mkLook({shirt:hexc(0x16181d),pants:hexc(0x16181d),cap:hexc(0x111111)})}say('⚠️ Les hommes du patron attaquent !',2.5)}
@@ -5267,8 +5271,8 @@ function worldPickups(){
 
 // ---------- création des voitures garées ----------
 function spawnParked(){
-  const R=mulb(777),types=[['sedan',.3],['suv',.14],['van',.08],['sport',.1],['moto',.06],['motoS',.03],['taxi',.07],['mini',.14],['pickup',.1],['muscle',.05],['limo',.03],['sedan',.03]];
-  const pickT=()=>{let r=R(),a=0;for(const t of types){a+=t[1];if(r<a)return t[0]}return'sedan'};
+  const R=mulb(777),types=[['suv',.56],['sport',.34],['motoS',.07],['neon',.03]];
+  const pickT=()=>{let r=R(),a=0;for(const t of types){a+=t[1];if(r<a)return t[0]}return'suv'};
   for(let bz=0;bz<NB;bz++)for(let bx=0;bx<NB;bx++){const X0=bx*CELL+ROAD,Z0=bz*CELL+ROAD,X1=X0+BLOCK,Z1=Z0+BLOCK,zone=zoneOf(bx,bz);if(zone==='water')continue;
     for(let side=0;side<4;side++){
       const zf=zone==='woods'||zone==='lake'?.05:zone==='park'?.3:zone==='indus'||zone==='port'||zone==='gang'?.3:zone==='beach'?.35:zone==='down'?.5:.4,n=(R()<zf*1.4?1:0)+(R()<zf*.4?1:0);
@@ -5278,7 +5282,7 @@ function spawnParked(){
         if(x<10||z<10||x>SIZE-10||z>SIZE-10)continue;
         const c=mkCar(pickT(),x,z,yaw+rnd(-.03,.03),'parked');c.sleep=true;c.hasDriver=false;c.street=true}}}}
 // ---------- circulation ----------
-function carTypeRoll(){if(Math.random()<.06)return pick(['lux','cabrio','gt','suvlux','titan']);const r=Math.random();return r<.3?'sedan':r<.43?'suv':r<.5?'van':r<.58?'taxi':r<.64?'sport':r<.69?'moto':r<.71?'motoS':r<.78?'mini':r<.86?'pickup':r<.91?'muscle':r<.95?'limo':r<.955?'super':r<.995?'bus':'sedan'}
+function carTypeRoll(){const r=Math.random();return r<.55?'suv':r<.88?'sport':r<.96?'motoS':'neon'}
 function trafficSpawn(){
   const cx=P.x,cz=P.z;
   for(let tries=0;tries<8;tries++){
@@ -8225,7 +8229,7 @@ function flavSteal(F){return src=>{
   const gx=src.x,gz=src.z,st=[];
   cs.forEach((c,i)=>{st.push(sEnter(()=>c,'Voiture '+(i+1)+'/'+cs.length+' ('+F.names[i]+') : vole-la'));st.push(sGo({x:gx,z:gz},'Ramène-la au garage (point bleu)',{r:8,c:C_B,car:()=>c,enter:m=>{onCrime(.4,P.x,P.z,false)},after:()=>{game.money+=150;sfx('cash');say('+150 $',1.4)}}))});
   startM(src,{title:F.title,reward:F.pay,stages:st,tick:(m,dt)=>{for(const c of cs)if(mDead(c)){failMission('Une voiture est détruite');return}},cleanup:()=>{for(const c of cs){c.keep=false;c.target=false}}});MK('steal')}}
-[['Trio de sportives',['sport','sport','muscle'],['sportive','sportive','muscle car'],1400],['Le client pressé',['super','limo'],['supercar','limousine'],1500],['Garage clandestin',['muscle','suv','pickup'],['muscle car','suv','pick-up'],1250],['Commande de taxis',['taxi','taxi'],['taxi','taxi'],1000],['Collection de luxe',['limo','super','sport','muscle'],['limousine','supercar','sportive','muscle car'],2200]]
+[['Trio de sportives',['sport','sport','sport'],['sportive','sportive','sportive'],1400],['Le client pressé',['neon','suv'],['hypercar néon','SUV'],1500],['Garage clandestin',['sport','suv','suv'],['sportive','SUV','SUV'],1250],['Commande de SUV',['suv','suv'],['SUV','SUV'],1000],['Collection de luxe',['suv','neon','sport','sport'],['SUV','hypercar néon','sportive','sportive'],2200]]
  .forEach((a,i)=>reg('st'+i,'V',a[0],flavSteal({title:a[0],types:a[1],names:a[2],pay:a[3],cols:['#8338ec','#fb5607','#06d6a0','#ffbe0b']})));
 // ---------- visites guidées (conduite douce) ----------
 function flavTour(F){return src=>{
@@ -10401,7 +10405,7 @@ function titleCam(dt){const a=game.t*.07,r=70;CAM.x=SPAWN.x+cos(a)*r;CAM.z=SPAWN
     catch(e){m.textContent='Impossible de joindre le serveur'}b.disabled=false}};
   document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go()})();
 // ---------- version du jeu + mise à jour obligatoire ----------
-const GAME_VER='1.1.66',GAME_DATE='10/12/2026';
+const GAME_VER='1.1.67',GAME_DATE='10/12/2026';
 (function(){const t=document.createElement('div');t.id='verTag';t.textContent='Ville Folle 3D · v'+GAME_VER+' · '+GAME_DATE;t.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(2px + env(safe-area-inset-bottom));z-index:9999;font:600 10.5px system-ui,sans-serif;color:#fff;opacity:.55;text-shadow:0 1px 2px #000;pointer-events:none;white-space:nowrap';(document.body?Promise.resolve():new Promise(r=>addEventListener('DOMContentLoaded',r))).then(()=>document.body.appendChild(t))})();
 const verNum=v=>String(v||'0').split('.').map(n=>parseInt(n,10)||0);
 function verNewer(a,b){const A=verNum(a),B=verNum(b);for(let i=0;i<Math.max(A.length,B.length);i++){if((A[i]||0)>(B[i]||0))return true;if((A[i]||0)<(B[i]||0))return false}return false}
@@ -10579,7 +10583,7 @@ function bootFinish(){
   if(ACC()){$('gen').textContent='☁️ Récupération de ta progression…';Promise.race([vfCloudPull(),new Promise(r=>setTimeout(r,8000))]).then(bootFinish2,bootFinish2)}else bootFinish2()}
 function bootFinish2(){CLOUD.booted=true;try{const o=JSON.parse(localStorage.getItem(curKey())||'null');CLOUD.bootTs=(o&&o.ts)||0}catch(e){CLOUD.bootTs=0}
   P.x=SPAWN.x;P.z=SPAWN.z;P.y=groundH(P.x,P.z);P.yaw=SPAWN.yaw;CAM.yaw=SPAWN.yaw;
-  loadGame();if(game.cv===undefined){try{const o=JSON.parse(localStorage.getItem(curKey())||'null');if(o&&o.cv!==undefined)game.cv=o.cv}catch(e){}}game.loaded=true;for(const t in P.garage)if(!P.garage[t].lost)spawnOwned(t);if(game.migMsg){const m=game.migMsg;game.migMsg=null;saveGame();const go=()=>{if(game.state!=='play'){setTimeout(go,1500);return}sfx('cash');bigMsg('💸 Remboursement','<small>Les prix du yacht et des appartements ont augmenté : on t’a repris ('+m.what+') et remboursé '+fmt$(m.ref)+'. Tu peux les racheter au nouveau prix !</small>',6,'#39d98a')};setTimeout(go,2500)}
+  loadGame();if(game.cv===undefined){try{const o=JSON.parse(localStorage.getItem(curKey())||'null');if(o&&o.cv!==undefined)game.cv=o.cv}catch(e){}}game.loaded=true;garMig();for(const t in P.garage)if(!P.garage[t].lost)spawnOwned(t);if(game.migMsg){const m=game.migMsg;game.migMsg=null;saveGame();const go=()=>{if(game.state!=='play'){setTimeout(go,1500);return}sfx('cash');bigMsg('💸 Remboursement','<small>Les prix du yacht et des appartements ont augmenté : on t’a repris ('+m.what+') et remboursé '+fmt$(m.ref)+'. Tu peux les racheter au nouveau prix !</small>',6,'#39d98a')};setTimeout(go,2500)}
   const q=new URLSearchParams(location.search);if(q.get('t'))TIME=parseFloat(q.get('t'));
   applyTime(TIME);
   P.invuln=5;

@@ -116,6 +116,17 @@
   },
   "updates": [
     {
+      "t": "2026-12-10T12:30:00+01:00",
+      "title": "🚙 Version 1.1.67 : que les voitures de BIGBOSS",
+      "items": [
+        "Toutes les voitures dessinées avant sont enlevées du jeu (berline, taxi, bus, mini, pick-up, supercars, limousine…). La Samsam 👑 reste.",
+        "Nouveau : le SUV de BIGBOSS (modèle 3D Meshy). La police roule maintenant en SUV avec gyrophares.",
+        "Dans les rues il n'y a plus que les voitures de BIGBOSS : SUV, Sportive, Moto sport et Hypercar Néon.",
+        "Si tu avais une voiture enlevée, elle est changée en une voiture de BIGBOSS (ex : supercar → Hypercar Néon, berline → SUV).",
+        "La contrebande se fait maintenant avec un SUV."
+      ]
+    },
+    {
       "t": "2026-12-10T11:30:00+01:00",
       "title": "🏎️ Version 1.1.66 : nouvelle Sportive",
       "items": [
