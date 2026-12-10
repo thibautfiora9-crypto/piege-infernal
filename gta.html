@@ -839,7 +839,7 @@ function frameUniforms(p){
   if((l=u('uSky')))gl.uniform3fv(l,ENV.sky);
   if((l=u('uGnd')))gl.uniform3fv(l,ENV.gnd);
   if((l=u('uPL')))gl.uniform4fv(l,PLIGHTS.p);if((l=u('uPLC')))gl.uniform3fv(l,PLIGHTS.c);if((l=u('uPLn')))gl.uniform1f(l,PLIGHTS.n);
-  if((l=u('uShadow')))gl.uniform1i(l,2);if((l=u('uLVP')))gl.uniformMatrix4fv(l,false,SHD.lvp);if((l=u('uShOn')))gl.uniform1f(l,SHD.on?1:0);if((l=u('uSnow')))gl.uniform1f(l,SNOWK);if((l=u('uShPx')))gl.uniform1f(l,1/SHD.size);if((l=u('uShQ')))gl.uniform1f(l,GFX.ultra?1:0);if((l=u('uDet')))gl.uniform1f(l,GFX.ultra?1:0);if((l=u('uWind')))gl.uniform1f(l,GFX.ultra?(performance.now()/1000*(1.2+(WX.kr||0)*1.5))%628+.001:0);if((l=u('uWet')))gl.uniform1f(l,GFX.ultra?clamp((WX.kr||0)*1.2,0,1):0)}
+  if((l=u('uShadow')))gl.uniform1i(l,2);if((l=u('uLVP')))gl.uniformMatrix4fv(l,false,SHD.lvp);if((l=u('uShOn')))gl.uniform1f(l,SHD.on?1:0);if((l=u('uSnow'))){gl.uniform1f(l,SNOWK);p._sn=SNOWK}if((l=u('uShPx')))gl.uniform1f(l,1/SHD.size);if((l=u('uShQ')))gl.uniform1f(l,GFX.ultra?1:0);if((l=u('uDet')))gl.uniform1f(l,GFX.ultra?1:0);if((l=u('uWind')))gl.uniform1f(l,GFX.ultra?(performance.now()/1000*(1.2+(WX.kr||0)*1.5))%628+.001:0);if((l=u('uWet')))gl.uniform1f(l,GFX.ultra?clamp((WX.kr||0)*1.2,0,1):0)}
 let frameId=0;
 function useMat(m){
   const p=getLitProg(m);
@@ -849,7 +849,7 @@ function useMat(m){
   if(m.tex){if(stTex!==m.tex){gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,m.tex);stTex=m.tex}if((l=p.L('uTex')))gl.uniform1i(l,0)}
   if(m.emi){gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,m.emi);if((l=p.L('uEmi')))gl.uniform1i(l,1);if((l=p.L('uEmiK')))gl.uniform1f(l,m.emiK);if((l=p.L('uCells')))gl.uniform2f(l,m.cells[0],m.cells[1]);if((l=p.L('uLitF')))gl.uniform1f(l,m.litF);gl.activeTexture(gl.TEXTURE0)}
   if((l=p.L('uAlpha')))gl.uniform1f(l,m.alpha);
-  if((l=p.L('uSpec')))gl.uniform1f(l,m.spec===undefined?.06:m.spec);if((l=p.L('uRefl')))gl.uniform1f(l,GFX.ultra?(m.refl||0):0);if((l=p.L('uWater')))gl.uniform1f(l,m.water?1:0);if((l=p.L('uWetK')))gl.uniform1f(l,m.wet?1:0);if((l=p.L('uShin')))gl.uniform1f(l,m.shin||14);
+  if((l=p.L('uSpec')))gl.uniform1f(l,m.spec===undefined?.06:m.spec);if((l=p.L('uRefl')))gl.uniform1f(l,GFX.ultra?(m.refl||0):0);if((l=p.L('uWater')))gl.uniform1f(l,m.water?1:0);if((l=p.L('uWetK')))gl.uniform1f(l,m.wet?1:0);if((l=p.L('uShin')))gl.uniform1f(l,m.shin||14);if(p._sn!==(m.nosnow?0:SNOWK)&&(l=p.L('uSnow'))){p._sn=m.nosnow?0:SNOWK;gl.uniform1f(l,p._sn)}
   setBlend(m.blend);setCull(m.cull);setDW(m.dw);setPoff(m.poff);
   return p}
 function drawMesh(mesh,mat,M){
@@ -1305,9 +1305,9 @@ function roadSign(x,z,col){const k=col&&col[2]>.5?'sign1':col&&col[1]>.5?'sign2'
 // ---------- bâtiments 3D de BIGBOSS (modèles texturés) ----------
 const BMOD=[],BMK={ap:{f:'appart',k:.79,w:1.9,d:1.16,hh:1.59,c:[.62,.62,.62]},to:{f:'tour',k:.98,w:1.1,d:.6,hh:1.9,c:[.8,.78,.74]}},BMG={},BMFB={};
 const NOP=new Proxy(function(){},{get:()=>NOP,apply:()=>NOP});
-function vfbMesh(buf){const dv=new DataView(buf);if(buf.byteLength<20||dv.getUint32(0,true)!==0x31424656)return null;const n=dv.getUint32(4,true);if(buf.byteLength!==20+n*39)return null;
-  const P=new Int16Array(buf.slice(20,20+n*18)),N=new Int8Array(buf.slice(20+n*18,20+n*27)),U=new Uint16Array(buf.slice(20+n*27,20+n*39)),mb=new MB(),c=[1,1,1];
-  for(let i=0;i<n*3;i++)mb.v(P[i*3]/32767,P[i*3+1]/32767,P[i*3+2]/32767,N[i*3]/127,N[i*3+1]/127,N[i*3+2]/127,c,U[i*2]/65535,U[i*2+1]/65535);return new GMesh(mb)}
+function vfbMesh(buf,S){const dv=new DataView(buf);if(buf.byteLength<20||dv.getUint32(0,true)!==0x31424656)return null;const n=dv.getUint32(4,true);if(buf.byteLength!==20+n*39)return null;
+  const P=new Int16Array(buf.slice(20,20+n*18)),N=new Int8Array(buf.slice(20+n*18,20+n*27)),U=new Uint16Array(buf.slice(20+n*27,20+n*39)),mb=new MB(),c=[1,1,1],sx=S?dv.getFloat32(8,true)/32767:1/32767,sy=S?dv.getFloat32(12,true)/32767:1/32767,sz=S?dv.getFloat32(16,true)/32767:1/32767;
+  for(let i=0;i<n*3;i++)mb.v(P[i*3]*sx,P[i*3+1]*sy,P[i*3+2]*sz,N[i*3]/127,N[i*3+1]/127,N[i*3+2]/127,c,U[i*2]/65535,U[i*2+1]/65535);return new GMesh(mb)}
 function loadBld(k){const m=BMK[k],g=BMG[k]={},get=u=>fetch(u).then(r=>r.ok?r.arrayBuffer():null).then(b=>b?vfbMesh(b):null).catch(()=>null);
   get('modeles/'+m.f+'.bin').then(x=>{if(!x)return;g.hi=x;const im=new Image();im.onload=()=>{try{g.mat=mkMat({tex:mkTex(im),cull:false,spec:.12});stTex=null}catch(e){}};im.src='modeles/'+m.f+'.jpg'})}
 function bmFB(k){if(!BMFB[k]){const mb=new MB();mb.box(-1,0,-1,1,BMK[k].k,1,BMK[k].c,{ao:.9});BMFB[k]=new GMesh(mb)}return BMFB[k]}
@@ -3679,7 +3679,9 @@ function loadModel(type,url){fetch(url).then(r=>r.ok?r.arrayBuffer():null).then(
   let o=8;const P=new Int16Array(buf,o,n*9);o+=n*18;const N=new Int8Array(buf,o,n*9);o+=n*9;const C=new Uint8Array(buf,o,n*9);o+=n*9;const F=new Uint8Array(buf,o,n);
   const Pm=new MB(),D=new MB(),c=[0,0,0];for(let t=0;t<n;t++){const M=F[t]?Pm:D;for(let k=0;k<3;k++){const i=t*9+k*3;c[0]=C[i]/255;c[1]=C[i+1]/255;c[2]=C[i+2]/255;M.v(P[i]*q,P[i+1]*q,P[i+2]*q,N[i]/127,N[i+1]/127,N[i+2]/127,c,0,0)}}
   MODELS[type]={paint:new GMesh(Pm),detail:new GMesh(D),two:true}}).catch(()=>{})}
-loadModel('sport','modeles/sportive.bin');loadModel('motoS','modeles/motosport.bin');loadModel('neon','modeles/hypercar.bin');loadModel('jet','modeles/avionchasse.bin');
+// voiture texturée (modèle Meshy tel quel) : active seulement quand la texture est prête
+function loadTexCar(type,f){fetch('modeles/'+f+'.bin').then(r=>r.ok?r.arrayBuffer():null).then(b=>{const m=b&&vfbMesh(b,1);if(!m)return;const im=new Image();im.onload=()=>{try{MODELS[type]={tex:m,mat:mkMat({tex:mkTex(im),cull:false,spec:.7,shin:70,refl:.2,nosnow:1}),two:true};stTex=null}catch(e){}};im.src='modeles/'+f+'.jpg'}).catch(()=>{})}
+loadTexCar('sport','muscle_bb');loadModel('motoS','modeles/motosport.bin');loadModel('neon','modeles/hypercar.bin');loadModel('jet','modeles/avionchasse.bin');
 // anneau « rectangle arrondi » (x,y) ; k pas par coin
 function rrRing(hw,yb,yt,rc,rcb,k){k=k||3;const pts=[],hh=(yt-yb)/2;rc=Math.max(.005,Math.min(rc,hw*.95,hh*.95));rcb=Math.max(.005,Math.min(rcb===undefined?rc*.5:rcb,hw*.95,hh*.95));
   const C=[[hw-rcb,yb+rcb,rcb,-PI/2],[hw-rc,yt-rc,rc,0],[-hw+rc,yt-rc,rc,PI/2],[-hw+rcb,yb+rcb,rcb,PI]];
@@ -4005,7 +4007,7 @@ function doorMesh(){if(DOORMESH)return DOORMESH;const B=new MB(),wh=[1,1,1],gl=[
 function drawCar(c){
   if(!farOK(c.x,c.y+1,c.z,4,c.type==='jet'||c.type==='pjet'||c.type==='plane'?600:330*LOD)||!visSphere(c.x,c.y+1,c.z,4))return;
   const g=(MODELS[c.type]&&(c.x-CAM.x)*(c.x-CAM.x)+(c.z-CAM.z)*(c.z-CAM.z)<(c.s.air?90000:8100))?MODELS[c.type]:carGeo(c.type);{const t=c.crashT0!==undefined?game.t-c.crashT0:9;if(t<1.2){const e=Math.exp(-t*4.5),w=sin(t*16)*e;mtrs(_M,c.x,c.y+abs(w)*.22*c.crashA,c.z,c.yaw,c.pitch+w*c.crashA*c.crashS,c.roll+w*c.crashA*.5*c.crashR)}else mtrs(_M,c.x,c.y,c.z,c.yaw,c.pitch,c.roll)}
-  {const pm=c.mode==='wreck'?wreckMat:c.mat;if(g.two){drawMesh(g.paint,pm.nc||(pm.nc=Object.assign({},pm,{cull:false})),_M);drawMesh(g.detail,detailNC,_M)}else{drawMesh(g.paint,pm,_M);drawMesh(g.detail,detailMat,_M)}}
+  {const pm=c.mode==='wreck'?wreckMat:MODELS[c.type]&&MODELS[c.type].tex?paintMat('#2b2d31'):c.mat;if(g.tex)drawMesh(g.tex,c.mode==='wreck'?wreckMat:g.mat,_M);else if(g.two){drawMesh(g.paint,pm.nc||(pm.nc=Object.assign({},pm,{cull:false})),_M);drawMesh(g.detail,detailNC,_M)}else{drawMesh(g.paint,pm,_M);drawMesh(g.detail,detailMat,_M)}}
   if(c.doorA>.02&&!c.s.bike&&!c.s.air){const hz=c.s.L*.14,hx=c.s.W/2;const wx=_M[0]*hx+_M[8]*hz+_M[12],wy=_M[1]*hx+_M[9]*hz+_M[13]+.0,wz=_M[2]*hx+_M[10]*hz+_M[14];mtrs(_L,wx,wy,wz,c.yaw-c.doorA,c.pitch,c.roll);drawMesh(doorMesh(),c.mat,_L)}
   if(c.s.bike&&(c.mode==='player'||c.mode==='ai'||c.mode==='cop'))drawMesh(riderMesh(c.type),detailMat,_M);
   if(c.neon&&c.mode!=='wreck'){const n=hexc(parseInt(c.neon.slice(1),16)),k=.35+ENV.night*.55,L2=c.s.L*.36,W2=c.s.W*.36,fx=sin(c.yaw),fz=cos(c.yaw);
@@ -10290,7 +10292,7 @@ function danceUpdate(t){const D=CLUB.dance;if(!D)return;const ph=floor(t*4.13);i
 function drawPlaces(){
   const t=gtime.t,G=PLACES.garage,K=PLACES.club;
   S.neonA.mat.tint=hueC(t*.11);S.neonB.mat.tint=hueC(t*.11+.5);
-  if(G&&abs(CAM.x-G.ctr[0])<90&&abs(CAM.z-G.ctr[2])<90)for(const d of DISPLAY){if(!visSphere(d.x,1.4,d.z,4.2))continue;const g=MODELS[d.type]||carGeo(d.type);mtrs(_M,d.x,.35,d.z,t*.45+d.off,0,0);{const pm=paintMat(d.col);if(g.two){drawMesh(g.paint,pm.nc||(pm.nc=Object.assign({},pm,{cull:false})),_M);drawMesh(g.detail,detailNC,_M)}else{drawMesh(g.paint,pm,_M);drawMesh(g.detail,detailMat,_M)}}}
+  if(G&&abs(CAM.x-G.ctr[0])<90&&abs(CAM.z-G.ctr[2])<90)for(const d of DISPLAY){if(!visSphere(d.x,1.4,d.z,4.2))continue;const g=MODELS[d.type]||carGeo(d.type);mtrs(_M,d.x,.35,d.z,t*.45+d.off,0,0);{const pm=paintMat(d.col);if(g.tex)drawMesh(g.tex,g.mat,_M);else if(g.two){drawMesh(g.paint,pm.nc||(pm.nc=Object.assign({},pm,{cull:false})),_M);drawMesh(g.detail,detailNC,_M)}else{drawMesh(g.paint,pm,_M);drawMesh(g.detail,detailMat,_M)}}}
   if(K&&abs(CAM.x-K.ctr[0])<80&&abs(CAM.z-K.ctr[2])<80){
     danceUpdate(t);if(CLUB.floorMesh)drawMesh(CLUB.floorMesh,CLUB.floorMat,null);
     if(!CLUB.paid&&CLUB.ropeMesh)drawMesh(CLUB.ropeMesh,S.int.mat,null);
@@ -10399,7 +10401,7 @@ function titleCam(dt){const a=game.t*.07,r=70;CAM.x=SPAWN.x+cos(a)*r;CAM.z=SPAWN
     catch(e){m.textContent='Impossible de joindre le serveur'}b.disabled=false}};
   document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go()})();
 // ---------- version du jeu + mise à jour obligatoire ----------
-const GAME_VER='1.1.65',GAME_DATE='10/12/2026';
+const GAME_VER='1.1.66',GAME_DATE='10/12/2026';
 (function(){const t=document.createElement('div');t.id='verTag';t.textContent='Ville Folle 3D · v'+GAME_VER+' · '+GAME_DATE;t.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(2px + env(safe-area-inset-bottom));z-index:9999;font:600 10.5px system-ui,sans-serif;color:#fff;opacity:.55;text-shadow:0 1px 2px #000;pointer-events:none;white-space:nowrap';(document.body?Promise.resolve():new Promise(r=>addEventListener('DOMContentLoaded',r))).then(()=>document.body.appendChild(t))})();
 const verNum=v=>String(v||'0').split('.').map(n=>parseInt(n,10)||0);
 function verNewer(a,b){const A=verNum(a),B=verNum(b);for(let i=0;i<Math.max(A.length,B.length);i++){if((A[i]||0)>(B[i]||0))return true;if((A[i]||0)<(B[i]||0))return false}return false}

@@ -116,6 +116,14 @@
   },
   "updates": [
     {
+      "t": "2026-12-10T11:30:00+01:00",
+      "title": "🏎️ Version 1.1.66 : nouvelle Sportive",
+      "items": [
+        "La Sportive a un nouveau look : la muscle car noire à bandes rouges et jantes rouges de BIGBOSS (modèle 3D Meshy).",
+        "L'ancien modèle de la Sportive est enlevé du jeu."
+      ]
+    },
+    {
       "t": "2026-12-10T20:00:00+01:00",
       "title": "🏙️ Version 1.1.65 : de vrais immeubles en 3D dans la ville",
       "items": [
