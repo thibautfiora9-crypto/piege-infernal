@@ -1023,6 +1023,7 @@ function shadowPass(){
   const p=SHD.prog;gl.useProgram(p);enableAttribs(1);gl.uniformMatrix4fv(p.L('uLVP'),false,SHD.lvp);const uM=p.L('uM');
   const R=h*1.45,dm=(m,M)=>{if(!m||!m.n)return;gl.uniformMatrix4fv(uM,false,M||IDM);gl.bindBuffer(gl.ARRAY_BUFFER,m.buf);gl.vertexAttribPointer(0,3,gl.FLOAT,false,44,0);gl.drawArrays(gl.TRIANGLES,0,m.n)};
   for(const k of['apart','glass','brick','shop','conc','gang','wareh','beach','flat','metal','wood'])for(const m of S[k].meshes)if(hyp(m.cx-cx0,m.cz-cz0)<R+m.r)dm(m);
+  for(const b of BMOD)if(hyp(b.x-cx0,b.z-cz0)<R+b.r){const g=BMG[b.k];dm(g&&g.hi&&g.mat?g.hi:bmFB(b.k),b.M)}
   for(const c of cars){if(hyp(c.x-cx0,c.z-cz0)>R)continue;const g=carGeo(c.type);mtrs(_M,c.x,c.y,c.z,c.yaw,c.pitch,c.roll);dm(g.paint,_M);dm(g.detail,_M)}
   SHD.on=true;curProg=null;stBlend=-1;stCull=-1;stDW=-1;stPoff=0}
 function shadowBind(){gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,SHD.on?SHD.tex:TEX_WHITE);gl.activeTexture(gl.TEXTURE0)}
@@ -1301,7 +1302,29 @@ function binProp(x,z){addFrag('bin',x,z,0,addCirc(x,z,.32,1))}
 function mailbox(x,z){addFrag('mail',x,z,0,addAABB(x-.3,z-.22,x+.3,z+.22,1.2))}
 function bench(x,z,alongX){const a=alongX?1.0:.3,b=alongX?.3:1.0;addFrag('bench',x,z,alongX?0:PI/2,addAABB(x-a,z-b,x+a,z+b,1))}
 function roadSign(x,z,col){const k=col&&col[2]>.5?'sign1':col&&col[1]>.5?'sign2':'sign0';addFrag(k,x,z,0,addCirc(x,z,.1,2.6))}
-function addRoofStuff(x0,z0,x1,z1,h,n){const mb=S.flat.mb((x0+x1)/2,(z0+z1)/2);
+// ---------- bâtiments 3D de BIGBOSS (modèles texturés) ----------
+const BMOD=[],BMK={ap:{f:'appart',k:.79,w:1.9,d:1.16,hh:1.59,c:[.62,.62,.62]},to:{f:'tour',k:.98,w:1.1,d:.6,hh:1.9,c:[.8,.78,.74]}},BMG={},BMFB={};
+const NOP=new Proxy(function(){},{get:()=>NOP,apply:()=>NOP});
+function vfbMesh(buf){const dv=new DataView(buf);if(buf.byteLength<20||dv.getUint32(0,true)!==0x31424656)return null;const n=dv.getUint32(4,true);if(buf.byteLength!==20+n*39)return null;
+  const P=new Int16Array(buf.slice(20,20+n*18)),N=new Int8Array(buf.slice(20+n*18,20+n*27)),U=new Uint16Array(buf.slice(20+n*27,20+n*39)),mb=new MB(),c=[1,1,1];
+  for(let i=0;i<n*3;i++)mb.v(P[i*3]/32767,P[i*3+1]/32767,P[i*3+2]/32767,N[i*3]/127,N[i*3+1]/127,N[i*3+2]/127,c,U[i*2]/65535,U[i*2+1]/65535);return new GMesh(mb)}
+function loadBld(k){const m=BMK[k],g=BMG[k]={},get=u=>fetch(u).then(r=>r.ok?r.arrayBuffer():null).then(b=>b?vfbMesh(b):null).catch(()=>null);
+  get('modeles/'+m.f+'.bin').then(x=>{if(!x)return;g.hi=x;const im=new Image();im.onload=()=>{try{g.mat=mkMat({tex:mkTex(im),cull:false,spec:.12});stTex=null}catch(e){}};im.src='modeles/'+m.f+'.jpg'})}
+function bmFB(k){if(!BMFB[k]){const mb=new MB();mb.box(-1,0,-1,1,BMK[k].k,1,BMK[k].c,{ao:.9});BMFB[k]=new GMesh(mb)}return BMFB[k]}
+const BMFBM=mkMat({});
+// remplace un bâtiment dessiné par un modèle (si les proportions collent) ; façade tournée vers n=(sin yaw, cos yaw)
+function bmodPick(x0,z0,x1,z1,y0,h,yaw,allow,lim){if(x1-x0<7||z1-z0<7||h-y0<8)return null;
+  const nx=Math.round(sin(yaw)),nz=Math.round(cos(yaw)),alongX=Math.abs(nz)>=Math.abs(nx),W=alongX?x1-x0:z1-z0,D=alongX?z1-z0:x1-x0,H=h-y0;
+  let best=null,bs=1e9;for(const k of allow){const m=BMK[k],R=m.hh*m.k,sc=Math.abs(Math.log((W/H)/(m.w/R)))+Math.abs(Math.log((D/H)/(m.d/R)));if(sc<bs){bs=sc;best=k}}
+  if(!best||bs>(lim||1.6))return null;const m=BMK[best];
+  // axe X' = (nz,0,-nx), axe Z' = n (matrice sans miroir)
+  const ax=alongX?nz||1:0,az=alongX?0:-nx,bx=alongX?0:nx,bz=alongX?(nz||1):0,sx=W/2,sy=H/m.k,sz=D/2,cx=(x0+x1)/2,cz=(z0+z1)/2;
+  const M=new Float32Array([ax*sx,0,az*sx,0, 0,sy,0,0, bx*sz,0,bz*sz,0, cx,y0,cz,1]);
+  const b={k:best,M,x:cx,z:cz,y:y0+H/2,r:hyp(W,D,H)/2+2};BMOD.push(b);if(!BMG[best])loadBld(best);return b}
+function bmodDraw(){const c=ENV.cam;for(const b of BMOD){const dx=b.x-c[0],dz=b.z-c[2],d2=dx*dx+dz*dz,F=ENV.fogF+b.r;if(d2>F*F||!visSphere(b.x,b.y,b.z,b.r))continue;
+  const g=BMG[b.k];if(g&&g.mat&&g.hi)drawMesh(g.hi,g.mat,b.M);else drawMesh(bmFB(b.k),BMFBM,b.M)}}
+let BM_SKIP=false;
+function addRoofStuff(x0,z0,x1,z1,h,n){const mb=BM_SKIP?NOP:S.flat.mb((x0+x1)/2,(z0+z1)/2);
   for(let i=0;i<n;i++){const w=wr(1.4,3.4),d=wr(1.4,3.2),x=wr(x0+1,x1-1-w),z=wr(z0+1,z1-1-d),hh=wr(.8,2.1),t=wr(0,1);if(x+w>x1||z+d>z1)continue;
     if(t<.55)mb.box(x,h,z,x+w,h+hh,z+d,mulc(COL.roof,wr(.9,1.3)),{ao:.85});
     else if(t<.8){const r=min(w,d)*.45;mb.addMesh(cylMB(1,1,1.8,8),sMat(x+w/2,h+1.2,z+d/2,r,1,r),hexc(0x8a6a4a));for(const[lx,lz]of[[.2,.2],[.8,.2],[.2,.8],[.8,.8]])mb.box(x+w*lx-.07,h,z+d*lz-.07,x+w*lx+.07,h+1.2,z+d*lz+.07,COL.pole,{ao:1})}
@@ -1339,13 +1362,14 @@ function doorDeco(FL,dx,dz,n,type){const tx=abs(n[1]),tz=abs(n[0]);
   if(lux)B(-.7,.7,3.1,3.4,.02,.06,TR)}
 const INT_LABEL={mairie:['Mairie de Ville Folle',''],cinema:['Cinéma',''],rink:['Arène de glace',''],nasa:['Centre NASA (secret)',''],villa:['Ta villa',''],egout:['Égouts de la ville',''],jetcab:['Cabine du jet privé',''],casino:['Casino Fortuna','Entrer au casino'],appart:['Appartement','Entrer dans l’immeuble'],bureau:['Bureaux','Entrer dans les bureaux'],entrepot:['Entrepôt','Entrer dans l’entrepôt'],luxe:['Penthouse de luxe','Entrer dans la tour'],maison:['Chez toi',''],pent:['Ton penthouse',''],loft:['Ton loft',''],yacht:['Cabine du yacht','']};
 function building(x0,z0,x1,z1,h,o){o=o||{};const cx=(x0+x1)/2,cz=(z0+z1)/2;addAABB(x0,z0,x1,z1,h);const bd=o.noDoor?null:buildingDoor(x0,z0,x1,z1,h,o.kind||'apart',S.flat.mb(cx,cz));
-  if(bd&&!o.gable&&h>=7&&x1-x0>=8&&z1-z0>=8){ // toit accessible : cabane d'escalier dans un coin
+  const k0=o.kind||'apart',MODL=BM_SKIP=!o.gable&&!o.noModel&&/^(apart|brick|conc|glass)$/.test(k0)&&!!bmodPick(x0,z0,x1,z1,0,h,bd?bd.door.yaw:((x1-x0)>=(z1-z0)?0:PI/2),['ap','to']);
+  if(bd&&!MODL&&!o.gable&&h>=7&&x1-x0>=8&&z1-z0>=8){ // toit accessible : cabane d'escalier dans un coin
     const FLr=S.flat.mb(cx,cz),ax=x0+.8,az=z0+.8,bx2=x0+3,bz2=z0+3;FLr.box(ax,h,az,bx2,h+2.6,bz2,[.58,.57,.55],{ao:.85});FLr.box(ax-.1,h+2.6,az-.1,bx2+.1,h+2.8,bz2+.1,[.35,.35,.37],{ao:1});
     FLr.box(bx2,h,az+.5,bx2+.06,h+2.2,bz2-.5,[.25,.22,.2],{ao:1});FLr.box(bx2+.02,h+2.25,az+.7,bx2+.08,h+2.45,bz2-.7,[.2,.75,.3],{ao:1});addAABB(ax,az,bx2,bz2,h+2.6);
     bd.roof={x0,z0,x1,z1,h,b:bd,hx:bx2+.9,hz:(az+bz2)/2,hyaw:PI/2}}
-  const kind=o.kind||'apart',tint=o.tint||[1,1,1],sh=o.shop?4.4:0,F=S[kind].mb(cx,cz),FL=S.flat.mb(cx,cz),sp=FSPEC[kind];
+  const kind=o.kind||'apart',tint=o.tint||[1,1,1],sh=o.shop?4.4:0,F=MODL?NOP:S[kind].mb(cx,cz),FL=MODL?NOP:S.flat.mb(cx,cz),sp=FSPEC[kind];
   let y0=0;
-  if(sh){S.shop.mb(cx,cz).sides(x0,0,z0,x1,sh,z1,o.shopTint||[1,1,1],{nF:1,ao:.85,aoH:1.2,tile:FSPEC.shop.tw,uo:wint(0,400),vo:wint(0,400)});FL.box(x0-.25,sh,z0-.25,x1+.25,sh+.3,z1+.25,mulc(tint,.88),{ao:1});y0=sh+.3}
+  if(sh){(MODL?NOP:S.shop.mb(cx,cz)).sides(x0,0,z0,x1,sh,z1,o.shopTint||[1,1,1],{nF:1,ao:.85,aoH:1.2,tile:FSPEC.shop.tw,uo:wint(0,400),vo:wint(0,400)});FL.box(x0-.25,sh,z0-.25,x1+.25,sh+.3,z1+.25,mulc(tint,.88),{ao:1});y0=sh+.3}
   if(bd){const ff=sp&&sp.c?sp.fh/sp.c[1]:3.2;bd.fl=max(1,Math.round((h-y0)/ff))+(sh?1:0)}
   F.sides(x0,y0,z0,x1,h,z1,tint,{ao:sh?.95:.8,aoH:sh?1:4,tile:sp.tw,floor:sp.fh,uo:wint(0,400),vo:wint(0,400)});
   { // relief de façade : socle, bandeaux tous les 3 étages, corniche (ils accrochent la lumière et les ombres)
@@ -1355,7 +1379,7 @@ function building(x0,z0,x1,z1,h,o){o=o||{};const cx=(x0+x1)/2,cz=(z0+z1)/2;addAA
     const fh=(sp&&sp.fh)||3.2;if(h>9&&kind!=='glass')for(let y=y0+fh*3;y<h-2;y+=fh*3)FL.box(x0-e,y-.1,z0-e,x1+e,y+.08,z1+e,bc,{ao:.95});
     // piliers d'angle + éléments sur le toit : les immeubles sont moins « boîtes »
     if(!o.gable&&h>5&&kind!=='glass'){const pc=mulc(tint,.72),p=.32;for(const[ax,az]of[[x0,z0],[x1,z0],[x0,z1],[x1,z1]])FL.box(ax-p,y0,az-p,ax+p,h-.1,az+p,pc,{ao:.9})}
-    if(!o.gable&&h>7){const r2=mulb((x0*13+z1*7)|0),q=r2(),rx=x1-3.2,rz=z1-3.2;
+    if(!MODL&&!o.gable&&h>7){const r2=mulb((x0*13+z1*7)|0),q=r2(),rx=x1-3.2,rz=z1-3.2;
       if(q<.35&&x1-x0>9){FL.addMesh(cylMB(1.3,1.3,2.4,10),sMat(rx,h+1.6,rz,1,1,1),[.5,.36,.24]);for(const[a,b2]of[[-1,-1],[1,-1],[-1,1],[1,1]])FL.box(rx+a*.9-.08,h,rz+b2*.9-.08,rx+a*.9+.08,h+1.6,rz+b2*.9+.08,[.25,.25,.27],{ao:1});FL.addMesh(coneMB(1.45,.7,10),sMat(rx,h+4,rz,1,1,1),[.38,.28,.2]);addCirc(rx,rz,1.3,h+4.4)}
       else if(q<.6){FL.box(rx-.06,h,rz-.06,rx+.06,h+(h>25?9:5),rz+.06,[.3,.3,.32],{ao:1});FL.box(rx-.6,h+(h>25?6:3),rz-.03,rx+.6,h+(h>25?6.1:3.1),rz+.03,[.3,.3,.32],{ao:1});FL.box(rx-1,h,rz-1,rx+1,h+.9,rz+1,[.8,.81,.83],{ao:.85});addAABB(rx-1,rz-1,rx+1,rz+1,h+.9)}
       else if(q<.85){for(let k=0;k<2;k++){const ax=rx-k*2.6;FL.box(ax-1,h,rz-.7,ax+.6,h+1.1,rz+.7,[.82,.83,.85],{ao:.85});FL.box(ax-.9,h+1.1,rz-.6,ax+.5,h+1.15,rz+.6,[.3,.31,.33],{ao:1});addAABB(ax-1,rz-.7,ax+.6,rz+.7,h+1.15)}}}
@@ -1817,8 +1841,8 @@ GEN.mid=c=>{const lots=splitLots(c.I0x,c.I0z,c.I1x,c.I1z,wint(2,3));
     if(wr(0,1)<.4)brandSign(0,0,0,0,0,0,0,0)}};
 GEN.down=c=>{const lots=splitLots(c.I0x,c.I0z,c.I1x,c.I1z,wint(1,2));
   for(const L of lots){const d0=abs(c.bx-7.5)+abs(c.bz-7.5),h=wr(55,150)*(d0<=2?1.15:.9),t0=wpick(PAL_GLASS),tk=WR()<.7?'glass':'conc',pod=wr(10,15);
-    building(L[0],L[1],L[2],L[3],pod,{kind:'brick',tint:wpick(PAL_BRICK),shop:true});
-    const ix=wr(4,7),iz=wr(4,7),tx0=L[0]+ix,tz0=L[1]+iz,tx1=L[2]-ix,tz1=L[3]-iz,sp=FSPEC[tk],T=S[tk].mb(c.cx,c.cz),FL=S.flat.mb(c.cx,c.cz);
+    const pb=building(L[0],L[1],L[2],L[3],pod,{kind:'brick',tint:wpick(PAL_BRICK),shop:true,noModel:true}),pdb=BLDS[BLDS.length-1];
+    const ix=wr(4,7),iz=wr(4,7),tx0=L[0]+ix,tz0=L[1]+iz,tx1=L[2]-ix,tz1=L[3]-iz,TM=bmodPick(tx0,tz0,tx1,tz1,pod,h,pdb?pdb.door.yaw:0,['to'],2.1),sp=FSPEC[tk],T=TM?NOP:S[tk].mb(c.cx,c.cz),FL=TM?NOP:S.flat.mb(c.cx,c.cz);
     T.sides(tx0,pod,tz0,tx1,h,tz1,tk==='glass'?t0:wpick(PAL_CONC),{ao:.9,aoH:3,tile:sp.tw,floor:sp.fh,uo:wint(0,400),vo:wint(0,400)});FL.top(tx0,tz0,tx1,tz1,h,COL.roof);
     const mid=(tx0+tx1)/2,mz=(tz0+tz1)/2;FL.box(mid-.2,h,mz-.2,mid+.2,h+wr(8,20),mz+.2,COL.pole,{ao:1});
     if(wr(0,1)<.5){const a=wr(4,8);T.sides(tx0+a,h,tz0+a,tx1-a,h+wr(8,18),tz1-a,t0,{ao:1,aoH:1,tile:sp.tw,floor:sp.fh,uo:wint(0,400),vo:wint(0,400)});}
@@ -1993,12 +2017,12 @@ GEN.bank=c=>{const{bx,bz,X0,Z0,X1,Z1,cx,cz}=c;
   if(typeof buildBank==='function')buildBank(bx,bz,X0,Z0,X1,Z1);
   for(let i=0;i<4;i++){wr(0,1);wr(0,1);wr(0,1)}};
 GEN.hosp=c=>{const{X0,Z0,X1,Z1,cx,cz}=c,L=[c.I0x+4,c.I0z+6,c.I1x-4,c.I1z-4];
-  building(L[0],L[1],L[2],L[3],24,{kind:'conc',tint:[1,1,1],shop:false,roof:hexc(0xdfe3e6)});
+  building(L[0],L[1],L[2],L[3],24,{kind:'conc',noModel:true,tint:[1,1,1],shop:false,roof:hexc(0xdfe3e6)});
   S.flat.mb(cx,cz).box(cx-5,24,cz-5,cx+5,24.15,cz+5,hexc(0xe8c83a),{ao:1});
   signPlane('HÔPITAL','#ffffff','#d62828',cx,17,L[1]-.2,16,7,0,-1,46);signPlane('HÔPITAL','#ffffff','#d62828',cx,17,L[3]+.2,16,7,0,1,46);
   HOSP.x=cx;HOSP.z=Z0+2.6;HOSP.yaw=PI};
 GEN.pol=c=>{const{X0,Z0,X1,Z1,cx,cz}=c,L=[c.I0x+3,c.I0z+6,c.I1x-3,c.I1z-6];
-  building(L[0],L[1],L[2],L[3],15,{kind:'brick',tint:hexc(0x9fb4d8),shop:false});
+  building(L[0],L[1],L[2],L[3],15,{kind:'brick',noModel:true,tint:hexc(0x9fb4d8),shop:false});
   signPlane('POLICE','#16327a','#ffffff',cx,11,L[1]-.2,16,6,0,-1,52);signPlane('POLICE','#16327a','#ffffff',cx,11,L[3]+.2,16,6,0,1,52);
   POLS.x=cx;POLS.z=Z0+2.6;POLS.yaw=PI};
 GEN.gun=c=>buildPlace('gun',c.bx,c.bz,c.X0,c.Z0,c.X1,c.Z1);
@@ -3452,13 +3476,13 @@ function airportGen(col,road,mark,FL){
   fence(A.fx0,A.fz0,gW[0],A.fz0);fence(gW[1],A.fz0,540,A.fz0);fence(730,A.fz0,gM[0],A.fz0);fence(gM[1],A.fz0,A.fx1,A.fz0);
   fence(A.fx0,A.fz0,A.fx0,A.fz1);fence(A.fx1,A.fz0,A.fx1,A.fz1);fence(A.fx0,A.fz1,A.fx1,A.fz1);
   // terminal (verre), parvis, tour de contrôle, hangars
-  {const n0=BLDS.length;building(540,A.fz0+12,616,A.fz0+52,16,{kind:'glass',tint:[.8,.88,.98],shop:false,roof:hexc(0x6d7480)});
-  building(654,A.fz0+12,730,A.fz0+52,16,{kind:'glass',tint:[.8,.88,.98],shop:false,roof:hexc(0x6d7480)});for(let i=n0;i<BLDS.length;i++){BLDS[i].type='aero';const q=POIS.find(p=>p.id==='door'&&p.bld===BLDS[i]);if(q)q.prompt=INT_LABEL.aero[1]}}
+  {const n0=BLDS.length;building(540,A.fz0+12,616,A.fz0+52,16,{kind:'glass',noModel:true,tint:[.8,.88,.98],shop:false,roof:hexc(0x6d7480)});
+  building(654,A.fz0+12,730,A.fz0+52,16,{kind:'glass',noModel:true,tint:[.8,.88,.98],shop:false,roof:hexc(0x6d7480)});for(let i=n0;i<BLDS.length;i++){BLDS[i].type='aero';const q=POIS.find(p=>p.id==='door'&&p.bld===BLDS[i]);if(q)q.prompt=INT_LABEL.aero[1]}}
   FL(635,A.fz0+32).box(616,8.5,A.fz0+12,654,16,A.fz0+52,[.72,.8,.9],{ao:.9,bottom:true}); // passerelle au-dessus de l'entrée
   for(let z=A.fz0+2;z<A.apz0;z+=8)FL(635,z).box(634.85,.02,z,635.15,.05,z+4,[.95,.85,.2],{ao:1}); // ligne jaune vers les avions
   bannerPlane('AÉROPORT MILITAIRE\nMONT FOLLE','#10243f','#ffe08a',635,12,A.fz0+11.8,22,5,0,-1,'#ffe08a');
   bannerPlane('AÉROPORT MILITAIRE\nMONT FOLLE','#10243f','#ffe08a',635,12,A.fz0+52.2,22,5,0,1,'#ffe08a');
-  building(745,A.apz0+4,758,A.apz0+17,30,{kind:'conc',tint:[.9,.9,.88],shop:false,roof:hexc(0x666a70)});
+  building(745,A.apz0+4,758,A.apz0+17,30,{kind:'conc',noModel:true,tint:[.9,.9,.88],shop:false,roof:hexc(0x666a70)});
   FL(751,A.apz0+10).box(739,30,A.apz0-2,763,35,A.apz0+22,[.35,.52,.62],{ao:.85});FL(751,A.apz0+10).box(737,35,A.apz0-4,765,36.2,A.apz0+24,[.25,.27,.3],{ao:.9});FL(751,A.apz0+10).box(750.5,36.2,A.apz0+9.5,751.5,44,A.apz0+10.5,[.7,.2,.2],{ao:1});
   building(400,A.apz0+6,486,A.apz0+56,13,{kind:'wareh',tint:[.78,.82,.88],shop:false,roof:hexc(0x59626e)});
   building(792,A.apz0+14,892,A.apz0+68,14,{kind:'wareh',tint:[.42,.48,.3],shop:false,roof:hexc(0x39402a)});
@@ -3588,7 +3612,7 @@ function tlColors(t){ // met à jour les ampoules des feux
     S.tl[ax][0].mat.tint=st===2?[1,.12,.1]:[.16,.04,.04];S.tl[ax][1].mat.tint=st===1?[1,.7,.05]:[.18,.12,.02];S.tl[ax][2].mat.tint=st===0?[.15,1,.35]:[.03,.15,.06]}}
 function drawWorld(){
   S.terr.draw();S.ground.draw();S.walk.draw();S.grass.draw();S.sand.draw();S.dirt.draw();S.wood.draw();S.sea.draw();
-  S.flat.draw();S.metal.draw();for(const k of['apart','glass','brick','shop','conc','gang','wareh','beach'])S[k].draw();
+  S.flat.draw();S.metal.draw();for(const k of['apart','glass','brick','shop','conc','gang','wareh','beach'])S[k].draw();bmodDraw();
   S.int.draw();S.tile.draw();S.neonA.draw();S.neonB.draw();
   S.marks.draw();S.cross.draw();S.lamph.draw();
   for(const a of S.tl)for(const s of a)s.draw();
@@ -10375,7 +10399,7 @@ function titleCam(dt){const a=game.t*.07,r=70;CAM.x=SPAWN.x+cos(a)*r;CAM.z=SPAWN
     catch(e){m.textContent='Impossible de joindre le serveur'}b.disabled=false}};
   document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go()})();
 // ---------- version du jeu + mise à jour obligatoire ----------
-const GAME_VER='1.1.64',GAME_DATE='10/12/2026';
+const GAME_VER='1.1.65',GAME_DATE='10/12/2026';
 (function(){const t=document.createElement('div');t.id='verTag';t.textContent='Ville Folle 3D · v'+GAME_VER+' · '+GAME_DATE;t.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(2px + env(safe-area-inset-bottom));z-index:9999;font:600 10.5px system-ui,sans-serif;color:#fff;opacity:.55;text-shadow:0 1px 2px #000;pointer-events:none;white-space:nowrap';(document.body?Promise.resolve():new Promise(r=>addEventListener('DOMContentLoaded',r))).then(()=>document.body.appendChild(t))})();
 const verNum=v=>String(v||'0').split('.').map(n=>parseInt(n,10)||0);
 function verNewer(a,b){const A=verNum(a),B=verNum(b);for(let i=0;i<Math.max(A.length,B.length);i++){if((A[i]||0)>(B[i]||0))return true;if((A[i]||0)<(B[i]||0))return false}return false}

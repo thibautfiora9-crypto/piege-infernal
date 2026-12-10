@@ -116,6 +116,15 @@
   },
   "updates": [
     {
+      "t": "2026-12-10T20:00:00+01:00",
+      "title": "🏙️ Version 1.1.65 : de vrais immeubles en 3D dans la ville",
+      "items": [
+        "🏢 Plus de 180 immeubles de la ville sont maintenant le nouvel « Appartement » de BIGBOSS : vitrines, balcons, terrasse sur le toit",
+        "🌿 Les grandes tours du centre-ville et des quartiers sont la nouvelle « Tour végétale » avec ses balcons pleins de plantes",
+        "🚪 On peut toujours entrer dans les immeubles comme avant"
+      ]
+    },
+    {
       "t": "2026-12-10T19:00:00+01:00",
       "title": "🧍 Version 1.1.64 : le perso réaliste devient le skin de base",
       "items": [
