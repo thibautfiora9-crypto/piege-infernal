@@ -116,6 +116,14 @@
   },
   "updates": [
     {
+      "t": "2026-12-10T19:00:00+01:00",
+      "title": "🧍 Version 1.1.64 : le perso réaliste devient le skin de base",
+      "items": [
+        "🧍 Tout le monde (admins compris) a maintenant le perso réaliste au blouson bleu comme skin de base",
+        "🎭 Tu peux toujours mettre un autre skin, ou reprendre « 👕 Mon look » au magasin de vêtements"
+      ]
+    },
+    {
       "t": "2026-12-10T18:00:00+01:00",
       "title": "🛡️ Version 1.1.63 : les 3 admins choisissent s’ils font le PvP",
       "items": [

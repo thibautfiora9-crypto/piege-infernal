@@ -4390,7 +4390,7 @@ const OUTFITS={
 // skin exclusif : seulement si le serveur a vérifié le compte (pseudo + PIN)
 function staffName(){const a=ACC();if(!a||!a.p||!CLOUD.pulled||CLOUD.st==='badlogin')return'';const n=String(a.p).toLowerCase();return STAFF.includes(n)?n:''}
 function hasX(k){return (game.xs||[]).includes(k)||(k==='renne'&&!!(game.adv&&game.adv.r))}
-function plOut(){const o=P.look.out,f=o&&OUTFITS[o];if(!f||(f.only&&staffName()!==f.only)||(f.x&&!hasX(f.x)))return'';return o}
+function plOut(){const o=P.look.out;if(o==='own')return'';const f=o&&OUTFITS[o];if(!f||(f.only&&staffName()!==f.only)||(f.x&&!hasX(f.x)))return'reel';return o}
 function outLook(base,o){const f=OUTFITS[o];return f?Object.assign({},base,f.L):base}
 function plLook(){const o=plOut(),c=game.lux&&game.lux.crown;if(!o&&!c)return P.look;const L=o?outLook(P.look,o):Object.assign({},P.look);if(c&&!L.helm&&!L.hat&&!L.ninja&&!L.deer&&!L.elf&&!L.tophat)L.crown=1;return L}
 const GUNM={1:[['gun',[.1,.1,.12]],['grip',[.14,.14,.16]]],2:[['smgB',[.12,.12,.14]],['smgM',[.07,.07,.08]],['grip',[.14,.14,.16]]],
@@ -8257,9 +8257,9 @@ function styleRender(focus){
       '<div class="it"><div class="tx"><b>Pantalon · '+PRICE_FIT+' $</b></div><div class="sws">'+sw(PANTS,'pa',c=>colEq(c,L.pants))+'</div></div>'+
       '<div class="it"><div class="tx"><b>Casquette · 30 $</b></div><div class="bt2"><button data-a="st" data-t="cap"'+(game.money<30?' disabled':'')+'>'+(L.cap?'Enlever':'Mettre')+'</button></div></div>'+outRender()}
   return h}
-function outRender(){const me=staffName(),cur=plOut();
+function outRender(){const me=staffName(),cur=P.look.out==='own'?'own':plOut();
   const b=(k,n)=>'<button data-a="st" data-t="out" data-j="'+k+'"'+(cur===k?' class="g2" disabled':'')+'>'+n+'</button>';
-  let h='<div class="it"><div class="tx"><b>🎭 Skins · gratuit</b><small>Change de tenue complète quand tu veux</small></div><div class="bt2">'+b('','👕 Mon look')+Object.keys(OUTFITS).filter(k=>!OUTFITS[k].only&&!OUTFITS[k].x).map(k=>b(k,OUTFITS[k].n)).join('')+'</div></div>';
+  let h='<div class="it"><div class="tx"><b>🎭 Skins · gratuit</b><small>Change de tenue complète quand tu veux</small></div><div class="bt2">'+b('own','👕 Mon look')+Object.keys(OUTFITS).filter(k=>!OUTFITS[k].only&&!OUTFITS[k].x).map(k=>b(k,OUTFITS[k].n)).join('')+'</div></div>';
   const xo=XSK.filter(q=>hasX(q[0])),xl=XSK.filter(q=>!hasX(q[0]));
   if(xo.length)h+='<div class="it"><div class="tx"><b>🎄 Skins de Noël</b><small>Gagnés pendant l’event de Noël</small></div><div class="bt2">'+xo.map(q=>b(q[0],OUTFITS[q[0]].n)).join('')+'</div></div>';
   for(const q of xl)h+='<div class="it"><div class="tx"><b>🔒 '+OUTFITS[q[0]].n+'</b><small>'+q[1]+'</small></div></div>';
@@ -8267,7 +8267,7 @@ function outRender(){const me=staffName(),cur=plOut();
   else h+='<div class="it"><div class="tx"><b>🔒 Skins exclusifs</b><small>Réservés à BIGBOSS, samsam et prepus : impossibles à avoir</small></div></div>';
   return h}
 function styleBuy(t,j){
-  if(t==='out'){const f=OUTFITS[j];if(j&&(!f||(f.only&&staffName()!==f.only)||(f.x&&!hasX(f.x))))return;P.look.out=j||'';sfx('pick');shopMsg(j?'Skin '+f.n+' équipé !':'Tu reprends ton look');shopRender();saveGame();return}
+  if(t==='out'){const f=OUTFITS[j];if(j&&j!=='own'&&(!f||(f.only&&staffName()!==f.only)||(f.x&&!hasX(f.x))))return;P.look.out=j||'';sfx('pick');shopMsg(f?'Skin '+f.n+' équipé !':'Tu reprends ton look');shopRender();saveGame();return}
   const L=P.look,price=t==='cut'||t==='hc'?PRICE_HAIR:t==='cap'?30:PRICE_FIT;
   if(game.money<price){shopMsg('Pas assez d’argent ('+fmt$(price)+')',1);sfx('fail');return}
   if(t==='cut'){const c=HAIRCUTS[j];L.style=c.style;L.hairLong=c.long}
@@ -10375,7 +10375,7 @@ function titleCam(dt){const a=game.t*.07,r=70;CAM.x=SPAWN.x+cos(a)*r;CAM.z=SPAWN
     catch(e){m.textContent='Impossible de joindre le serveur'}b.disabled=false}};
   document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go()})();
 // ---------- version du jeu + mise à jour obligatoire ----------
-const GAME_VER='1.1.63',GAME_DATE='10/12/2026';
+const GAME_VER='1.1.64',GAME_DATE='10/12/2026';
 (function(){const t=document.createElement('div');t.id='verTag';t.textContent='Ville Folle 3D · v'+GAME_VER+' · '+GAME_DATE;t.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(2px + env(safe-area-inset-bottom));z-index:9999;font:600 10.5px system-ui,sans-serif;color:#fff;opacity:.55;text-shadow:0 1px 2px #000;pointer-events:none;white-space:nowrap';(document.body?Promise.resolve():new Promise(r=>addEventListener('DOMContentLoaded',r))).then(()=>document.body.appendChild(t))})();
 const verNum=v=>String(v||'0').split('.').map(n=>parseInt(n,10)||0);
 function verNewer(a,b){const A=verNum(a),B=verNum(b);for(let i=0;i<Math.max(A.length,B.length);i++){if((A[i]||0)>(B[i]||0))return true;if((A[i]||0)<(B[i]||0))return false}return false}
@@ -10533,7 +10533,7 @@ function loadGame(){try{const s=JSON.parse(localStorage.getItem(curKey())||'null
   if(Array.isArray(s.a))for(let i=1;i<NW;i++)P.ammo[i]=Math.max(0,Math.min(9999999,(s.a[i]|0)));
   if(Array.isArray(s.o)){for(let i=2;i<NW;i++)P.own[i]=s.o[i]?1:0}else if(Array.isArray(s.a)&&(s.a[2]|0)>0)P.own[2]=1;
   P.own[0]=1;P.own[1]=1;
-  if(s.l){const ok=a=>Array.isArray(a)&&a.length===3&&a.every(v=>typeof v==='number'&&isFinite(v));P.look.style=s.l.st|0;P.look.hairLong=!!s.l.hl;if(ok(s.l.h))P.look.hair=s.l.h;if(ok(s.l.sh))P.look.shirt=s.l.sh;if(ok(s.l.pa))P.look.pants=s.l.pa;P.look.cap=ok(s.l.cp)?s.l.cp:null;P.look.out=typeof s.l.o==='string'&&OUTFITS[s.l.o]?s.l.o:''}
+  if(s.l){const ok=a=>Array.isArray(a)&&a.length===3&&a.every(v=>typeof v==='number'&&isFinite(v));P.look.style=s.l.st|0;P.look.hairLong=!!s.l.hl;if(ok(s.l.h))P.look.hair=s.l.h;if(ok(s.l.sh))P.look.shirt=s.l.sh;if(ok(s.l.pa))P.look.pants=s.l.pa;P.look.cap=ok(s.l.cp)?s.l.cp:null;P.look.out=typeof s.l.o==='string'&&(OUTFITS[s.l.o]||s.l.o==='own')?s.l.o:''}
   if(s.g&&typeof s.g==='object')for(const t of SHOPCARS){const g=s.g[t],hx=v=>typeof v==='string'&&/^#[0-9a-fA-F]{6}$/.test(v);if(g&&hx(g.col))P.garage[t]={col:g.col,lost:!!g.lost,neon:hx(g.neon)?g.neon:null,xm:g.xm?1:0,fin:g.fin==='mat'||g.fin==='chrome'?g.fin:null,hp:clamp(+g.hp||1000,1,1000)}}
   if(!(s.mg>=1)){let ref=0;const what=[],OLD=[25000,60000,120000,250000],NM=['Studio','Appartement','Loft','Penthouse'];
     if(P.garage.yacht){ref+=300000;delete P.garage.yacht;what.push('yacht')}for(const id of P.homes){ref+=OLD[id]||0;what.push(NM[id]||'appartement')}P.homes=[];P.home=undefined;
