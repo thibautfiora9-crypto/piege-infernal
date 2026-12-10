@@ -116,6 +116,15 @@
   },
   "updates": [
     {
+      "t": "2026-12-10T17:00:00+01:00",
+      "title": "🛩️ Version 1.1.62 : l’Avion de chasse en vrai modèle 3D",
+      "items": [
+        "🛩️ L’Avion de chasse a un tout nouveau modèle 3D : avion furtif avec cockpit, double dérive, deux réacteurs et train d’atterrissage",
+        "👀 On le voit en détail jusqu’à 300 m, même en plein vol",
+        "🙌 Modèle 3D créé par BIGBOSS avec Meshy"
+      ]
+    },
+    {
       "t": "2026-12-10T16:00:00+01:00",
       "title": "⚡ Version 1.1.61 : nouvelle voiture, l’Hypercar Néon",
       "items": [
