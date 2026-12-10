@@ -3644,10 +3644,17 @@ const VT={
 const HYPER={agent:{w:[.08,.08,.1],s:[.75,.6,.2]},hkoen:{w:[.1,.1,.12],s:[1,.42,0]},hbug:{w:[.1,.1,.12],s:[.1,.2,.6]},hlam:{w:[.05,.05,.05],s:[.55,.8,.1]},hfer:{w:[.6,.05,.05],s:[.95,.8,.1]}};
 const SHOPCARS=['moto','mini','sedan','pickup','titan','suv','suvlux','van','muscle','sport','cabrio','gt','lux','motoS','limo','super','hfer','hlam','hkoen','hbug','agent','samsam','rocket','tank','helip','jet','pjet','boat','yacht','sub','plow','ufo'];
 const paintMats={};function paintMat(hex,fin){const k=hex+(fin||'');if(!paintMats[k]){const t=hexc(parseInt(hex.slice(1),16));paintMats[k]=fin==='mat'?mkMat({tint:t,spec:.08,shin:8,refl:.03}):fin==='chrome'?mkMat({tint:t.map(v=>min(1,v*.75+.25)),spec:2.2,shin:160,refl:.85}):mkMat({tint:t,spec:.95,shin:90,refl:.32})}return paintMats[k]}
-const wreckMat=mkMat({tint:[.1,.1,.1],spec:.02}),detailMat=mkMat({spec:.45,shin:60,refl:.22});
+const wreckMat=mkMat({tint:[.1,.1,.1],spec:.02}),detailMat=mkMat({spec:.45,shin:60,refl:.22}),detailNC=mkMat({spec:.45,shin:60,refl:.22,cull:false});
 const copRedMat=mkMat({lit:false,tint:[1,.1,.1],fog:true}),copBlueMat=mkMat({lit:false,tint:[.1,.3,1],fog:true});
 const LBMESH=(()=>{const m=new MB();m.box(-.22,0,-.12,.22,.12,.12,[1,1,1],{ao:1});return new GMesh(m)})();
 const carGeos={};
+// ---------- modèles 3D importés (faits avec Meshy par BIGBOSS) : utilisés de près, l'ancien modèle reste au loin ----------
+const MODELS={};
+function loadModel(type,url){fetch(url).then(r=>r.ok?r.arrayBuffer():null).then(buf=>{if(!buf||buf.byteLength<8)return;const dv=new DataView(buf),n=dv.getUint32(0,true),q=dv.getFloat32(4,true);if(buf.byteLength!==8+n*37)return;
+  let o=8;const P=new Int16Array(buf,o,n*9);o+=n*18;const N=new Int8Array(buf,o,n*9);o+=n*9;const C=new Uint8Array(buf,o,n*9);o+=n*9;const F=new Uint8Array(buf,o,n);
+  const Pm=new MB(),D=new MB(),c=[0,0,0];for(let t=0;t<n;t++){const M=F[t]?Pm:D;for(let k=0;k<3;k++){const i=t*9+k*3;c[0]=C[i]/255;c[1]=C[i+1]/255;c[2]=C[i+2]/255;M.v(P[i]*q,P[i+1]*q,P[i+2]*q,N[i]/127,N[i+1]/127,N[i+2]/127,c,0,0)}}
+  MODELS[type]={paint:new GMesh(Pm),detail:new GMesh(D),two:true}}).catch(()=>{})}
+loadModel('sport','modeles/sportive.bin');
 // anneau « rectangle arrondi » (x,y) ; k pas par coin
 function rrRing(hw,yb,yt,rc,rcb,k){k=k||3;const pts=[],hh=(yt-yb)/2;rc=Math.max(.005,Math.min(rc,hw*.95,hh*.95));rcb=Math.max(.005,Math.min(rcb===undefined?rc*.5:rcb,hw*.95,hh*.95));
   const C=[[hw-rcb,yb+rcb,rcb,-PI/2],[hw-rc,yt-rc,rc,0],[-hw+rc,yt-rc,rc,PI/2],[-hw+rcb,yb+rcb,rcb,PI]];
@@ -3971,8 +3978,8 @@ function doorMesh(){if(DOORMESH)return DOORMESH;const B=new MB(),wh=[1,1,1],gl=[
   return DOORMESH=new GMesh(B)}
 function drawCar(c){
   if(!farOK(c.x,c.y+1,c.z,4,c.type==='jet'||c.type==='pjet'||c.type==='plane'?600:330*LOD)||!visSphere(c.x,c.y+1,c.z,4))return;
-  const g=carGeo(c.type);{const t=c.crashT0!==undefined?game.t-c.crashT0:9;if(t<1.2){const e=Math.exp(-t*4.5),w=sin(t*16)*e;mtrs(_M,c.x,c.y+abs(w)*.22*c.crashA,c.z,c.yaw,c.pitch+w*c.crashA*c.crashS,c.roll+w*c.crashA*.5*c.crashR)}else mtrs(_M,c.x,c.y,c.z,c.yaw,c.pitch,c.roll)}
-  drawMesh(g.paint,c.mode==='wreck'?wreckMat:c.mat,_M);drawMesh(g.detail,detailMat,_M);
+  const g=(MODELS[c.type]&&(c.x-CAM.x)*(c.x-CAM.x)+(c.z-CAM.z)*(c.z-CAM.z)<8100)?MODELS[c.type]:carGeo(c.type);{const t=c.crashT0!==undefined?game.t-c.crashT0:9;if(t<1.2){const e=Math.exp(-t*4.5),w=sin(t*16)*e;mtrs(_M,c.x,c.y+abs(w)*.22*c.crashA,c.z,c.yaw,c.pitch+w*c.crashA*c.crashS,c.roll+w*c.crashA*.5*c.crashR)}else mtrs(_M,c.x,c.y,c.z,c.yaw,c.pitch,c.roll)}
+  {const pm=c.mode==='wreck'?wreckMat:c.mat;if(g.two){drawMesh(g.paint,pm.nc||(pm.nc=Object.assign({},pm,{cull:false})),_M);drawMesh(g.detail,detailNC,_M)}else{drawMesh(g.paint,pm,_M);drawMesh(g.detail,detailMat,_M)}}
   if(c.doorA>.02&&!c.s.bike&&!c.s.air){const hz=c.s.L*.14,hx=c.s.W/2;const wx=_M[0]*hx+_M[8]*hz+_M[12],wy=_M[1]*hx+_M[9]*hz+_M[13]+.0,wz=_M[2]*hx+_M[10]*hz+_M[14];mtrs(_L,wx,wy,wz,c.yaw-c.doorA,c.pitch,c.roll);drawMesh(doorMesh(),c.mat,_L)}
   if(c.s.bike&&(c.mode==='player'||c.mode==='ai'||c.mode==='cop'))drawMesh(riderMesh(c.type),detailMat,_M);
   if(c.neon&&c.mode!=='wreck'){const n=hexc(parseInt(c.neon.slice(1),16)),k=.35+ENV.night*.55,L2=c.s.L*.36,W2=c.s.W*.36,fx=sin(c.yaw),fz=cos(c.yaw);
@@ -10246,7 +10253,7 @@ function danceUpdate(t){const D=CLUB.dance;if(!D)return;const ph=floor(t*4.13);i
 function drawPlaces(){
   const t=gtime.t,G=PLACES.garage,K=PLACES.club;
   S.neonA.mat.tint=hueC(t*.11);S.neonB.mat.tint=hueC(t*.11+.5);
-  if(G&&abs(CAM.x-G.ctr[0])<90&&abs(CAM.z-G.ctr[2])<90)for(const d of DISPLAY){if(!visSphere(d.x,1.4,d.z,4.2))continue;const g=carGeo(d.type);mtrs(_M,d.x,.35,d.z,t*.45+d.off,0,0);drawMesh(g.paint,paintMat(d.col),_M);drawMesh(g.detail,detailMat,_M)}
+  if(G&&abs(CAM.x-G.ctr[0])<90&&abs(CAM.z-G.ctr[2])<90)for(const d of DISPLAY){if(!visSphere(d.x,1.4,d.z,4.2))continue;const g=MODELS[d.type]||carGeo(d.type);mtrs(_M,d.x,.35,d.z,t*.45+d.off,0,0);{const pm=paintMat(d.col);if(g.two){drawMesh(g.paint,pm.nc||(pm.nc=Object.assign({},pm,{cull:false})),_M);drawMesh(g.detail,detailNC,_M)}else{drawMesh(g.paint,pm,_M);drawMesh(g.detail,detailMat,_M)}}}
   if(K&&abs(CAM.x-K.ctr[0])<80&&abs(CAM.z-K.ctr[2])<80){
     danceUpdate(t);if(CLUB.floorMesh)drawMesh(CLUB.floorMesh,CLUB.floorMat,null);
     if(!CLUB.paid&&CLUB.ropeMesh)drawMesh(CLUB.ropeMesh,S.int.mat,null);
@@ -10355,7 +10362,7 @@ function titleCam(dt){const a=game.t*.07,r=70;CAM.x=SPAWN.x+cos(a)*r;CAM.z=SPAWN
     catch(e){m.textContent='Impossible de joindre le serveur'}b.disabled=false}};
   document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go()})();
 // ---------- version du jeu + mise à jour obligatoire ----------
-const GAME_VER='1.1.57',GAME_DATE='09/12/2026';
+const GAME_VER='1.1.58',GAME_DATE='10/12/2026';
 (function(){const t=document.createElement('div');t.id='verTag';t.textContent='Ville Folle 3D · v'+GAME_VER+' · '+GAME_DATE;t.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(2px + env(safe-area-inset-bottom));z-index:9999;font:600 10.5px system-ui,sans-serif;color:#fff;opacity:.55;text-shadow:0 1px 2px #000;pointer-events:none;white-space:nowrap';(document.body?Promise.resolve():new Promise(r=>addEventListener('DOMContentLoaded',r))).then(()=>document.body.appendChild(t))})();
 const verNum=v=>String(v||'0').split('.').map(n=>parseInt(n,10)||0);
 function verNewer(a,b){const A=verNum(a),B=verNum(b);for(let i=0;i<Math.max(A.length,B.length);i++){if((A[i]||0)>(B[i]||0))return true;if((A[i]||0)<(B[i]||0))return false}return false}
