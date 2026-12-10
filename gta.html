@@ -7818,7 +7818,7 @@ function mpRecv(ev,d){
   if(ev==='bye'){MP.players.delete(d.i);return}
   let p=MP.players.get(d.i);
   if(!p){if(MP.players.size>=15)return;p={id:d.i,x:0,z:0,y:0,yaw:0,tx:0,tz:0,ty:0,tyaw:0,sp:0,ph:0,car:null,col:'#cc2222',wp:0,say:'',sayT:0,look:mpLook(d.i),a:0,b:0,rx:0,fresh:true,ghost:null};MP.players.set(d.i,p);mpSend('hi',{i:MP.id,a:MP.a,b:MP.b,n:MP.nick})}
-  p.rx=performance.now();if(typeof d.cr==='string')p.crew=crewClean(d.cr)||null;if(typeof d.n==='string'&&!p.n){const n=mpCleanName(d.n);if(n.length>=2)p.n=n}if(d.bo!==undefined)p.boss=!!d.bo&&String(p.n||'').toLowerCase()==='bigboss';
+  p.rx=performance.now();if(typeof d.cr==='string')p.crew=crewClean(d.cr)||null;if(typeof d.n==='string'&&!p.n){const n=mpCleanName(d.n);if(n.length>=2)p.n=n}if(d.bo!==undefined)p.boss=!!d.bo&&String(p.n||'').toLowerCase()==='bigboss';if(d.st!==undefined)p.staff=!!d.st&&STAFF.includes(String(p.n||'').toLowerCase());if(d.sh!==undefined&&p.staff&&!p.boss)p.shield=!!d.sh;
   if(typeof d.sk==='string'&&d.sk!==(p.sk||'')){const f=OUTFITS[d.sk];if(!d.sk||(f&&(!f.only||f.only===String(p.n||'').toLowerCase()))){p.sk=d.sk;p.look=d.sk?outLook(mpLook(p.id),d.sk):mpLook(p.id)}}
   if(ev==='elec'){elecRecv(p,d);return}
   if(ev==='mayor'){if(d.i===ELEC.mayor&&typeof d.k==='string'&&d.k.length<5)mayorDo(d.k,false,p);return}
@@ -7829,6 +7829,7 @@ function mpRecv(ev,d){
   if(ev==='rfin'){raceFinishOther(p,d);return}
   if(ev==='hi'){p.a=(d.a|0)%MP_ADJ.length;p.b=(d.b|0)%MP_ANI.length;return}
   if(ev==='pvp'&&p.boss)p.shield=!!d.sh;
+  if(ev==='shd'){if(p.staff||p.boss)p.shield=!!d.sh;return}
   if(ev==='pvp'){if(p.boss&&PVP_TXT[d.m]&&(d.ts||0)>=MP.pvpT){const ch=MP.pvp!==d.m;MP.pvp=d.m;MP.pvpT=d.ts||Date.now();if(ch)say(PVP_TXT[d.m]+' (réglé par BIGBOSS)',3);pvpLabel()}return}
   if(ev==='hit'){if(d.t===MP.id)mpOnHit(p,d);return}
   if(ev==='kill'){if(typeof d.k==='string')mpOnKill(p,d);return}
@@ -7889,7 +7890,7 @@ function mpUpdate(dt){linkUpdate(dt);
       if(hyp(gx-p.x,gz-p.z)>25){p.x=gx;p.z=gz}else{p.x+=(gx-p.x)*kk;p.z+=(gz-p.z)*kk}p.y+=(p.ty-p.y)*kk;p.yaw+=angd(p.yaw,gy)*kk}
     else{const k=1-Math.exp(-9*dt);p.x+=(p.tx-p.x)*k;p.z+=(p.tz-p.z)*k;p.y+=(p.ty-p.y)*k;p.yaw+=angd(p.yaw,p.tyaw)*k}p.ph+=dt*p.sp*9;if(p.sayT>0)p.sayT-=dt}
   MP.sendT-=dt;if(MP.sendT<=0&&MP.ready){const c=P.car;MP.sendT=c?(c.pass?.07:.1):.2;
-    mpSend('pos',{i:MP.id,ho:homeOpenT(),x:+(c?c.x:P.x).toFixed(2),z:+(c?c.z:P.z).toFixed(2),y:+(c?c.y:P.y).toFixed(2),w:+(c?c.yaw:P.yaw).toFixed(3),vx:c?+c.vx.toFixed(2):0,vz:c?+c.vz.toFixed(2):0,yr:c?+(c.yawRate||0).toFixed(3):0,s:c?0:+(P.sp||0).toFixed(2),p:c?0:P.wpn,c:c?c.type:null,k:c?c.col:null,l:c&&c.locked?1:0,r:MP.ride||null,n:MP.nick,sk:plOut(),bo:isBoss()?1:0,a:MP.a,b:MP.b,wv:+(game.wanted||0).toFixed(2),gr:SHOPCARS.filter(t=>P.garage[t]).join(',')})}
+    mpSend('pos',{i:MP.id,ho:homeOpenT(),x:+(c?c.x:P.x).toFixed(2),z:+(c?c.z:P.z).toFixed(2),y:+(c?c.y:P.y).toFixed(2),w:+(c?c.yaw:P.yaw).toFixed(3),vx:c?+c.vx.toFixed(2):0,vz:c?+c.vz.toFixed(2):0,yr:c?+(c.yawRate||0).toFixed(3):0,s:c?0:+(P.sp||0).toFixed(2),p:c?0:P.wpn,c:c?c.type:null,k:c?c.col:null,l:c&&c.locked?1:0,r:MP.ride||null,n:MP.nick,sk:plOut(),bo:isBoss()?1:0,st:staffName()?1:0,sh:staffName()&&MP.shield?1:0,a:MP.a,b:MP.b,wv:+(game.wanted||0).toFixed(2),gr:SHOPCARS.filter(t=>P.garage[t]).join(',')})}
   if(isBoss()){MP.pvpSend=(MP.pvpSend||0)-dt;if(MP.pvpSend<=0){MP.pvpSend=6;if(!MP.pvpT)MP.pvpT=Date.now();mpSend('pvp',{i:MP.id,m:MP.pvp,ts:MP.pvpT,sh:!!MP.shield})}}
   mpHud()}
 // ---------- combat entre joueurs ----------
@@ -7897,12 +7898,12 @@ function mpUpdate(dt){linkUpdate(dt);
 const PVP_TXT={all:'⚔️ PvP : tout le monde',boss:'👑 PvP : BIGBOSS seulement',off:'🕊️ PvP désactivé'};
 function isBoss(){const a=ACC();return!!(a&&a.p.toLowerCase()==='bigboss'&&CLOUD.pulled&&CLOUD.st!=='badlogin')}
 function mpCanHurt(){return MP.pvp==='all'||(MP.pvp==='boss'&&isBoss())}
-function mpShield(){if(!isBoss())return;MP.shield=!MP.shield;try{localStorage.setItem('vf-shield',MP.shield?'1':'0')}catch(e){}mpSend('pvp',{i:MP.id,m:MP.pvp,ts:MP.pvpT||Date.now(),sh:MP.shield});say(MP.shield?'🛡️ Tu es protégé : personne ne peut te blesser':'⚔️ Tu participes au PvP : les joueurs peuvent te blesser',2.8);pvpLabel()}
+function mpShield(){if(!staffName())return;MP.shield=!MP.shield;try{localStorage.setItem('vf-shield',MP.shield?'1':'0')}catch(e){}if(isBoss())mpSend('pvp',{i:MP.id,m:MP.pvp,ts:MP.pvpT||Date.now(),sh:MP.shield});else mpSend('shd',{i:MP.id,sh:MP.shield?1:0});say(MP.shield?'🛡️ Tu es protégé : personne ne peut te blesser':'⚔️ Tu participes au PvP : les joueurs peuvent te blesser',2.8);pvpLabel()}
 function mpSetPvp(m){if(!isBoss())return;MP.pvp=m;MP.pvpT=Date.now();mpSend('pvp',{i:MP.id,m,ts:MP.pvpT,sh:!!MP.shield});say(PVP_TXT[m],2.5);pvpLabel()}
-function pvpLabel(){const bo=MP.on&&isBoss(),b=document.getElementById('pvpBtn'),sb=document.getElementById('shBtn');if(sb){sb.style.display=bo?'':'none';sb.textContent=MP.shield?'🛡️ Protégé (touche pour participer au PvP)':'⚔️ Je participe au PvP (touche pour être protégé)'}document.body.classList.toggle('boss',bo);if(b){b.style.display=bo?'':'none';b.textContent=PVP_TXT[MP.pvp]}const c=document.getElementById('pvpChip');if(c)c.textContent=PVP_TXT[MP.pvp]+' · changer'}
-function mpHit(p,d,zone){if(!MP.on||!p||d<=0||p.id===MP.ride)return;if(p.boss&&p.shield){if(!game.pvpMsgT||game.t-game.pvpMsgT>4){game.pvpMsgT=game.t;say('🛡️ BIGBOSS est protégé : tu ne peux pas le blesser',2)}return}if(MP.crew&&p.crew===MP.crew){if(!game.pvpMsgT||game.t-game.pvpMsgT>4){game.pvpMsgT=game.t;say('🤝 '+pN(p)+' est dans ton gang : tir ami désactivé',2)}return}if(!mpCanHurt()){if(!game.pvpMsgT||game.t-game.pvpMsgT>5){game.pvpMsgT=game.t;say(MP.pvp==='off'?'🕊️ Le PvP est désactivé par BIGBOSS':'👑 Seul BIGBOSS peut blesser les joueurs',2)}return}d=Math.min(300,Math.round(d));p.flash=.3;mpSend('hit',{i:MP.id,t:p.id,d,z:zone||'torso'});
+function pvpLabel(){const bo=MP.on&&isBoss(),b=document.getElementById('pvpBtn'),sb=document.getElementById('shBtn');if(sb){sb.style.display=MP.on&&staffName()?'':'none';sb.textContent=MP.shield?'🛡️ Protégé (touche pour participer au PvP)':'⚔️ Je participe au PvP (touche pour être protégé)'}document.body.classList.toggle('boss',bo);if(b){b.style.display=bo?'':'none';b.textContent=PVP_TXT[MP.pvp]}const c=document.getElementById('pvpChip');if(c)c.textContent=PVP_TXT[MP.pvp]+' · changer'}
+function mpHit(p,d,zone){if(!MP.on||!p||d<=0||p.id===MP.ride)return;if((p.boss||p.staff)&&p.shield){if(!game.pvpMsgT||game.t-game.pvpMsgT>4){game.pvpMsgT=game.t;say('🛡️ '+(p.boss?'BIGBOSS':pN(p))+' est protégé : tu ne peux pas le blesser',2)}return}if(MP.crew&&p.crew===MP.crew){if(!game.pvpMsgT||game.t-game.pvpMsgT>4){game.pvpMsgT=game.t;say('🤝 '+pN(p)+' est dans ton gang : tir ami désactivé',2)}return}if(!mpCanHurt()){if(!game.pvpMsgT||game.t-game.pvpMsgT>5){game.pvpMsgT=game.t;say(MP.pvp==='off'?'🕊️ Le PvP est désactivé par BIGBOSS':'👑 Seul BIGBOSS peut blesser les joueurs',2)}return}d=Math.min(300,Math.round(d));p.flash=.3;mpSend('hit',{i:MP.id,t:p.id,d,z:zone||'torso'});
   if(!game.hmT||game.t-game.hmT>.15){game.hmT=game.t;sfx('hit')}}
-function mpOnHit(p,d){if(!(MP.pvp==='all'||(MP.pvp==='boss'&&p.boss)))return;if(isBoss()&&MP.shield)return;if(MP.crew&&p.crew===MP.crew)return;const dmg=clamp(d.d|0,0,300);if(P.dead||game.state!=='play'||P.x<-1000)return;const was=P.dead;
+function mpOnHit(p,d){if(!(MP.pvp==='all'||(MP.pvp==='boss'&&p.boss)))return;if(staffName()&&MP.shield)return;if(MP.crew&&p.crew===MP.crew)return;const dmg=clamp(d.d|0,0,300);if(P.dead||game.state!=='play'||P.x<-1000)return;const was=P.dead;
   if(P.car&&!P.car.s.air){hurtCar(P.car,dmg*(P.car.s.bike?1.4:1.75));if(P.car.s.bike){P.hp-=dmg*.15;if(P.hp<=0&&!P.dead)killPlayer()}P.hitFlash=.6}else hurtPlayer(dmg*(d.z==='head'?1.6:1));
   if(!was&&P.dead){const st=!!staffName();let v=Math.floor(max(0,game.money)*.05);if(st)v=min(v,STAFF_KILL_MAX);game.money-=v;mpSend('kill',{i:MP.id,k:p.id,v});say('💀 '+pN(p)+' t’a éliminé et t’a pris '+(st?'':'5 % de ta fortune ')+'('+fmt$(v)+(st?', maximum 5 000 $ pour le staff':'')+') !',4);saveGame()}}
 function mpOnKill(p,d){const victim=p,killer=d.k===MP.id?null:MP.players.get(d.k);
@@ -10374,7 +10375,7 @@ function titleCam(dt){const a=game.t*.07,r=70;CAM.x=SPAWN.x+cos(a)*r;CAM.z=SPAWN
     catch(e){m.textContent='Impossible de joindre le serveur'}b.disabled=false}};
   document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go()})();
 // ---------- version du jeu + mise à jour obligatoire ----------
-const GAME_VER='1.1.62',GAME_DATE='10/12/2026';
+const GAME_VER='1.1.63',GAME_DATE='10/12/2026';
 (function(){const t=document.createElement('div');t.id='verTag';t.textContent='Ville Folle 3D · v'+GAME_VER+' · '+GAME_DATE;t.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(2px + env(safe-area-inset-bottom));z-index:9999;font:600 10.5px system-ui,sans-serif;color:#fff;opacity:.55;text-shadow:0 1px 2px #000;pointer-events:none;white-space:nowrap';(document.body?Promise.resolve():new Promise(r=>addEventListener('DOMContentLoaded',r))).then(()=>document.body.appendChild(t))})();
 const verNum=v=>String(v||'0').split('.').map(n=>parseInt(n,10)||0);
 function verNewer(a,b){const A=verNum(a),B=verNum(b);for(let i=0;i<Math.max(A.length,B.length);i++){if((A[i]||0)>(B[i]||0))return true;if((A[i]||0)<(B[i]||0))return false}return false}

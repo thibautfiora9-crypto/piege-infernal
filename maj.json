@@ -116,6 +116,15 @@
   },
   "updates": [
     {
+      "t": "2026-12-10T18:00:00+01:00",
+      "title": "🛡️ Version 1.1.63 : les 3 admins choisissent s’ils font le PvP",
+      "items": [
+        "🛡️ BIGBOSS, samsam et prepus ont maintenant le bouton « Protégé / Je participe au PvP » dans le menu pause en multijoueur",
+        "⚔️ Un admin protégé ne peut pas être blessé par les joueurs : ils voient « 🛡️ … est protégé »",
+        "🎮 Seul BIGBOSS règle toujours le mode PvP pour tout le monde"
+      ]
+    },
+    {
       "t": "2026-12-10T17:00:00+01:00",
       "title": "🛩️ Version 1.1.62 : l’Avion de chasse en vrai modèle 3D",
       "items": [
