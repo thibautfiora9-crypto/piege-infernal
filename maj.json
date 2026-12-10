@@ -116,6 +116,15 @@
   },
   "updates": [
     {
+      "t": "2026-12-10T15:00:00+01:00",
+      "title": "🏍️ Version 1.1.60 : la Moto sport en vrai modèle 3D",
+      "items": [
+        "🏍️ La Moto sport a un tout nouveau modèle 3D détaillé : carénage blanc, bleu et rouge, moteur, échappement, fourche dorée",
+        "🛣️ Tu la croises aussi dans la circulation",
+        "🙌 Modèle 3D créé par BIGBOSS avec Meshy"
+      ]
+    },
+    {
       "t": "2026-12-10T14:00:00+01:00",
       "title": "🧍 Version 1.1.59 : un perso réaliste en 3D",
       "items": [
