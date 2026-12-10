@@ -4394,33 +4394,12 @@ const XG=(()=>{const g={},W=[1,1,1];
   for(const D of[CGEO,CGEOH,XG])for(const k in D)hd(D[k])})();
 const STAFF=['bigboss','samsam','prepus'],STAFF_KILL_MAX=5000; // tuer un admin ou semi-admin rapporte au plus 5 000 $
 const OUTFITS={
-  ninja:{n:'🥷 Ninja',L:{shirt:[.08,.08,.1],pants:[.08,.08,.1],shoe:[.05,.05,.05],cap:null,jacket:null,ninja:[.08,.08,.1],band:[.8,.1,.1]}},
-  cowboy:{n:'🤠 Cowboy',L:{shirt:[.75,.35,.2],jacket:[.42,.26,.13],pants:[.25,.33,.55],shoe:[.35,.2,.1],cap:null,hat:[.45,.28,.14]}},
-  astro:{n:'🧑‍🚀 Astronaute',L:{shirt:[.92,.92,.94],pants:[.9,.9,.92],shoe:[.75,.75,.78],cap:null,jacket:null,helm:[.95,.95,.97],visor:[.85,.6,.15],pack:[.85,.85,.88]}},
-  hero:{n:'🦸 Super-héros',L:{shirt:[.12,.3,.85],pants:[.12,.3,.85],shoe:[.8,.1,.1],cap:null,jacket:null,cape:[.85,.1,.12]}},
-  renne:{n:'🦌 Renne',x:'renne',L:{shirt:[.45,.28,.15],pants:[.38,.23,.12],shoe:[.15,.1,.06],cap:null,jacket:null,deer:[.45,.28,.15]}},
-  hockey:{n:'🏒 Maillot des Flammes',x:'hockey',L:{shirt:[.84,.16,.16],pants:[.07,.07,.08],shoe:[.95,.95,.95],cap:null,jacket:null}},
-  foot:{n:'⚽ Maillot du FC Folle',x:'foot',L:{shirt:[.1,.35,.85],pants:[.95,.95,.95],shoe:[.1,.1,.1],cap:null,jacket:null}},
-  lutin:{n:'🧝 Lutin',x:'lutin',L:{shirt:[.1,.55,.2],pants:[.75,.08,.1],shoe:[.75,.08,.1],cap:null,jacket:null,elf:[.1,.55,.2],elfT:[.95,.95,.95],elfE:1}},
-  neige:{n:'⛄ Bonhomme de neige',x:'neige',L:{skin:[.96,.97,1],shirt:[.96,.97,1],pants:[.96,.97,1],shoe:[.2,.2,.22],hair:[.96,.97,1],cap:null,jacket:null,tie:null,tophat:[.08,.08,.1],carrot:1,scarf:[.85,.1,.12],beard:false}},
-  noel:{n:'🎅 Père Noël',x:'noel',L:{shirt:[.8,.06,.08],jacket:[.8,.06,.08],pants:[.8,.06,.08],shoe:[.08,.08,.08],hair:[.97,.97,.97],beard:true,cap:null,tie:null,elf:[.8,.06,.08],elfT:[.97,.97,.97]}},
-  skieur:{n:'🎿 Combinaison de ski',x:'skieur',L:{shirt:[.95,.3,.1],jacket:[.95,.3,.1],pants:[.1,.12,.2],shoe:[.95,.95,.95],cap:[.1,.12,.2],tie:null,visor:[1,.7,.2],scarf:[.1,.45,.95]}},
   alien:{n:'👽 Alien',x:'alien',L:{mdl:'alien',skin:[.35,.85,.4],shirt:[.18,.2,.26],pants:[.18,.2,.26],hair:[.35,.85,.4],shoe:[.1,.1,.12],cap:null,jacket:null,visor:[.2,1,.4]}},
-  varsity:{n:'🧥 Blouson universitaire',L:{shirt:[.95,.95,.95],jacket:[.06,.06,.08],pants:[.16,.22,.36],shoe:[.96,.96,.96],cap:null,tie:null,dress:null,shades:1,chain:0,dreads:0}},
-  street:{n:'🧢 Style street',L:{shirt:[.96,.96,.96],jacket:null,pants:[.08,.08,.09],shorts:true,shoe:[.96,.96,.96],cap:[.07,.07,.08],tie:null,dress:null,chain:1,shades:0,dreads:0}},
-  maillot:{n:'👕 Maillot vert & dreads',L:{shirt:[.17,.36,.2],jacket:null,pants:[.74,.65,.48],shoe:[.96,.96,.96],cap:null,tie:null,dress:null,hair:[.08,.06,.05],dreads:1,chain:1,shades:0}},
-  costard:{n:'🕶️ Costume & lunettes noires',L:{shirt:[.97,.97,.97],jacket:[.05,.05,.06],tie:[.04,.04,.05],pants:[.05,.05,.06],shoe:[.03,.03,.03],cap:null,dress:null,shades:1,chain:0,dreads:0}},
-  soiree:{n:'👗 Robe de soirée rouge',L:{dress:[.75,.06,.1],dressLen:1,shirt:[.75,.06,.1],jacket:null,tie:null,pants:[.85,.7,.6],shoe:[.06,.06,.06],cap:null,hairLong:true,hair:[.92,.8,.55],shades:0,chain:0,dreads:0}},
   bb1:{n:'🧥 Blouson en cuir & jean',L:{mdl:'skin1',shirt:[.92,.92,.92],jacket:[.06,.06,.07],pants:[.3,.4,.58],shoe:[.06,.06,.06],hair:[.12,.08,.06],hairLong:true,cap:null,tie:null,dress:null,shades:0,chain:0,dreads:0}},
   bb2:{n:'🤵 Costume gris',L:{mdl:'skin2',shirt:[.95,.95,.95],jacket:[.2,.2,.22],pants:[.2,.2,.22],shoe:[.04,.04,.04],hair:[.07,.06,.05],cap:null,tie:null,dress:null,shades:0,chain:0,dreads:0}},
   bb3:{n:'🏍️ Combinaison de moto',L:{mdl:'skin3',shirt:[.08,.08,.09],jacket:[.08,.08,.09],pants:[.08,.08,.09],shoe:[.06,.06,.06],hair:[.14,.09,.06],hairLong:true,cap:null,tie:null,dress:null,shades:0,chain:0,dreads:0}},
   bb4:{n:'😷 Cagoule noire',L:{mdl:'skin4',shirt:[.1,.1,.11],jacket:[.1,.1,.11],pants:[.12,.12,.13],shoe:[.9,.9,.9],hair:[.1,.1,.1],cap:null,tie:null,dress:null,shades:0,chain:0,dreads:0}},
-  reel:{n:'🧍 Perso réaliste (blouson bleu)',L:{mdl:'perso',shirt:[.9,.9,.9],jacket:[.1,.13,.25],pants:[.12,.18,.32],shoe:[.95,.95,.95],hair:[.15,.1,.07],cap:null,tie:null,dress:null,hairLong:false,shades:0,chain:0,dreads:0}},
-  ete:{n:'😎 Look d’été',L:{shirt:[.07,.07,.08],jacket:null,tie:null,pants:[.35,.5,.72],shoe:[.96,.96,.96],cap:null,dress:null,hairLong:true,hair:[.1,.07,.05],shades:1,chain:0,dreads:0}},
-  zombie:{n:'🧟 Zombie',L:{skin:[.55,.72,.45],shirt:[.45,.42,.35],pants:[.3,.28,.25],hair:[.2,.22,.15],shoe:[.2,.18,.15],cap:null,jacket:null}},
-  bigboss:{n:'👑 Roi BIGBOSS',only:'bigboss',L:{shirt:[.08,.08,.09],jacket:[1,.78,.15],pants:[.08,.08,.09],shoe:[1,.78,.15],tie:[.75,.05,.08],cape:[.75,.05,.08],crown:1,cap:null}},
-  samsam:{n:'🏆 Légende Samsam',only:'samsam',L:{shirt:[1,.76,0],jacket:[.48,.17,.75],pants:[.48,.17,.75],shoe:[1,.76,0],cape:[1,.76,0],hat:[.48,.17,.75],cap:null}},
-  prepus:{n:'⚡ Prepus Néon',only:'prepus',L:{shirt:[.1,.9,1],jacket:[.06,.06,.08],pants:[.06,.06,.08],shoe:[.1,.9,1],cape:[.1,.9,1],helm:[.08,.08,.1],visor:[.1,.9,1],cap:null}}};
+  reel:{n:'🧍 Perso réaliste (blouson bleu)',L:{mdl:'perso',shirt:[.9,.9,.9],jacket:[.1,.13,.25],pants:[.12,.18,.32],shoe:[.95,.95,.95],hair:[.15,.1,.07],cap:null,tie:null,dress:null,hairLong:false,shades:0,chain:0,dreads:0}}};
 // skin exclusif : seulement si le serveur a vérifié le compte (pseudo + PIN)
 function staffName(){const a=ACC();if(!a||!a.p||!CLOUD.pulled||CLOUD.st==='badlogin')return'';const n=String(a.p).toLowerCase();return STAFF.includes(n)?n:''}
 function hasX(k){return (game.xs||[]).includes(k)||(k==='renne'&&!!(game.adv&&game.adv.r))}
@@ -5583,8 +5562,8 @@ function achRender(){const n=ACH.filter(a=>game.ach[a[0]]).length;let h=dchRende
   for(const[id,nm,d,f,r]of ACH){const ok=game.ach[id];h+='<div class="it'+(ok?' foc':'')+'" style="'+(ok?'':'opacity:.6')+'"><div class="tx"><b>'+(ok?nm+' ✓':'🔒 '+nm.replace(/^\S+\s/,''))+'</b><small>'+d+' · '+fmt$(r)+'</small></div></div>'}return h}
 // ---------- récompense quotidienne ----------
 // ---------- calendrier de l'Avent (1er au 24 décembre, date du serveur) ----------
-const ADV=[5000,'ammo',10000,'armor',15000,'ammo',20000,'lutin',25000,'ammo',30000,'xcar',35000,'ammo',40000,'neige',45000,'ammo',50000,'armor',75000,'ammo',100000,'renne'];
-const XSK=[['lutin','Case du 8 décembre du calendrier de l’Avent (Pause → 🎄 Calendrier)'],['neige','Case du 16 décembre du calendrier de l’Avent'],['renne','Case du 24 décembre du calendrier de l’Avent'],['noel','Trouve les 50 cadeaux cachés en ville en décembre']];
+const ADV=[5000,'ammo',10000,'armor',15000,'ammo',20000,'ammo',25000,'ammo',30000,'xcar',35000,'ammo',40000,'armor',45000,'ammo',50000,'armor',75000,'ammo',100000,200000];
+const XSK=[];const XSK_OLD=[['lutin','Case du 8 décembre du calendrier de l’Avent (Pause → 🎄 Calendrier)'],['neige','Case du 16 décembre du calendrier de l’Avent'],['renne','Case du 24 décembre du calendrier de l’Avent'],['noel','Trouve les 50 cadeaux cachés en ville en décembre']];
 function xGive(k){game.xs=game.xs||[];if(!game.xs.includes(k))game.xs.push(k)}
 let ADV_NOW=null;
 async function advDate(){if(ADV_NOW)return ADV_NOW;try{const r=await fetch('version.json?adv='+Date.now(),{cache:'no-store'}),h=r.headers.get('date');if(h){const d=new Date(h);if(!isNaN(d)){ADV_NOW={d,at:performance.now()};return ADV_NOW}}}catch(e){}return null}
@@ -5644,7 +5623,7 @@ function xmasUpdate(dt){XM.t-=dt;if(XM.t<=0){XM.t=5;const on=xmasOn();if(on&&!XM
   if(!XM.on||game.state!=='play'||P.dead)return;const G=giftState();if(!G)return;const L=giftPts(),px=P.car?P.car.x:P.x,pz=P.car?P.car.z:P.z;
   for(let i=0;i<L.length;i++){const g=L[i];if(abs(g.x-px)>3||abs(g.z-pz)>3||G.g.includes(i))continue;if(hyp(g.x-px,g.z-pz)>2.4)continue;
     G.g.push(i);const n=G.g.length;sfx('cash');if(game.wp&&game.wp.name==='🎁 Cadeau')game.wp=null;
-    if(n>=50&&!hasX('noel')){xGive('noel');game.money+=50000;sfx('win');bigMsg('🎅 Les 50 cadeaux !','<small>Skin Père Noël débloqué + 50 000 $ · équipe-le au magasin de vêtements</small>',6,'#ffd84a')}
+    if(n>=50&&!hasX('noel')){xGive('noel');game.money+=50000;sfx('win');bigMsg('🎅 Les 50 cadeaux !','<small>+ 50 000 $</small>',6,'#ffd84a')}
     else{const v=[500,1000,1500,2000][i%4];game.money+=v;bigMsg('🎁 Cadeau '+n+' / 50','<small>+'+fmt$(v)+(n<50?' · encore '+(50-n)+' à trouver (Pause → 🎄 Calendrier → 📍)':'')+'</small>',2.4,'#ff5a5a')}
     saveGame()}}
 function drawXmas(){if(!XM.on||!XM.trees)return;const t=gtime.t;
@@ -8308,8 +8287,8 @@ function outRender(){const me=staffName(),cur=P.look.out==='own'?'own':plOut();
   const xo=XSK.filter(q=>hasX(q[0])),xl=XSK.filter(q=>!hasX(q[0]));
   if(xo.length)h+='<div class="it"><div class="tx"><b>🎄 Skins de Noël</b><small>Gagnés pendant l’event de Noël</small></div><div class="bt2">'+xo.map(q=>b(q[0],OUTFITS[q[0]].n)).join('')+'</div></div>';
   for(const q of xl)h+='<div class="it"><div class="tx"><b>🔒 '+OUTFITS[q[0]].n+'</b><small>'+q[1]+'</small></div></div>';
-  if(me)h+='<div class="it"><div class="tx"><b>✨ Ton skin exclusif</b><small>Personne d’autre ne peut l’avoir</small></div><div class="bt2">'+b(me,OUTFITS[me].n)+'</div></div>';
-  else h+='<div class="it"><div class="tx"><b>🔒 Skins exclusifs</b><small>Réservés à BIGBOSS, samsam et prepus : impossibles à avoir</small></div></div>';
+  if(me&&OUTFITS[me])h+='<div class="it"><div class="tx"><b>✨ Ton skin exclusif</b><small>Personne d’autre ne peut l’avoir</small></div><div class="bt2">'+b(me,OUTFITS[me].n)+'</div></div>';
+
   return h}
 function styleBuy(t,j){
   if(t==='out'){const f=OUTFITS[j];if(j&&j!=='own'&&(!f||(f.only&&staffName()!==f.only)||(f.x&&!hasX(f.x))))return;P.look.out=j||'';sfx('pick');shopMsg(f?'Skin '+f.n+' équipé !':'Tu reprends ton look');shopRender();saveGame();return}
@@ -8575,9 +8554,7 @@ function x11Arena(R){if(!R)return;const I=R.I;
   {const p=R.pt(-36,52);POIS.push({id:'ar_vest',x:p.x,z:p.z,r:2.2,prompt:'🚿 Vestiaires des Flammes',act:()=>say(pick(['🏒 « Ce soir on gagne, les gars ! »','🏒 « Le coach dit : on attaque à fond ! »','🏒 « Tu veux un autographe ? ✍️ »','🏒 « Mes patins sont aiguisés comme jamais ! »']),2.6),y:1.2,l:-1})}
   for(let v=44;v<70;v+=8)for(const s of[-1,1])R.solid(s*22-.6,v,s*22+.6,v+.6,.15,.45,[.4,.25,.15]);
   RINKX.ok=1}
-XSH.x_arena={t:'🛍️ BOUTIQUE DE L’ARÈNE',r:()=>xIt('🏒 Maillot des Flammes','Le maillot rouge de l’équipe de hockey · se met dans ton look','',null)+'<div class="it"><div class="bt2">'+xBtn('x_arena','hockey',hasX('hockey')?'✔ Déjà à toi':'Acheter · 300 $',hasX('hockey')||game.money<300)+'</div></div>'+
-  xIt('⚽ Maillot du FC Folle','Le maillot bleu du club de foot du stade','',null)+'<div class="it"><div class="bt2">'+xBtn('x_arena','foot',hasX('foot')?'✔ Déjà à toi':'Acheter · 300 $',hasX('foot')||game.money<300)+'</div></div>',
-  a:v=>{if(!['hockey','foot'].includes(v)||hasX(v)||game.money<300)return;game.money-=300;xGive(v);sfx('cash');shopMsg('👕 Maillot acheté ! Mets-le dans ton look (téléphone → 👕)');saveGame();shopRender()}};
+XSH.x_arena={t:'🛍️ BOUTIQUE DE L’ARÈNE',r:()=>'<div class="it"><div class="tx"><b>Rien à vendre pour le moment</b><small>Reviens plus tard !</small></div></div>',a:v=>{}};
 
 // ---------- stade de foot (idée 11) ----------
 const SX=125,SZ=1500,FOOT={on:false,sc:[0,0],b:null,pl:[],cheer:0};
@@ -9434,13 +9411,11 @@ function airDraw(t){const c=t%90;let x,y,z=1282,yw=PI/2,pt=0;if(c<30){const u=c;
 XSH.x_ski={t:'🎿 MAGASIN DE SKI FOLLE-NEIGE',r:()=>{const X=X2();return xIt('🎿 Tout pour la glisse','Achète ton matériel, il est à toi pour toujours. Tu choisis skis ou snowboard avant chaque descente.',null,'#5ac8ff')+
     '<div class="it"><div class="tx"><b>🏂 Snowboard</b><small>'+(X.sbB?'À toi · '+(X.sbOn?'tu descends en snowboard':'tu descends à skis'):'Une planche pour descendre les pistes en snowboard')+'</small></div><div class="bt2">'+(X.sbB?xBtn('x_ski','sb',X.sbOn?'⛷️ Mettre les skis':'🏂 Prendre le snowboard'):xBtn('x_ski','buysb','Acheter · 400 $',game.money<400))+'</div></div>'+
     '<div class="it"><div class="tx"><b>✨ Skis et planche dorés</b><small>'+(X.skG?'À toi : ton matériel brille !':'Pour frimer sur les pistes')+'</small></div><div class="bt2">'+(X.skG?'✅':xBtn('x_ski','gold','Acheter · 2 000 $',game.money<2000))+'</div></div>'+
-    '<div class="it"><div class="tx"><b>🎿 Combinaison de ski</b><small>'+(hasX('skieur')?'À toi : équipe-la dans « Mon style »':'Skin orange avec masque et écharpe')+'</small></div><div class="bt2">'+(hasX('skieur')?'✅':xBtn('x_ski','suit','Acheter · 800 $',game.money<800))+'</div></div>'+
     '<div class="it"><div class="tx"><b>☕ Chocolat chaud</b><small>+20 PV</small></div><div class="bt2">'+xBtn('x_ski','choc','5 $',game.money<5)+'</div></div>'},
   a:v=>{const X=X2(),buy=n=>{if(game.money<n)return false;game.money-=n;sfx('cash');return true};
     if(v==='buysb'&&!X.sbB&&buy(400)){X.sbB=1;X.sbOn=1;shopMsg('🏂 Snowboard acheté ! Ta prochaine descente se fait en snowboard.')}
     else if(v==='sb'&&X.sbB){X.sbOn=X.sbOn?0:1;sfx('pick');shopMsg(X.sbOn?'🏂 Snowboard choisi':'⛷️ Skis choisis')}
     else if(v==='gold'&&!X.skG&&buy(2000)){X.skG=1;shopMsg('✨ Matériel doré !')}
-    else if(v==='suit'&&!hasX('skieur')&&buy(800)){xGive('skieur');shopMsg('🎿 Combinaison achetée ! Équipe-la dans « Mon style ».')}
     else if(v==='choc'&&buy(5)){P.hp=min(100,P.hp+20);shopMsg('☕ Miam ! +20 PV')}
     saveGame();shopRender()}};
 const PIS2=[{id:'v',n:'🟢 Piste verte',ph:PI/2+.62,w:12,ng:6,gl:4,c:[.2,.75,.3]},{id:'r',n:'🔴 Piste rouge',ph:PI/2,w:10,ng:8,gl:6,c:[.9,.15,.15]},{id:'n',n:'⚫ Piste noire',ph:PI/2-.62,w:8,ng:10,gl:6.5,c:[.08,.08,.1]}];
@@ -10421,7 +10396,7 @@ function titleCam(dt){const a=game.t*.07,r=70;CAM.x=SPAWN.x+cos(a)*r;CAM.z=SPAWN
     catch(e){m.textContent='Impossible de joindre le serveur'}b.disabled=false}};
   document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go()})();
 // ---------- version du jeu + mise à jour obligatoire ----------
-const GAME_VER='1.1.70',GAME_DATE='10/12/2026';
+const GAME_VER='1.1.71',GAME_DATE='10/12/2026';
 (function(){const t=document.createElement('div');t.id='verTag';t.textContent='Ville Folle 3D · v'+GAME_VER+' · '+GAME_DATE;t.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(2px + env(safe-area-inset-bottom));z-index:9999;font:600 10.5px system-ui,sans-serif;color:#fff;opacity:.55;text-shadow:0 1px 2px #000;pointer-events:none;white-space:nowrap';(document.body?Promise.resolve():new Promise(r=>addEventListener('DOMContentLoaded',r))).then(()=>document.body.appendChild(t))})();
 const verNum=v=>String(v||'0').split('.').map(n=>parseInt(n,10)||0);
 function verNewer(a,b){const A=verNum(a),B=verNum(b);for(let i=0;i<Math.max(A.length,B.length);i++){if((A[i]||0)>(B[i]||0))return true;if((A[i]||0)<(B[i]||0))return false}return false}

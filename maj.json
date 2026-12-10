@@ -116,6 +116,16 @@
   },
   "updates": [
     {
+      "t": "2026-12-10T17:30:00+01:00",
+      "title": "🎭 Version 1.1.71 : que les skins de BIGBOSS",
+      "items": [
+        "Les anciens skins dessinés sont enlevés (ninja, cowboy, astronaute, skins de Noël, maillots, skins exclusifs…).",
+        "Il reste les skins réalistes de BIGBOSS : Perso réaliste, Blouson en cuir & jean, Costume gris, Combinaison de moto, Cagoule noire et Alien.",
+        "Si tu portais un skin enlevé, tu as le Perso réaliste.",
+        "Calendrier de l'Avent : les cases skins donnent maintenant des munitions, un gilet ou de l'argent. 50 cadeaux trouvés = 50 000 $."
+      ]
+    },
+    {
       "t": "2026-12-10T16:30:00+01:00",
       "title": "🏃 Version 1.1.70 : course réaliste, hélico de police, moto et alien",
       "items": [
