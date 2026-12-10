@@ -1,6 +1,11 @@
 {
   "info": "Demandes de BIGBOSS (le propriétaire du site). Elles sont traitées en priorité à la mise à jour de chaque soir. Les demandes faites sont déplacées dans « faites ».",
-  "demandes": [],
+  "demandes": [
+    {
+      "date": "2026-12-10",
+      "texte": "Ville Folle 3D : quand BIGBOSS aura envoyé tous ses modèles 3D Meshy, enlever tous les véhicules dessinés par Claude (garder seulement ceux de BIGBOSS). À faire seulement quand BIGBOSS dit que c'est le moment. Proposition : remplacer leur look par un modèle Meshy plutôt que les supprimer, pour que les joueurs ne perdent pas ce qu'ils ont acheté."
+    }
+  ],
   "faites": [
     {
       "date": "2026-11-30",
