@@ -117,6 +117,18 @@
   "updates": [
     {
       "t": "10/12/2026",
+      "title": "🛠️ Version 1.1.73 : grosse révision",
+      "items": [
+        "La touche J ouvre enfin les missions (avant elle ne marchait qu'en voiture de police)",
+        "Viser avec V ne fait plus venir ta voiture favorite : la voiture favorite passe sur la touche L",
+        "Sur téléphone, les boutons ne se chevauchent plus (voiture, radio, téléphone, tirer, langue)",
+        "Sur téléphone, le compteur de vitesse n'est plus caché par le texte d'aide",
+        "Sur téléphone, la barre des missions dit « touche ici » au lieu de « touche J »",
+        "Quand tu vises, la manche de ton perso a la bonne couleur"
+      ]
+    },
+    {
+      "t": "10/12/2026",
       "title": "🐛 Version 1.1.72",
       "items": [
         "Tes potes sont enfin visibles dans les banques, le casino et toutes les salles (avant ils devenaient invisibles dès qu'on entrait)",
