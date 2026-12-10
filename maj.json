@@ -116,6 +116,17 @@
   },
   "updates": [
     {
+      "t": "2026-12-10T14:00:00+01:00",
+      "title": "🎨 Version 1.1.68 : nouveaux graphismes de BIGBOSS",
+      "items": [
+        "4 nouveaux skins au magasin de vêtements : 🧥 Blouson en cuir & jean, 🤵 Costume gris, 🏍️ Combinaison de moto et 😷 Cagoule noire.",
+        "Les policiers et les militaires ont un nouveau look réaliste.",
+        "Nouveau look pour le pistolet, le fusil à pompe, le fusil de sniper, le lance-roquettes et la minigun.",
+        "Nouvelles voitures : la Supercar orange et la Voiture classique rouge (au concessionnaire et dans les rues).",
+        "Si tu avais une Ferrano, une Lambordini, une Bugatto, une Kronigsegg ou une GT, c'est maintenant une Supercar. Une limousine ou une berline de prestige devient une Voiture classique."
+      ]
+    },
+    {
       "t": "2026-12-10T12:30:00+01:00",
       "title": "🚙 Version 1.1.67 : que les voitures de BIGBOSS",
       "items": [
