@@ -116,6 +116,15 @@
   },
   "updates": [
     {
+      "t": "2026-12-10T15:00:00+01:00",
+      "title": "🔫 Version 1.1.69 : que les armes de BIGBOSS",
+      "items": [
+        "La mitraillette, le fusil d'assaut et le revolver sont enlevés du jeu (armurerie et roue des armes).",
+        "Si tu les avais : mitraillette → fusil à pompe, fusil d'assaut → fusil de sniper, revolver → munitions de pistolet.",
+        "Les ennemis tiennent maintenant les armes de BIGBOSS."
+      ]
+    },
+    {
       "t": "2026-12-10T14:00:00+01:00",
       "title": "🎨 Version 1.1.68 : nouveaux graphismes de BIGBOSS",
       "items": [
