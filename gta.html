@@ -1613,7 +1613,7 @@ function buildGarage(bx,bz,X0,Z0,X1,Z1){
   const sv=D-t-.05;R.wallQ(I,-hw+t,sv,hw-t,sv,.15,1.2,[.1,.3,.7],[.16,.4,.85]);R.wallQ(I,-hw+t+.04,t,-hw+t+.04,D-t,.15,1.2,[.1,.3,.7],[.16,.4,.85]);R.wallQ(I,hw-t-.04,t,hw-t-.04,D-t,.15,1.2,[.1,.3,.7],[.16,.4,.85]);
   bannerPlane('AUTO FOLLE','#0f3a8a','#ffffff',R.X(0,D-t-.12),3.6,R.Z(0,D-t-.12),15,3.4,R.nx,R.nz,'#ffd60a');
   // 9 plateaux tournants + voitures d'exposition
-  const order=['motoS','super','suv','cabrio','sport',null,'neon',null,'samsam'];let k=0;
+  const order=['motoS','super','suv','cabrio','sport','moto','neon',null,'samsam'];let k=0;
   for(let row=0;row<3;row++)for(let col=0;col<3;col++){const type=order[k++];if(!type)continue;const u=-14+col*14,v=10+row*9.2,x=R.X(u,v),z=R.Z(u,v),s=VT[type];
     I.addMesh(cylMB(3.7,3.7,.2,24),sMat(x,.15,z,1,1,1),[.18,.2,.26]);I.addMesh(cylMB(3.35,3.35,.1,24),sMat(x,.35,z,1,1,1),[.9,.92,.98]);
     addCirc(x,z,3.0,1.9);DISPLAY.push({x,z,type,col:s.cols[0],off:rnd(0,6)});
@@ -3667,9 +3667,9 @@ const VT={
   yacht:{L:24,W:6.6,vmax:34,acc:7.5,brake:7,steer:.4,wb:13,boat:1,price:750000,cols:['#f8f9fa','#111827','#1d3fbf'],name:'Yacht'}
 };
 const HYPER={agent:{w:[.08,.08,.1],s:[.75,.6,.2]},hkoen:{w:[.1,.1,.12],s:[1,.42,0]},hbug:{w:[.1,.1,.12],s:[.1,.2,.6]},hlam:{w:[.05,.05,.05],s:[.55,.8,.1]},hfer:{w:[.6,.05,.05],s:[.95,.8,.1]}};
-const SHOPCARS=['suv','cabrio','sport','super','motoS','neon','samsam','tank','helip','jet','pjet','boat','yacht','sub','plow','ufo'];
+const SHOPCARS=['suv','cabrio','sport','super','moto','motoS','neon','samsam','tank','helip','jet','pjet','boat','yacht','sub','plow','ufo'];
 // voitures dessinées par Claude enlevées (demande de BIGBOSS) : remplacées par ses modèles
-const CARMAP={sedan:'suv',taxi:'suv',van:'suv',bus:'suv',pickup:'suv',titan:'suv',suvlux:'suv',lux:'cabrio',limo:'cabrio',mini:'sport',muscle:'sport',agent:'sport',gt:'super',hfer:'super',hlam:'super',hkoen:'super',hbug:'super',rocket:'neon',moto:'motoS'};
+const CARMAP={sedan:'suv',taxi:'suv',van:'suv',bus:'suv',pickup:'suv',titan:'suv',suvlux:'suv',lux:'cabrio',limo:'cabrio',mini:'sport',muscle:'sport',agent:'sport',gt:'super',hfer:'super',hlam:'super',hkoen:'super',hbug:'super',rocket:'neon'};
 function garMig(){const G=P.garage;for(const t in CARMAP)if(G[t]){const n=CARMAP[t];if(!G[n]){G[n]=G[t];delete G[n].hp}delete G[t]}}
 const paintMats={};function paintMat(hex,fin){const k=hex+(fin||'');if(!paintMats[k]){const t=hexc(parseInt(hex.slice(1),16));paintMats[k]=fin==='mat'?mkMat({tint:t,spec:.08,shin:8,refl:.03}):fin==='chrome'?mkMat({tint:t.map(v=>min(1,v*.75+.25)),spec:2.2,shin:160,refl:.85}):mkMat({tint:t,spec:.95,shin:90,refl:.32})}return paintMats[k]}
 const wreckMat=mkMat({tint:[.1,.1,.1],spec:.02}),detailMat=mkMat({spec:.45,shin:60,refl:.22}),detailNC=mkMat({spec:.45,shin:60,refl:.22,cull:false});
@@ -3684,7 +3684,7 @@ function loadModel(type,url){fetch(url).then(r=>r.ok?r.arrayBuffer():null).then(
   MODELS[type]={paint:new GMesh(Pm),detail:new GMesh(D),two:true}}).catch(()=>{})}
 // voiture texturée (modèle Meshy tel quel) : active seulement quand la texture est prête
 function loadTexCar(type,f){fetch('modeles/'+f+'.bin').then(r=>r.ok?r.arrayBuffer():null).then(b=>{const m=b&&vfbMesh(b,1);if(!m)return;const im=new Image();im.onload=()=>{try{MODELS[type]={tex:m,mat:mkMat({tex:mkTex(im),cull:false,spec:.7,shin:70,refl:.2,nosnow:1}),two:true};stTex=null}catch(e){}};im.src='modeles/'+f+'.jpg'}).catch(()=>{})}
-loadTexCar('sport','muscle_bb');loadTexCar('suv','suv_bb');loadTexCar('super','super_bb');loadTexCar('cabrio','classique_bb');loadTexCar('cop','suv_bb');loadModel('motoS','modeles/motosport.bin');loadModel('neon','modeles/hypercar.bin');loadModel('jet','modeles/avionchasse.bin');
+loadTexCar('sport','muscle_bb');loadTexCar('suv','suv_bb');loadTexCar('super','super_bb');loadTexCar('cabrio','classique_bb');loadTexCar('moto','moto_bb');loadTexCar('__heli','helico_bb');loadTexCar('cop','suv_bb');loadModel('motoS','modeles/motosport.bin');loadModel('neon','modeles/hypercar.bin');loadModel('jet','modeles/avionchasse.bin');
 // anneau « rectangle arrondi » (x,y) ; k pas par coin
 function rrRing(hw,yb,yt,rc,rcb,k){k=k||3;const pts=[],hh=(yt-yb)/2;rc=Math.max(.005,Math.min(rc,hw*.95,hh*.95));rcb=Math.max(.005,Math.min(rcb===undefined?rc*.5:rcb,hw*.95,hh*.95));
   const C=[[hw-rcb,yb+rcb,rcb,-PI/2],[hw-rc,yt-rc,rc,0],[-hw+rc,yt-rc,rc,PI/2],[-hw+rcb,yb+rcb,rcb,PI]];
@@ -4405,7 +4405,7 @@ const OUTFITS={
   neige:{n:'⛄ Bonhomme de neige',x:'neige',L:{skin:[.96,.97,1],shirt:[.96,.97,1],pants:[.96,.97,1],shoe:[.2,.2,.22],hair:[.96,.97,1],cap:null,jacket:null,tie:null,tophat:[.08,.08,.1],carrot:1,scarf:[.85,.1,.12],beard:false}},
   noel:{n:'🎅 Père Noël',x:'noel',L:{shirt:[.8,.06,.08],jacket:[.8,.06,.08],pants:[.8,.06,.08],shoe:[.08,.08,.08],hair:[.97,.97,.97],beard:true,cap:null,tie:null,elf:[.8,.06,.08],elfT:[.97,.97,.97]}},
   skieur:{n:'🎿 Combinaison de ski',x:'skieur',L:{shirt:[.95,.3,.1],jacket:[.95,.3,.1],pants:[.1,.12,.2],shoe:[.95,.95,.95],cap:[.1,.12,.2],tie:null,visor:[1,.7,.2],scarf:[.1,.45,.95]}},
-  alien:{n:'👽 Alien',x:'alien',L:{skin:[.35,.85,.4],shirt:[.18,.2,.26],pants:[.18,.2,.26],hair:[.35,.85,.4],shoe:[.1,.1,.12],cap:null,jacket:null,visor:[.2,1,.4]}},
+  alien:{n:'👽 Alien',x:'alien',L:{mdl:'alien',skin:[.35,.85,.4],shirt:[.18,.2,.26],pants:[.18,.2,.26],hair:[.35,.85,.4],shoe:[.1,.1,.12],cap:null,jacket:null,visor:[.2,1,.4]}},
   varsity:{n:'🧥 Blouson universitaire',L:{shirt:[.95,.95,.95],jacket:[.06,.06,.08],pants:[.16,.22,.36],shoe:[.96,.96,.96],cap:null,tie:null,dress:null,shades:1,chain:0,dreads:0}},
   street:{n:'🧢 Style street',L:{shirt:[.96,.96,.96],jacket:null,pants:[.08,.08,.09],shorts:true,shoe:[.96,.96,.96],cap:[.07,.07,.08],tie:null,dress:null,chain:1,shades:0,dreads:0}},
   maillot:{n:'👕 Maillot vert & dreads',L:{shirt:[.17,.36,.2],jacket:null,pants:[.74,.65,.48],shoe:[.96,.96,.96],cap:null,tie:null,dress:null,hair:[.08,.06,.05],dreads:1,chain:1,shades:0}},
@@ -4536,7 +4536,7 @@ function loadChar(id,url){fetch(url).then(r=>r.ok?r.arrayBuffer():null).then(buf
   CHM[id]={p:parts,J}}).catch(()=>{})}
 loadChar('perso','modeles/perso.bin');
 // skins de BIGBOSS chargés seulement quand quelqu'un les porte
-const CHF={skin1:'skin1',skin2:'skin2',skin3:'skin3',skin4:'skin4',police:'police',mil:'militaire'},CHL={};
+const CHF={skin1:'skin1',skin2:'skin2',skin3:'skin3',skin4:'skin4',police:'police',mil:'militaire',alien:'alien'},CHL={};
 function chm(id){if(!CHM[id]&&CHF[id]&&!CHL[id]){CHL[id]=1;loadChar(id,'modeles/'+CHF[id]+'.bin')}return CHM[id]}
 let DMT=null;function dmAdd(g,M,r,gc,b){const T=DMT||DM,d=T.d;if(T.n+g.k>T.cap)return;let o=T.n*11;const P=g.p,N=g.n,C=g.c;
   const m0=M[0],m1=M[1],m2=M[2],m4=M[4],m5=M[5],m6=M[6],m8=M[8],m9=M[9],m10=M[10],m12=M[12],m13=M[13],m14=M[14];
@@ -4574,9 +4574,11 @@ const PHONEG=(()=>{const m=new MB();m.box(-.025,-.4,-.05,.025,-.27,.03,[1,1,1],{
 function addChar(x,y,z,yaw,st,L){
   const hi=!st.lo&&(x-CAM.x)*(x-CAM.x)+(z-CAM.z)*(z-CAM.z)<(GFX.ultra?4900:900),G=hi?CGEOH:CGEO;
   const f=st.fall||0,jg=L.jog?1.5:1;let sw=Math.sin(st.ph)*.62*st.sp*jg,bob=Math.abs(Math.cos(st.ph))*.045*st.sp*jg;const k=L.sc||1,dn=st.dance||0;
+  // course réaliste pour les vrais persos (modèles de BIGBOSS) : penché, grandes foulées, bras pliés
+  const RM=hi&&L.mdl&&CHM[L.mdl]&&!dn&&!st.pose&&!st.swim&&!st.jump&&!st.kneel&&!st.aim&&!(st.fall>0)?clamp(((st.sp||0)-.45)/.6,0,1):0;if(RM){bob*=1+.6*RM;yaw+=Math.sin(st.ph)*.09*RM}
   if(dn){bob=Math.abs(Math.sin(st.ph*1.0))*.09*dn;yaw+=Math.sin(st.ph*.5)*.35*dn}
   const box=(st.guard||st.punch>0)&&!st.aim&&!st.jump&&!dn&&!st.pose&&!f&&!(st.stag>0),still=(st.sp||0)<.2,bnc=box?Math.abs(Math.sin(game.t*6.5+x*3))*(still?.035:.01):0;
-  const kn=st.kneel?1:0,lean=(kn?0:clamp((st.sp||0)-.45,0,.8)*.16)+(st.lean||0)+(box?.1:0)+(st.swim?1.2:0)-(st.rec||0)*.07;yaw+=(st.twist||0)+(box?.32:0);
+  const kn=st.kneel?1:0,lean=(kn?0:clamp((st.sp||0)-.45,0,.8)*.16)-RM*.4+(st.lean||0)+(box?.1:0)+(st.swim?1.2:0)-(st.rec||0)*.07;yaw+=(st.twist||0)+(box?.32:0);
   mtrs(_B,x,y+bob*k+.13*f-kn*.4*k+(st.lift||0)+(box?(-.05+bnc)*k:0),z,yaw,-1.52*f-lean,st.roll||0);
   if(k!==1){for(const i of[0,1,2,4,5,6,8,9,10])_B[i]*=k}
   const fl=st.flash||0,tr=(c)=>fl>0?[c[0]+fl,c[1]*(1-fl*.5),c[2]*(1-fl*.5)]:c;
@@ -4605,7 +4607,7 @@ function addChar(x,y,z,yaw,st,L){
   if(L.headset)dmAdd(G.headset,_B,.08,.08,.1);
   if(L.boa)dmAdd(G.boa,_B,L.boa[0],L.boa[1],L.boa[2]);}
   const jump=st.jump?1:0;
-  let aL=-sw*1.15,aR=sw*1.15,lL=sw,lR=-sw;
+  let aL=-sw*1.15,aR=sw*1.15,lL=sw,lR=-sw;if(RM){const fw=-.25*RM;lL=sw*.9+fw;lR=-sw*.9+fw;aL=-sw*1.3-.15*RM;aR=sw*1.3-.15*RM}
   if(jump){lL=-.7;lR=.25;aL=-2.3;aR=-2.3}
   const gw=st.gun===true?1:(GWM[st.gun|0]||(st.gun|0));
   if(st.phone&&!st.aim){aR=-2.55}
@@ -4633,11 +4635,11 @@ function addChar(x,y,z,yaw,st,L){
   else if(st.pose==='sit'){aL=-.95+Math.sin(st.ph*.8)*.05;aR=-.9;lL=lR=-1.5}
   // jambes + chaussures
   for(const s of[1,-1]){const a=s>0?lL:lR;mpart(_Pm,_B,.115*s,.92,0,a);
-    if(hi){const lp=st.ph+(s>0?0:PI),rs=clamp(st.sp||0,0,1.3),bend=kn?1.62:st.pose==='sit'?1.5:(st.pose||dn)?0:st.jump?.7:(box&&s<0&&kick)?.5*(1-kick):(box&&still)?.32:rs*(.12+.95*max(0,-Math.sin(lp+.65)))+clamp(-a,0,1.2)*.35,lc=L.shorts?sk:pa;if(MD){const j=s>0?0:2,H=MD.J[j],K=MD.J[j+1];mpart(_Pm,_B,H[0],H[1],H[2],a);dmAdd(MD.p[s>0?1:3],_Pm,MW[0],MW[1],MW[2]);mpart(_Pm2,_Pm,K[0],K[1],K[2],bend);dmAdd(MD.p[s>0?2:4],_Pm2,MW[0],MW[1],MW[2]);continue}dmAdd(G.thigh,_Pm,pa[0],pa[1],pa[2]);mpart(_Pm2,_Pm,0,-.42,0,bend);dmAdd(G.shin,_Pm2,lc[0],lc[1],lc[2]);dmAdd(G.shoeR,_Pm2,L.shoe[0],L.shoe[1],L.shoe[2]);continue}
+    if(hi){const lp=st.ph+(s>0?0:PI),rs=clamp(st.sp||0,0,1.3),bend=kn?1.62:st.pose==='sit'?1.5:(st.pose||dn)?0:st.jump?.7:(box&&s<0&&kick)?.5*(1-kick):(box&&still)?.32:rs*(.12+.95*max(0,-Math.sin(lp+.65)))+clamp(-a,0,1.2)*.35,lc=L.shorts?sk:pa;if(MD){const j=s>0?0:2,H=MD.J[j],K=MD.J[j+1];mpart(_Pm,_B,H[0],H[1],H[2],a);dmAdd(MD.p[s>0?1:3],_Pm,MW[0],MW[1],MW[2]);mpart(_Pm2,_Pm,K[0],K[1],K[2],bend+RM*.6*max(0,-Math.sin(lp+.65)));dmAdd(MD.p[s>0?2:4],_Pm2,MW[0],MW[1],MW[2]);continue}dmAdd(G.thigh,_Pm,pa[0],pa[1],pa[2]);mpart(_Pm2,_Pm,0,-.42,0,bend);dmAdd(G.shin,_Pm2,lc[0],lc[1],lc[2]);dmAdd(G.shoeR,_Pm2,L.shoe[0],L.shoe[1],L.shoe[2]);continue}
     dmAdd(G.leg,_Pm,pa[0],pa[1],pa[2]);dmAdd(G.shoe,_Pm,L.shoe[0],L.shoe[1],L.shoe[2])}
   // bras + mains (+ arme dans la main droite = x négatif)
   for(const s of[1,-1]){const a=s>0?aL:aR;mpart(_Pm,_B,(hi?.238:.295)*s,hi?1.41:1.44,0,a);
-    if(hi){const hold=(s<0&&gw)||st.aim||st.punch>0||st.pose||dn||st.jump,bend=bA?bA[s>0?0:1]:(st.phone&&s<0)?-2.35:hold?0:-(.15+.75*clamp(st.sp||0,0,1.3)),fc=L.short?sk:sh;if(MD){const j=s>0?4:6,S_=MD.J[j],E=MD.J[j+1];mpart(_Pm,_B,S_[0],S_[1],S_[2],a);dmAdd(MD.p[s>0?5:7],_Pm,MW[0],MW[1],MW[2]);mpart(_Pm2,_Pm,E[0],E[1],E[2],bend);dmAdd(MD.p[s>0?6:8],_Pm2,MW[0],MW[1],MW[2])}else{dmAdd(G.armU,_Pm,sh[0],sh[1],sh[2]);mpart(_Pm2,_Pm,0,-.3,0,bend);dmAdd(G.armF,_Pm2,fc[0],fc[1],fc[2]);dmAdd(G.handR,_Pm2,sk[0],sk[1],sk[2])}if(st.phone&&s<0)dmAdd(PHONEG,_Pm2,.05,.05,.07)}
+    if(hi){const hold=(s<0&&gw)||st.aim||st.punch>0||st.pose||dn||st.jump,bend=bA?bA[s>0?0:1]:(st.phone&&s<0)?-2.35:hold?0:-(.15+.75*clamp(st.sp||0,0,1.3)),fc=L.short?sk:sh;if(MD){const j=s>0?4:6,S_=MD.J[j],E=MD.J[j+1];mpart(_Pm,_B,S_[0],S_[1],S_[2],a);dmAdd(MD.p[s>0?5:7],_Pm,MW[0],MW[1],MW[2]);mpart(_Pm2,_Pm,E[0],E[1],E[2],hold?bend:bend-RM*.5);dmAdd(MD.p[s>0?6:8],_Pm2,MW[0],MW[1],MW[2])}else{dmAdd(G.armU,_Pm,sh[0],sh[1],sh[2]);mpart(_Pm2,_Pm,0,-.3,0,bend);dmAdd(G.armF,_Pm2,fc[0],fc[1],fc[2]);dmAdd(G.handR,_Pm2,sk[0],sk[1],sk[2])}if(st.phone&&s<0)dmAdd(PHONEG,_Pm2,.05,.05,.07)}
     else{dmAdd(G.arm,_Pm,sh[0],sh[1],sh[2]);dmAdd(G.hand,_Pm,sk[0],sk[1],sk[2])}
     if(s<0&&gw){if(hi&&GUNH[gw]){dmAdd(GUNH[gw],_Pm,1,1,1);if(st.acc)for(const a in st.acc)if(st.acc[a]&&ACCG[gw+a])dmAdd(ACCG[gw+a],_Pm,1,1,1)}else{const gm=GUNM[gw]||GUNM[1];for(const[nm,c]of gm)dmAdd(CGEO[nm],_Pm,c[0],c[1],c[2])}}}}
 
@@ -5284,7 +5286,7 @@ function worldPickups(){
 
 // ---------- création des voitures garées ----------
 function spawnParked(){
-  const R=mulb(777),types=[['suv',.45],['sport',.27],['cabrio',.13],['motoS',.06],['super',.07],['neon',.02]];
+  const R=mulb(777),types=[['suv',.45],['sport',.27],['cabrio',.13],['moto',.04],['motoS',.03],['super',.07],['neon',.02]];
   const pickT=()=>{let r=R(),a=0;for(const t of types){a+=t[1];if(r<a)return t[0]}return'suv'};
   for(let bz=0;bz<NB;bz++)for(let bx=0;bx<NB;bx++){const X0=bx*CELL+ROAD,Z0=bz*CELL+ROAD,X1=X0+BLOCK,Z1=Z0+BLOCK,zone=zoneOf(bx,bz);if(zone==='water')continue;
     for(let side=0;side<4;side++){
@@ -5295,7 +5297,7 @@ function spawnParked(){
         if(x<10||z<10||x>SIZE-10||z>SIZE-10)continue;
         const c=mkCar(pickT(),x,z,yaw+rnd(-.03,.03),'parked');c.sleep=true;c.hasDriver=false;c.street=true}}}}
 // ---------- circulation ----------
-function carTypeRoll(){const r=Math.random();return r<.45?'suv':r<.72?'sport':r<.84?'cabrio':r<.9?'motoS':r<.97?'super':'neon'}
+function carTypeRoll(){const r=Math.random();return r<.45?'suv':r<.72?'sport':r<.84?'cabrio':r<.88?'moto':r<.91?'motoS':r<.97?'super':'neon'}
 function trafficSpawn(){
   const cx=P.x,cz=P.z;
   for(let tries=0;tries<8;tries++){
@@ -6377,12 +6379,12 @@ function heliSeesAny(){for(const h of HELIS)if(heliSees(h))return true;return fa
 function drawAptsTW(){drawApts();drawTurfs()}
 function drawApts(){const t=gtime.t;for(const a of APTS){if(abs(a.x-CAM.x)>90||abs(a.z-CAM.z)>90)continue;const own=P.homes.includes(a.id);bGlow.bill(a.x,2.4+sin(t*2)*.1,a.z,.85,own?[1,.85,.3,.9]:[.3,1,.45,.85])}}
 function drawHelis(){const night=ENV.night>.3,t=gtime.t;
-  for(const h of HELIS){if(!farOK(h.x,h.y+1,h.z,8,700))continue;mtrs(_M,h.x,h.y,h.z,h.yaw,h.pitch,h.roll);drawMesh(HELIMESH,h.flash>0?wreckMat:detailMat,_M);
+  const HM=MODELS.__heli;for(const h of HELIS){if(!farOK(h.x,h.y+1,h.z,8,700))continue;mtrs(_M,h.x,h.y,h.z,h.yaw,h.pitch,h.roll);if(HM)drawMesh(HM.tex,h.flash>0?wreckMat:HM.mat,_M);else drawMesh(HELIMESH,h.flash>0?wreckMat:detailMat,_M);
     const lp=(lx,ly,lz)=>[_M[0]*lx+_M[4]*ly+_M[8]*lz+_M[12],_M[1]*lx+_M[5]*ly+_M[9]*lz+_M[13],_M[2]*lx+_M[6]*ly+_M[10]*lz+_M[14]];
-    const r=lp(0,2.62,.15);mtrs(_L,r[0],r[1],r[2],h.yaw+h.rot,h.pitch,h.roll);drawMesh(ROTORMESH,detailMat,_L);
-    const tr=lp(.14,2.1,-5.3);mtrs(_L,tr[0],tr[1],tr[2],h.yaw,h.pitch,h.roll+h.rot*1.7);drawMesh(TROTMESH,detailMat,_L);
-    if(!h.down){const f=floor(t*4)%2,a=lp(0,2.0,-5.2);bGlow.bill(a[0],a[1],a[2],.9,f?[1,.15,.1,.9]:[.2,.35,1,.9]);
-      if(night&&!h.leave){const n=lp(0,.45,2.1),gx=h.lx!==undefined?h.lx:tgPos().x,gz=h.lz!==undefined?h.lz:tgPos().z,gy=groundH(gx,gz)+.2;bPlain.beam(n[0],n[1],n[2],gx,gy,gz,2.6,[1,1,.85,.1]);bGlow.bill(gx,gy+.4,gz,7,[1,1,.85,.35]);bGlow.bill(n[0],n[1],n[2],1.2,[1,1,.9,.9])}}}}
+    const r=HM?lp(0,2.25,1.2):lp(0,2.62,.15);mtrs(_L,r[0],r[1],r[2],h.yaw+h.rot,h.pitch,h.roll);drawMesh(ROTORMESH,detailMat,_L);
+    if(!HM){const tr=lp(.14,2.1,-5.3);mtrs(_L,tr[0],tr[1],tr[2],h.yaw,h.pitch,h.roll+h.rot*1.7);drawMesh(TROTMESH,detailMat,_L)}
+    if(!h.down){const f=floor(t*4)%2,a=HM?lp(0,1.7,-3.3):lp(0,2.0,-5.2);bGlow.bill(a[0],a[1],a[2],.9,f?[1,.15,.1,.9]:[.2,.35,1,.9]);
+      if(night&&!h.leave){const n=HM?lp(0,.6,3.2):lp(0,.45,2.1),gx=h.lx!==undefined?h.lx:tgPos().x,gz=h.lz!==undefined?h.lz:tgPos().z,gy=groundH(gx,gz)+.2;bPlain.beam(n[0],n[1],n[2],gx,gy,gz,2.6,[1,1,.85,.1]);bGlow.bill(gx,gy+.4,gz,7,[1,1,.85,.35]);bGlow.bill(n[0],n[1],n[2],1.2,[1,1,.9,.9])}}}}
 const tgPos=()=>P.car||P;
 function copsUpdate(dt){plateWatch(dt);heliUpdate(dt);
   const L=wantedLevel();if(L===0)game.bankHeat=false;
@@ -8810,7 +8812,7 @@ function belDraw(t){if(game.inside||typeof HELIMESH==='undefined')return;const a
   const f=floor(t*2.5)%2,b=lp(0,2.0,-5.2);bGlow.bill(b[0],b[1],b[2],1.1,f?[1,.15,.1,.95]:[1,1,1,.7]);if(ENV.night>.3){const n=lp(0,.45,2.1);bGlow.bill(n[0],n[1],n[2],1.4,[1,1,.9,.9])}}
 // --- extraterrestres : royaume lunaire, roi, invasion de 5 jours (défauts 76, 77, 80, 81) ---
 const AL={cx:6500+250,cz:6500+40,g:[],king:null,inv:[],invT:20,shipT:0,ships:[]};let ALSM=null;
-const AL_LOOK=()=>mkLook({skin:[.35,.85,.4],shirt:[.55,.58,.68],pants:[.3,.32,.4],hair:[.35,.85,.4],shoe:[.15,.15,.2]});
+const AL_LOOK=()=>mkLook({mdl:'alien',skin:[.35,.85,.4],shirt:[.55,.58,.68],pants:[.3,.32,.4],hair:[.35,.85,.4],shoe:[.15,.15,.2]});
 function alInvOn(){const d=new Date();return d.getMonth()===11&&d.getDate()>=10&&d.getDate()<=14}
 function alShipMesh(){if(ALSM)return ALSM;const m=new MB();m.addMesh(cylMB(4,7,1.2,24),sMat(0,0,0,1,1,1),[.6,.63,.7]);m.addMesh(cylMB(7,7,.5,24),sMat(0,1.2,0,1,1,1),[.25,.27,.3]);m.addMesh(cylMB(7,4,1.2,24),sMat(0,1.7,0,1,1,1),[.6,.63,.7]);m.addMesh(cylMB(3,1.2,2,16),sMat(0,2.9,0,1,1,1),[.4,.95,.55]);return ALSM=new GMesh(m)}
 function alP(u,v){return{x:AL.cx+u,z:AL.cz+v}}
@@ -10419,7 +10421,7 @@ function titleCam(dt){const a=game.t*.07,r=70;CAM.x=SPAWN.x+cos(a)*r;CAM.z=SPAWN
     catch(e){m.textContent='Impossible de joindre le serveur'}b.disabled=false}};
   document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go()})();
 // ---------- version du jeu + mise à jour obligatoire ----------
-const GAME_VER='1.1.69',GAME_DATE='10/12/2026';
+const GAME_VER='1.1.70',GAME_DATE='10/12/2026';
 (function(){const t=document.createElement('div');t.id='verTag';t.textContent='Ville Folle 3D · v'+GAME_VER+' · '+GAME_DATE;t.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(2px + env(safe-area-inset-bottom));z-index:9999;font:600 10.5px system-ui,sans-serif;color:#fff;opacity:.55;text-shadow:0 1px 2px #000;pointer-events:none;white-space:nowrap';(document.body?Promise.resolve():new Promise(r=>addEventListener('DOMContentLoaded',r))).then(()=>document.body.appendChild(t))})();
 const verNum=v=>String(v||'0').split('.').map(n=>parseInt(n,10)||0);
 function verNewer(a,b){const A=verNum(a),B=verNum(b);for(let i=0;i<Math.max(A.length,B.length);i++){if((A[i]||0)>(B[i]||0))return true;if((A[i]||0)<(B[i]||0))return false}return false}

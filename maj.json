@@ -116,6 +116,16 @@
   },
   "updates": [
     {
+      "t": "2026-12-10T16:30:00+01:00",
+      "title": "🏃 Version 1.1.70 : course réaliste, hélico de police, moto et alien",
+      "items": [
+        "Les vrais persos courent de façon réaliste : penchés en avant, grandes foulées, talon qui remonte, bras pliés.",
+        "Nouvel hélico de police (modèle 3D de BIGBOSS).",
+        "La Moto revient avec le nouveau modèle de BIGBOSS (blanche, bleue et rouge), au concessionnaire et dans les rues.",
+        "Les aliens ont un nouveau look réaliste, et le skin 👽 Alien aussi."
+      ]
+    },
+    {
       "t": "2026-12-10T15:00:00+01:00",
       "title": "🔫 Version 1.1.69 : que les armes de BIGBOSS",
       "items": [
