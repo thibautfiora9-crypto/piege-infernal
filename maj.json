@@ -116,6 +116,14 @@
   },
   "updates": [
     {
+      "t": "10/12/2026",
+      "title": "🐛 Version 1.1.72",
+      "items": [
+        "Tes potes sont enfin visibles dans les banques, le casino et toutes les salles (avant ils devenaient invisibles dès qu'on entrait)",
+        "Leur nom s'affiche aussi au-dessus de leur tête dedans"
+      ]
+    },
+    {
       "t": "2026-12-10T17:30:00+01:00",
       "title": "🎭 Version 1.1.71 : que les skins de BIGBOSS",
       "items": [
