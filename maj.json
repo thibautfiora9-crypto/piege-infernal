@@ -117,6 +117,23 @@
   "updates": [
     {
       "t": "11/12/2026",
+      "title": "🦁 Version 1.1.77 : zoo, Afrique, Alcatraz, avions de ligne et plein de nouveautés",
+      "items": [
+        "Bug corrigé : ton perso ne se transforme plus en skin moche quand tu tires",
+        "Bug corrigé : les gyrophares restent bien collés sur le toit des voitures de police",
+        "Zoo avec 100 animaux et île Afrique Sauvage pour la chasse (lions, zèbres, éléphants, girafes…)",
+        "Île d’Alcatraz : quand tu te fais arrêter, tu y vas (et tu peux t’évader !)",
+        "Avions de ligne et Air Force One à l’aéroport : entre dans la cabine ou vole-les",
+        "Police plus forte : SWAT à 3 étoiles, armée à 4, tanks et soucoupe alien à 5 👽",
+        "Grand-huit avec looping, parcours de terre avec tremplins et looping",
+        "Permis de conduire : auto-école ou faux permis au marché noir",
+        "5 nouveaux métiers, vieux bunker de morts-vivants, Grand Hôtel, resto-route, station sur la Lune",
+        "Phare qui éclaire la nuit, stade et patinoire améliorés, chaque étage différent dans l’ascenseur",
+        "Montagnes repoussées autour de la ville, trains qui déraillent, boutons pour couper aliens et amis"
+      ]
+    },
+    {
+      "t": "11/12/2026",
       "title": "🚀 Version 1.1.76 : nouvelle fusée volante et nouveaux PNJ",
       "items": [
         "Fusée volante 🚀 : nouveau modèle 3D (supercar blanche et noire, bandes rouges, ailerons et réacteurs cyan), elle vole toujours",
@@ -1199,6 +1216,106 @@
     "84": {
       "s": "fait",
       "n": "Poste de police et flics à Folleville (v1.1.53)"
+    },
+    "85": {
+      "s": "fait",
+      "n": "Air Force One et avions de ligne à l’aéroport, on peut les voler (v1.1.77)"
+    },
+    "86": {
+      "s": "refuse",
+      "n": "Refusé : des missiles qui suivent un joueur précis jusqu’à sa mort, c’est du harcèlement et une arme de triche"
+    },
+    "87": {
+      "s": "fait",
+      "n": "Bouton dans Pause pour couper le mode aliens et le mode amis (v1.1.77)"
+    },
+    "88": {
+      "s": "fait",
+      "n": "Île du Volcan déplacée loin des intérieurs (plus de cailloux ni d’eau dedans) et les joueurs dans les intérieurs ne se voient plus depuis dehors (v1.1.77)"
+    },
+    "89": {
+      "s": "fait",
+      "n": "On entre dans le phare et il éclaire la mer la nuit (v1.1.77)"
+    },
+    "90": {
+      "s": "fait",
+      "n": "Grand-huit : grosse montée, descente façon Silver Star et looping (v1.1.77)"
+    },
+    "91": {
+      "s": "fait",
+      "n": "Parcours de terre au sud-est : virages, 4 tremplins et un looping (50 km/h minimum) (v1.1.77)"
+    },
+    "92": {
+      "s": "fait",
+      "n": "Permis obligatoire : auto-école à côté du bureau des métiers (500 $) ou faux permis au marché noir (2 000 $), sinon la police te met 1 étoile (v1.1.77)"
+    },
+    "93": {
+      "s": "fait",
+      "n": "Feux et panneaux ENTRÉE / SORTIE à chaque entrée d’autoroute (les rampes existaient déjà) (v1.1.77)"
+    },
+    "94": {
+      "s": "fait",
+      "n": "Patinoire : gradins arrondis, 4 étages, passage vers les vestiaires sous les gradins et stands dehors devant l’entrée (v1.1.77)"
+    },
+    "95": {
+      "s": "fait",
+      "n": "Stade : vraie entrée avec portiques, contrôle de sécurité (armes rangées) et supporters (v1.1.77)"
+    },
+    "96": {
+      "s": "fait",
+      "n": "Chaque étage est différent quand tu prends l’ascenseur (salle de sport, piscine, resto, arcade…) (v1.1.77)"
+    },
+    "97": {
+      "s": "fait",
+      "n": "Grand Hôtel et resto-route au bord de l’autoroute nord (v1.1.77)"
+    },
+    "98": {
+      "s": "fait",
+      "n": "Station Lunaire Internationale sur la Lune, on peut entrer dedans (v1.1.77)"
+    },
+    "99": {
+      "s": "fait",
+      "n": "Les montagnes autour de la ville sont repoussées plus loin, il y a beaucoup plus de place (v1.1.77)"
+    },
+    "100": {
+      "s": "fait",
+      "n": "On peut entrer dans les avions de ligne (cabine avec passagers et hôtesse) (v1.1.77)"
+    },
+    "101": {
+      "s": "refuse",
+      "n": "Refusé : prendre des gens en otage, c’est de l’enlèvement, c’est interdit dans le jeu"
+    },
+    "102": {
+      "s": "fait",
+      "n": "5 nouveaux métiers : prof de conduite, pilote, hôtesse de l’air, conducteur de train, journaliste (v1.1.77)"
+    },
+    "103": {
+      "s": "fait",
+      "n": "Zones sans armes : zoo, stade et patinoire (v1.1.77)"
+    },
+    "104": {
+      "s": "refuse",
+      "n": "Refusé : une bombe nucléaire tuerait tout le monde (même les enfants) et casserait la partie des autres joueurs"
+    },
+    "105": {
+      "s": "fait",
+      "n": "Vieux bunker géant sur l’Île du Volcan avec une armée de morts-vivants et un trésor (v1.1.77)"
+    },
+    "106": {
+      "s": "fait",
+      "n": "On peut faire dérailler les trains de ligne (ils sont réparés après 90 s) (v1.1.77)"
+    },
+    "107": {
+      "s": "fait",
+      "n": "Île d’Alcatraz : chaque joueur arrêté y va, avec un ferry pour revenir (v1.1.77)"
+    },
+    "108": {
+      "s": "fait",
+      "n": "3 étoiles SWAT, 4 étoiles militaires, 5 étoiles tanks + soucoupe alien qui tire sur tout le monde (compris « voler » pour « VIOLER ») (v1.1.77)"
+    },
+    "109": {
+      "s": "fait",
+      "n": "Zoo avec 100 animaux et île Afrique Sauvage pour la chasse (piste d’avion) (v1.1.77)"
     }
   }
 }
