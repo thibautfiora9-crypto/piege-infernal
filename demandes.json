@@ -3,6 +3,11 @@
  "demandes": [],
  "faites": [
   {
+   "date": "2026-12-11",
+   "texte": "Ville Folle 3D : refaire de zéro avec Meshy toutes les textures et modèles (voitures, voitures des PNJ, armes, montagnes, route, intérieurs de magasins, skins), sans textures 4K. Sur la moto, afficher le vrai perso stylé.",
+   "resultat": "Fait (version 1.1.74)."
+  },
+  {
    "date": "2026-12-10",
    "texte": "Ville Folle 3D : quand BIGBOSS aura envoyé tous ses modèles 3D Meshy, enlever tous les véhicules dessinés par Claude (garder seulement ceux de BIGBOSS). À faire seulement quand BIGBOSS dit que c'est le moment. Proposition : remplacer leur look par un modèle Meshy plutôt que les supprimer, pour que les joueurs ne perdent pas ce qu'ils ont acheté.",
    "resultat": "Fait (version 1.1.67) : voitures de Claude enlevées, La Samsam gardée, voitures achetées changées en voitures de BIGBOSS. Bateaux, avions, hélico, tank, sous-marin, soucoupe et chasse-neige gardés."

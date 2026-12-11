@@ -1206,6 +1206,10 @@ const sandTex=mkTex(canvasOf(128,128,(g,w,h)=>{g.fillStyle='#e0d0a0';g.fillRect(
 const dirtTex=mkTex(canvasOf(128,128,(g,w,h)=>{g.fillStyle='#8a6e4c';g.fillRect(0,0,w,h);const r=mulb(14);grain(g,w,h,r,1500,'60,45,30',.1,.4,1,3);grain(g,w,h,r,800,'170,140,100',.1,.35,1,2)}),{repeat:true});
 const woodTex=mkTex(canvasOf(128,128,(g,w,h)=>{const r=mulb(15);for(let i=0;i<8;i++){g.fillStyle=shade('#9a7448',(r()-.5)*.3);g.fillRect(0,i*16,w,15);g.fillStyle='rgba(0,0,0,.35)';g.fillRect(0,i*16+15,w,1.5);for(let k=0;k<3;k++){g.fillStyle='rgba(50,30,10,.25)';g.fillRect(r()*w,i*16+2+r()*10,20+r()*40,1)}}}),{repeat:true});
 const metalTex=mkTex(canvasOf(64,64,(g,w,h)=>{for(let x=0;x<w;x+=8){g.fillStyle=(x/8)&1?'#d6d6d6':'#bdbdbd';g.fillRect(x,0,8,h);g.fillStyle='rgba(0,0,0,.25)';g.fillRect(x+7,0,1,h)}grain(g,w,h,mulb(16),200,'60,40,30',.05,.2,1,2)}),{repeat:true});
+// textures du sol faites avec Meshy (petites : 256-512 px) : remplacent le dessin dès qu'elles sont chargées
+function texFile(t,f,cb){const im=new Image();im.onload=()=>{try{gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.generateMipmap(gl.TEXTURE_2D);stTex=null;if(cb)cb()}catch(e){}};im.src='modeles/tex/'+f+'.jpg'}
+const rockTex=mkTex(canvasOf(4,4,g=>{g.fillStyle='#fff';g.fillRect(0,0,4,4)}),{repeat:true});
+texFile(asphaltTex,'asphalt');texFile(walkTex,'walk');texFile(grassTex,'grass');texFile(sandTex,'sand');texFile(dirtTex,'dirt');texFile(woodTex,'wood');texFile(metalTex,'metal');
 const zebraTex=mkTex(canvasOf(64,16,(g,w,h)=>{g.clearRect(0,0,w,h);g.fillStyle='#ecece6';g.fillRect(0,0,w/2,h);grain(g,w,h,mulb(17),30,'90,90,90',.1,.3,1,2)}),{repeat:true});
 const radialTex=(inner)=>mkTex(canvasOf(64,64,(g,w,h)=>{const gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(inner,'rgba(255,255,255,.6)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,w,h)}),{mip:false});
 const TEX_SOFT=radialTex(.25),TEX_GLOW=radialTex(.1);
@@ -1222,6 +1226,7 @@ class Stat{
   draw(){const fd=ENV.fogF+15;for(const m of this.meshes)if(farOK(m.cx,m.cy,m.cz,m.r,fd)&&visSphere(m.cx,m.cy,m.cz,m.r))drawMesh(m,this.mat,null)}
 }
 const tileTex=mkTex(canvasOf(128,128,(g,w,h)=>{g.fillStyle='#e8e8ea';g.fillRect(0,0,w,h);g.fillStyle='#aeb2ba';g.fillRect(0,0,w/2,h/2);g.fillRect(w/2,h/2,w/2,h/2);g.fillStyle='rgba(0,0,0,.12)';g.fillRect(0,0,w,2);g.fillRect(0,0,2,h);g.fillRect(0,h/2,w,2);g.fillRect(w/2,0,2,h)}),{repeat:true});
+texFile(tileTex,'tile');
 const S={
   flat:new Stat(mkMat({})),
   int:new Stat(mkMat({lit:false,poff:3})),tile:new Stat(mkMat({lit:false,tex:tileTex,poff:3})),
@@ -1241,9 +1246,10 @@ const S={
   glow:new Stat(mkMat({lit:false,tex:TEX_GLOW,blend:2,dw:false,alpha:0,tint:[1,.82,.5],fog:false,cull:false})),
   tl:[[0,1,2].map(()=>null),[0,1,2].map(()=>null)],
   sea:new Stat(mkMat({tint:[.12,.38,.58]})),
-  terr:new Stat(mkMat({})),
+  terr:new Stat(mkMat({tex:rockTex})),
   sign:[]
 };
+texFile(rockTex,'rock',()=>{S.terr.mat.tint=[1.27,1.27,1.27]});
 for(let a=0;a<2;a++)for(let c=0;c<3;c++)S.tl[a][c]=new Stat(mkMat({lit:false,tint:[.1,.1,.1],fog:false}));
 // matières : eau et verre brillants, asphalte légèrement satiné
 Object.assign(S.sea.mat,{spec:1.2,shin:160,refl:.75,water:1});Object.assign(S.glass.mat,{spec:.75,shin:70,refl:.55});Object.assign(S.ground.mat,{spec:.14,shin:22,refl:.04,wet:1});Object.assign(S.walk.mat,{wet:1});Object.assign(S.metal.mat,{spec:.5,shin:50,refl:.2});
@@ -2120,7 +2126,7 @@ function terrainGen(){
     if(PR.some(r=>i>=r.i0&&i<r.i1&&j>=r.j0&&j<r.j1))continue; // remplacé par un patch fin
     if(xb<=-70&&hs[j][i]<-2&&hs[j][i+1]<-2&&hs[j+1][i]<-2&&hs[j+1][i+1]<-2)continue; // mer
     const a=V(i,j),b=V(i+1,j),c2=V(i+1,j+1),d=V(i,j+1);
-    for(const t of[[a,d,c2],[a,c2,b]])for(const p of t)mb.v(p.x,p.y-.06,p.z,p.nx,p.ny,p.nz,p.c,0,0)}
+    for(const t of[[a,d,c2],[a,c2,b]])for(const p of t)mb.v(p.x,p.y-.06,p.z,p.nx,p.ny,p.nz,p.c,p.x/9,p.z/9)}
   for(const r of PR){const ns=Math.max(1,Math.round(st/r.res)),h=st/ns,gx=x0+r.i0*st,gz=x0+r.j0*st,nx=(r.i1-r.i0)*ns,nz=(r.j1-r.j0)*ns;
     const hh=[];for(let j=0;j<=nz;j++){const row=[];for(let i=0;i<=nx;i++)row.push(terrH(gx+i*h,gz+j*h));hh.push(row)}
     const Vf=(i,j)=>{const x=gx+i*h,z=gz+j*h,y=hh[j][i],a=hh[j][max(0,i-1)],b=hh[j][min(nx,i+1)],c2=hh[max(0,j-1)][i],d2=hh[min(nz,j+1)][i];
@@ -2128,7 +2134,7 @@ function terrainGen(){
     for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){const xa=gx+i*h,xb=xa+h,za=gz+j*h,zb=za+h;
       if(xa>=-70&&xb<=SIZE+1.5&&za>=-1.5&&zb<=SIZE+1.5)continue;
       const a=Vf(i,j),b=Vf(i+1,j),c2=Vf(i+1,j+1),d=Vf(i,j+1);
-      for(const t of[[a,d,c2],[a,c2,b]])for(const p of t)mb.v(p.x,p.y-.06,p.z,p.nx,p.ny,p.nz,p.c,0,0)}}}
+      for(const t of[[a,d,c2],[a,c2,b]])for(const p of t)mb.v(p.x,p.y-.06,p.z,p.nx,p.ny,p.nz,p.c,p.x/9,p.z/9)}}}
 
 function roadsGenAndWorld(){}
 // ---------- intérieurs génériques (on y est téléporté depuis la porte d'un bâtiment) ----------
@@ -3054,6 +3060,14 @@ const MAPPX=1.2,MAPC=document.createElement('canvas');MAPC.width=MAPC.height=Mat
 // =====================================================================
 //  COMMERCES (à braquer) et BANQUE : intérieurs praticables
 // =====================================================================
+// ---------- meubles 3D des magasins (Meshy) : boîte u0..u1 / v0..v1 dans la pièce, devant tourné vers 'out' (porte), 'in', 'pu' (+u) ou 'mu' (-u) ----------
+const PROPM={},PROPL={},SPROPS=[];
+function propLoad(k){if(PROPL[k])return;PROPL[k]=1;fetch('modeles/p_'+k+'.bin').then(r=>r.ok?r.arrayBuffer():null).then(b=>{const m=b&&vfbMesh(b,1);if(!m)return;const im=new Image();im.onload=()=>{try{PROPM[k]={m,mat:mkMat({tex:mkTex(im),lit:false,cull:false,tint:[.97,.97,.97]})};stTex=null}catch(e){}};im.src='modeles/p_'+k+'.jpg'}).catch(()=>{})}
+function propBox(R,k,u0,v0,u1,v1,y0,y1,face){propLoad(k);const u=(u0+u1)/2,v=(v0+v1)/2,p=R.pt(u,v),side=face==='pu'||face==='mu',
+  d=face==='out'?[-R.vx,-R.vz]:face==='in'?[R.vx,R.vz]:face==='pu'?[R.ux,R.uz]:[-R.ux,-R.uz];
+  SPROPS.push({k,x:p.x,y:y0,z:p.z,yaw:atan2(d[0],d[1]),w:side?abs(v1-v0):abs(u1-u0),h:y1-y0,d:side?abs(u1-u0):abs(v1-v0)})}
+function drawProps(){for(const s of SPROPS){const M=PROPM[s.k];if(!M||!farOK(s.x,s.y+1,s.z,3,45)||!visSphere(s.x,s.y+s.h/2,s.z,max(s.w,s.h)))continue;
+  mtrs(_L,s.x,s.y,s.z,s.yaw,0,0);for(let i=0;i<3;i++){_L[i]*=s.w;_L[4+i]*=s.h;_L[8+i]*=s.d}drawMesh(M.m,M.mat,_L)}}
 const STORE_DEF={
   conv:{name:'Supérette 24/7',out:'#d9b13f',trim:'#2a3a6a',roof:'#555a60',inCb:[.62,.6,.55],inCt:[.92,.92,.88],tile:[.92,.95,1],sh:[.78,.2,.15],sign:['SUPÉRETTE\n24/7','#d12b2b','#fff'],cash:300},
   jewel:{name:'Bijouterie Éclat',out:'#3a3340',trim:'#c9a227',roof:'#303036',inCb:[.2,.14,.3],inCt:[.55,.4,.7],tile:[.8,.76,.85],sh:[.55,.4,.7],sign:['BIJOUTERIE\nÉCLAT','#2a1d3a','#ffd76a'],cash:700},
@@ -3076,25 +3090,24 @@ function storeDecor(R,d,kind){const I=R.I,hw=R.hw,D=R.D,H=R.H,T=hexs(d.trim),r=m
   // plantes dans les coins
   for(const[u,v]of[[-hw+1.2,1.2],[hw-1.2,1.2]]){const p=R.pt(u,v);R.F.addMesh(cylMB(.3,.24,.55,8),sMat(p.x,.15,p.z,1,1,1),[.55,.35,.2]);R.F.addMesh(ICO,sMat(p.x,1.05,p.z,.55,.6,.55),[.18,.5,.22])}
   if(d.food){// tables + chaises + clients assis + menus lumineux au-dessus du comptoir
-    for(const[u,v]of[[-5.5,4],[-5.5,8],[5.5,4],[5.5,8]]){R.solid(u-.8,v-.8,u+.8,v+.8,.15,.78,[.92,.92,.95]);R.F.addMesh(cylMB(.08,.08,.6,6),sMat(R.X(u,v),.15,R.Z(u,v),1,1,1),[.3,.3,.32]);
-      for(const s2 of[-1,1]){R.solid(u+s2*1.25-.25,v-.25,u+s2*1.25+.25,v+.25,.15,.48,T);if(r()<.55)cust(u+s2*1.25,v,{pose:'sit',solid:false,y:-.42,yaw:yawTo(u+s2*1.25,v,u,v),face:false})}}
+    for(const[u,v]of[[-5.5,4],[-5.5,8],[5.5,4],[5.5,8]]){R.aabb(u-.8,v-.8,u+.8,v+.8,.78);propBox(R,'table',u-1.6,v-1.3,u+1.6,v+1.3,.15,1.15,'out');
+      for(const s2 of[-1,1]){if(r()<.55)cust(u+s2*1.25,v,{pose:'sit',solid:false,y:-.42,yaw:yawTo(u+s2*1.25,v,u,v),face:false})}}
     for(let k=0;k<3;k++){const u0=-5.2+k*2.4;R.box(I,u0,D-.75,u0+2.1,D-.62,2.3,3.4,[.08,.08,.1]);R.box(I,u0+.12,D-.8,u0+1.98,D-.74,2.42,3.28,[[1,.82,.3],[1,.45,.2],[.95,.95,.9]][k])}}
   else if(kind==='jewel'){// vitrines lumineuses avec bijoux
-    for(const[u,v]of[[-5,4.5],[-5,8],[5,4.5],[5,8],[0,6.2]]){R.solid(u-1.2,v-.55,u+1.2,v+.55,.15,.95,[.12,.1,.16]);R.box(I,u-1.15,v-.5,u+1.15,v+.5,.95,1,[.85,.8,1]);
-      for(let k=0;k<5;k++)R.box(I,u-1+k*.48,v-.12,u-.9+k*.48,v+.12,1,1.08,[[1,.85,.3],[.8,.95,1],[1,.4,.6]][k%3])}
+    for(const[u,v]of[[-5,4.5],[-5,8],[5,4.5],[5,8],[0,6.2]]){R.aabb(u-1.2,v-.55,u+1.2,v+.55,1.05);propBox(R,'jewel',u-1.2,v-.6,u+1.2,v+.6,.15,1.15,'out')}
     cust(-2.5,6,{});cust(3,3,{})}
   else if(kind==='pharma'){// croix verte lumineuse + présentoirs blancs
     const cu=0,cv=D-.7;R.box(I,cu-.25,cv-.08,cu+.25,cv,2.4,3.9,[.2,1,.4]);R.box(I,cu-.75,cv-.08,cu+.75,cv,2.9,3.4,[.2,1,.4]);cust(-.5,6,{})}
   else if(kind==='electro'){// mur d'écrans
     for(let k=0;k<6;k++){const u0=-6+k*2.1;R.box(I,u0,D-.72,u0+1.9,D-.62,1.6,2.7,[.06,.06,.08]);R.box(I,u0+.1,D-.76,u0+1.8,D-.72,1.7,2.6,[[.2,.6,1],[1,.3,.5],[.3,1,.5],[1,.8,.2],[.6,.3,1],[.2,.9,.9]][k])}cust(2.5,6,{});cust(-3,9.5,{})}
   else if(kind==='conv'){// frigos lumineux au fond
-    for(let k=0;k<4;k++){const u0=-hw+1+k*1.6;R.solid(u0,D-1.4,u0+1.5,D-.6,.15,2.3,[.85,.88,.92]);R.box(I,u0+.1,D-1.45,u0+1.4,D-1.4,.4,2.1,[.75,.92,1])}cust(0,6,{})}
+    for(let k=0;k<4;k++){const u0=-hw+1+k*1.6;R.aabb(u0,D-1.4,u0+1.5,D-.6,2.3);propBox(R,'fridge',u0,D-1.4,u0+1.5,D-.6,.15,2.4,'out')}cust(0,6,{})}
   else if(kind==='ammu'){// râteliers d'armes + cibles
-    for(const u of[-hw+.7,hw-.7])for(let v=3;v<D-3;v+=1.4){R.box(I,u-.05,v,u+.05,v+1.1,1.3,1.4,[.15,.15,.17]);R.box(I,u-.08,v+.2,u+.08,v+.9,1.5,1.62,[.2,.2,.22])}
+    for(const u of[-hw+.7,hw-.7])for(let v=3;v<D-3.5;v+=2.1)propBox(R,'gunrack',u-.2,v,u+.2,v+1.7,.6,3.1,u<0?'pu':'mu')
     R.solid(-3,5,3,6,.15,1,[.25,.2,.18]);R.box(I,-2.9,5.05,2.9,5.95,1,1.04,[.5,.5,.55]);cust(-1.5,7.5,{pose:'cross'})}
   else if(kind==='tune'){// pneus, outils et voiture sur pont
     for(let k=0;k<4;k++){const p=R.pt(-hw+1.2,3+k*1.2);for(let j=0;j<3;j++)R.F.addMesh(cylMB(.45,.45,.28,12),sMat(p.x,.15+j*.3,p.z,1,1,1),[.08,.08,.09])}
-    R.solid(1,3,6,9,.15,.35,[.6,.62,.66]);R.box(I,1.3,3.5,5.7,8.5,.35,1.3,hexs('#d62828'));R.box(I,1.7,4.6,5.3,7.4,1.3,1.9,[.1,.12,.18]);cust(-2,7,{pose:'cross'})}}
+    R.solid(1,3,6,9,.15,.35,[.6,.62,.66]);R.box(I,1.3,3.5,5.7,8.5,.35,1.3,hexs('#d62828'));R.box(I,1.7,4.6,5.3,7.4,1.3,1.9,[.1,.12,.18]);for(const v of[2.6,9.6]){R.aabb(hw-1.4,v,hw-.6,v+1.4,1.3);propBox(R,'toolbox',hw-1.4,v,hw-.6,v+1.4,.15,1.6,'mu')}cust(-2,7,{pose:'cross'})}}
 const VESTS=[{n:'Gilet léger',s:'Léger',ar:50,p:150},{n:'Gilet pare-balles',s:'Standard',ar:100,p:250},{n:'Gilet lourd',s:'Lourd',ar:150,p:600}];
 function useVest(){if(!P.med||!(P.med.v>0)){say('Pas de gilet de rechange (armurerie)',1.8);return}if(P.dead||game.state!=='play')return;if(P.armor>=100){say('Ton gilet est encore intact : tu enfileras le rechange quand il sera abîmé',2);return}P.med.v--;P.armor=100;sfx('pick');say('🦺 Gilet de rechange enfilé : protection 100 %',2);medUI()}
 // ---------- luxe : pour dépenser une fortune ----------
@@ -3178,10 +3191,10 @@ function buildStore(side,bx,bz,kind){
   const d=STORE_DEF[kind],R=new Room(side,bx,bz,9.4,13.4,5.2),I=R.I,hw=R.hw,D=R.D,t=R.t,H=R.H;
   shell(R,{out:hexs(d.out),trim:hexs(d.trim),roof:hexs(d.roof),inCb:d.inCb,inCt:d.inCt,tile:d.tile,du:1.5,dh:3,wins:[[-7.4,-2.6],[2.6,7.4]],wy0:.9,wy1:3.3});
   // étagères en deux rangées
-  if(!d.food&&kind!=='jewel'&&kind!=='ammu'&&kind!=='tune')for(const v0 of[4.2,7.4])for(const[u0,u1]of[[-6.4,-1.8],[1.8,6.4]]){R.solid(u0,v0,u1,v0+1,.15,1.9,d.sh,.85);for(let k=0;k<3;k++)for(let u=u0+.15;u<u1-.3;u+=.42)R.box(I,u,v0-.06,u+.3,v0+.02,.5+k*.55,.85+k*.55,STOREPROD[((Math.floor(u*7)+k+kind.length)%STOREPROD.length+STOREPROD.length)%STOREPROD.length],.95)}
+  const PK={conv:'shelf',pharma:'pharma',electro:'electro'}[kind];
+  if(!d.food&&kind!=='jewel'&&kind!=='ammu'&&kind!=='tune')for(const v0 of[4.2,7.4])for(const[u0,u1]of[[-6.4,-1.8],[1.8,6.4]]){if(PK){R.aabb(u0,v0,u1,v0+1,1.9);propBox(R,PK,u0,v0,u1,v0+1,.15,1.9,'out');continue}R.solid(u0,v0,u1,v0+1,.15,1.9,d.sh,.85);for(let k=0;k<3;k++)for(let u=u0+.15;u<u1-.3;u+=.42)R.box(I,u,v0-.06,u+.3,v0+.02,.5+k*.55,.85+k*.55,STOREPROD[((Math.floor(u*7)+k+kind.length)%STOREPROD.length+STOREPROD.length)%STOREPROD.length],.95)}
   // comptoir du fond + caisse + vendeur
-  R.solid(-5.4,D-4.6,1.6,D-3.5,.15,1.1,[.35,.28,.22],.85);R.box(I,-5.55,D-4.75,1.75,D-3.35,1.1,1.2,[.85,.8,.7],.95);
-  R.box(I,-1.6,D-4.5,-.2,D-3.7,1.2,1.5,[.2,.22,.25],.9);R.box(I,-1.4,D-4.4,-.4,D-4.0,1.5,1.7,[.1,.45,.3],.9);
+  R.aabb(-5.4,D-4.6,1.6,D-3.5,1.2);for(let k=0;k<3;k++)propBox(R,'counter',-5.5+k*2.4,D-4.7,-3.1+k*2.4,D-3.4,.15,1.55,'out');
   const cp=R.pt(-2.2,D-2.4);
   const cl=mkActor(cp.x,.14,cp.z,R.yawOut,mkLook({shirt:hexc(kind==='pharma'?0xffffff:kind==='pizza'?0xc0392b:0x2b5aa8),pants:hexc(0x20222a),front:true,apron:kind==='pizza'?hexc(0xf4f4f4):undefined,hair:hexc(0x3a2a1a)}),{pose:'idle',face:true,r:.5});
   // enseigne
@@ -3624,7 +3637,7 @@ function tlColors(t){ // met à jour les ampoules des feux
 function drawWorld(){
   S.terr.draw();S.ground.draw();S.walk.draw();S.grass.draw();S.sand.draw();S.dirt.draw();S.wood.draw();S.sea.draw();
   S.flat.draw();S.metal.draw();for(const k of['apart','glass','brick','shop','conc','gang','wareh','beach'])S[k].draw();bmodDraw();
-  S.int.draw();S.tile.draw();S.neonA.draw();S.neonB.draw();
+  S.int.draw();S.tile.draw();drawProps();S.neonA.draw();S.neonB.draw();
   S.marks.draw();S.cross.draw();S.lamph.draw();
   for(const a of S.tl)for(const s of a)s.draw();
   for(const sg of S.sign){const m=sg.mesh;if(farOK(m.cx,m.cy,m.cz,m.r+1,ENV.fogF)&&visSphere(m.cx,m.cy,m.cz,m.r+1))drawMesh(m,sg.mat,null)}}
@@ -3681,6 +3694,7 @@ const HYPER={agent:{w:[.08,.08,.1],s:[.75,.6,.2]},hkoen:{w:[.1,.1,.12],s:[1,.42,
 const SHOPCARS=['suv','cabrio','sport','super','moto','motoS','neon','samsam','tank','helip','jet','pjet','boat','yacht','sub','plow','ufo'];
 // voitures dessinées par Claude enlevées (demande de BIGBOSS) : remplacées par ses modèles
 const CARMAP={sedan:'suv',taxi:'suv',van:'suv',bus:'suv',pickup:'suv',titan:'suv',suvlux:'suv',lux:'cabrio',limo:'cabrio',mini:'sport',muscle:'sport',agent:'sport',gt:'super',hfer:'super',hlam:'super',hkoen:'super',hbug:'super',rocket:'neon'};
+const NPCV={sedan:1,taxi:1,van:1,pickup:1,bus:1};
 function garMig(){const G=P.garage;for(const t in CARMAP)if(G[t]){const n=CARMAP[t];if(!G[n]){G[n]=G[t];delete G[n].hp}delete G[t]}}
 const paintMats={};function paintMat(hex,fin){const k=hex+(fin||'');if(!paintMats[k]){const t=hexc(parseInt(hex.slice(1),16));paintMats[k]=fin==='mat'?mkMat({tint:t,spec:.08,shin:8,refl:.03}):fin==='chrome'?mkMat({tint:t.map(v=>min(1,v*.75+.25)),spec:2.2,shin:160,refl:.85}):mkMat({tint:t,spec:.95,shin:90,refl:.32})}return paintMats[k]}
 const wreckMat=mkMat({tint:[.1,.1,.1],spec:.02}),detailMat=mkMat({spec:.45,shin:60,refl:.22}),detailNC=mkMat({spec:.45,shin:60,refl:.22,cull:false});
@@ -3695,7 +3709,8 @@ function loadModel(type,url){fetch(url).then(r=>r.ok?r.arrayBuffer():null).then(
   MODELS[type]={paint:new GMesh(Pm),detail:new GMesh(D),two:true}}).catch(()=>{})}
 // voiture texturée (modèle Meshy tel quel) : active seulement quand la texture est prête
 function loadTexCar(type,f){fetch('modeles/'+f+'.bin').then(r=>r.ok?r.arrayBuffer():null).then(b=>{const m=b&&vfbMesh(b,1);if(!m)return;const im=new Image();im.onload=()=>{try{MODELS[type]={tex:m,mat:mkMat({tex:mkTex(im),cull:false,spec:.7,shin:70,refl:.2,nosnow:1}),two:true};stTex=null}catch(e){}};im.src='modeles/'+f+'.jpg'}).catch(()=>{})}
-loadTexCar('sport','muscle_bb');loadTexCar('suv','suv_bb');loadTexCar('super','super_bb');loadTexCar('cabrio','classique_bb');loadTexCar('moto','moto_bb');loadTexCar('__heli','helico_bb');loadTexCar('cop','suv_bb');loadModel('motoS','modeles/motosport.bin');loadModel('neon','modeles/hypercar.bin');loadModel('jet','modeles/avionchasse.bin');
+// tous les véhicules refaits avec Meshy (texture 512 px)
+for(const t of['sport','suv','super','cabrio','sedan','taxi','van','pickup','bus','cop','moto','motoS','neon','samsam','plow','tank','helip','plane','jet','pjet','boat','boatS','boatcop','yacht','sub','ufo'])loadTexCar(t,'v_'+t);loadTexCar('__heli','v_heli');
 // anneau « rectangle arrondi » (x,y) ; k pas par coin
 function rrRing(hw,yb,yt,rc,rcb,k){k=k||3;const pts=[],hh=(yt-yb)/2;rc=Math.max(.005,Math.min(rc,hw*.95,hh*.95));rcb=Math.max(.005,Math.min(rcb===undefined?rc*.5:rcb,hw*.95,hh*.95));
   const C=[[hw-rcb,yb+rcb,rcb,-PI/2],[hw-rc,yt-rc,rc,0],[-hw+rc,yt-rc,rc,PI/2],[-hw+rcb,yb+rcb,rcb,PI]];
@@ -4007,7 +4022,7 @@ const HOT_UNTIL=new Map();
 function flagPlate(c){return; // relevé de plaque désactivé
   if(!c||!c.plate||c.s.air)return;HOT_UNTIL.set(c.plate,Date.now()+86400000);if(HOT.has(c.plate))return;HOT.add(c.plate);if(c===P.car)say('🚨 La police a relevé ta plaque '+c.plate+' !',3.2)}
 function mkCar(type,x,z,yaw,mode,col){
-  if(CARMAP[type]){type=CARMAP[type];col=null}
+  if(CARMAP[type]&&!NPCV[type]){type=CARMAP[type];col=null}
   const s=VT[type],c={id:++carIdN,type,s,x,y:groundH(x,z),z,yaw,vx:0,vz:0,yawRate:0,hp:1000,mode,col:col||pick(s.cols),roll:0,pitch:0,steerV:0,
     ai:null,burn:0,dead:0,hitT:0,stuck:0,rev:0,deployed:false,hornT:0,life:0,wasPlayer:false,smokeT:0,cop:type==='cop',vf:0,lastHit:0,drvPed:true};
   c.mat=paintMat(c.col);c.plate=genPlate();if(type==='neon'&&!c.neon)c.neon='#00e5ff';if(mode==='ai'||mode==='cop')c.hasDriver=true;cars.push(c);return c}
@@ -4024,14 +4039,14 @@ function drawCar(c){
   const g=(MODELS[c.type]&&(MODELS[c.type].tex||(c.x-CAM.x)*(c.x-CAM.x)+(c.z-CAM.z)*(c.z-CAM.z)<(c.s.air?90000:8100)))?MODELS[c.type]:carGeo(c.type);{const t=c.crashT0!==undefined?game.t-c.crashT0:9;if(t<1.2){const e=Math.exp(-t*4.5),w=sin(t*16)*e;mtrs(_M,c.x,c.y+abs(w)*.22*c.crashA,c.z,c.yaw,c.pitch+w*c.crashA*c.crashS,c.roll+w*c.crashA*.5*c.crashR)}else mtrs(_M,c.x,c.y,c.z,c.yaw,c.pitch,c.roll)}
   {const pm=c.mode==='wreck'?wreckMat:MODELS[c.type]&&MODELS[c.type].tex?paintMat('#2b2d31'):c.mat;if(g.tex)drawMesh(g.tex,c.mode==='wreck'?wreckMat:g.mat,_M);else if(g.two){drawMesh(g.paint,pm.nc||(pm.nc=Object.assign({},pm,{cull:false})),_M);drawMesh(g.detail,detailNC,_M)}else{drawMesh(g.paint,pm,_M);drawMesh(g.detail,detailMat,_M)}}
   if(c.doorA>.02&&!c.s.bike&&!c.s.air){const hz=c.s.L*.14,hx=c.s.W/2;const wx=_M[0]*hx+_M[8]*hz+_M[12],wy=_M[1]*hx+_M[9]*hz+_M[13]+.0,wz=_M[2]*hx+_M[10]*hz+_M[14];mtrs(_L,wx,wy,wz,c.yaw-c.doorA,c.pitch,c.roll);drawMesh(doorMesh(),c.mat,_L)}
-  if(c.s.bike&&(c.mode==='player'||c.mode==='ai'||c.mode==='cop'))drawMesh(riderMesh(c.type),detailMat,_M);
+  if(c.s.bike&&(c.mode==='ai'||c.mode==='cop'||(c.mode==='player'&&CAM.fps)))drawMesh(riderMesh(c.type),detailMat,_M);
   if(c.neon&&c.mode!=='wreck'){const n=hexc(parseInt(c.neon.slice(1),16)),k=.35+ENV.night*.55,L2=c.s.L*.36,W2=c.s.W*.36,fx=sin(c.yaw),fz=cos(c.yaw);
     for(const[a,b2]of[[1,1],[1,-1],[-1,1],[-1,-1],[0,1],[0,-1]]){const x=c.x+fx*L2*a+fz*W2*b2,z=c.z+fz*L2*a-fx*W2*b2;bGlow.bill(x,c.y+.12,z,1.6,[n[0],n[1],n[2],k])}}
   if(c.xm&&c.mode!=='wreck'){const k=.45+ENV.night*.5,L2=c.s.L*.46,W2=c.s.W*.5,fx=sin(c.yaw),fz=cos(c.yaw),ph=floor(gtime.t*3),XC=[[1,.1,.1],[.1,1,.25],[1,.8,.15]];
     for(let i=0;i<14;i++){const a=i/14*TAU,lf=cos(a)*L2,ll=sin(a)*W2,col=XC[(i+ph)%3];bGlow.bill(c.x+fx*lf+fz*ll,c.y+.95,c.z+fz*lf-fx*ll,.75,[col[0],col[1],col[2],k])}}
-  if(c.s.heli&&c.mode!=='wreck'){const lp=(lx,ly,lz)=>[_M[0]*lx+_M[4]*ly+_M[8]*lz+_M[12],_M[1]*lx+_M[5]*ly+_M[9]*lz+_M[13],_M[2]*lx+_M[6]*ly+_M[10]*lz+_M[14]],r=lp(0,2.62,.15),t=lp(.14,2.1,-5.3);
-    mtrs(_L,r[0],r[1],r[2],c.yaw+(c.rot||0),c.pitch,c.roll);drawMesh(ROTORMESH,detailMat,_L);mtrs(_L,t[0],t[1],t[2],c.yaw,c.pitch,c.roll+(c.rot||0)*1.7);drawMesh(TROTMESH,detailMat,_L)}
-  if(c.type==='tank'){if(!TANKT)carGeo('tank');mtrs(_L,c.x,c.y,c.z,c.yaw+(c.tur||0),c.pitch,c.roll);drawMesh(TANKT.paint,c.mode==='wreck'?wreckMat:c.mat,_L);drawMesh(TANKT.detail,detailMat,_L)}
+  if(c.s.heli&&c.mode!=='wreck'){const lp=(lx,ly,lz)=>[_M[0]*lx+_M[4]*ly+_M[8]*lz+_M[12],_M[1]*lx+_M[5]*ly+_M[9]*lz+_M[13],_M[2]*lx+_M[6]*ly+_M[10]*lz+_M[14]],HMc=MODELS[c.type]&&MODELS[c.type].tex,r=HMc?lp(.04,2.66,1.55):lp(0,2.62,.15),t=lp(.14,2.1,-5.3);
+    mtrs(_L,r[0],r[1],r[2],c.yaw+(c.rot||0),c.pitch,c.roll);drawMesh(ROTORMESH,detailMat,_L);if(!HMc){mtrs(_L,t[0],t[1],t[2],c.yaw,c.pitch,c.roll+(c.rot||0)*1.7);drawMesh(TROTMESH,detailMat,_L)}}
+  if(c.type==='tank'&&!(MODELS.tank&&MODELS.tank.tex)){if(!TANKT)carGeo('tank');mtrs(_L,c.x,c.y,c.z,c.yaw+(c.tur||0),c.pitch,c.roll);drawMesh(TANKT.paint,c.mode==='wreck'?wreckMat:c.mat,_L);drawMesh(TANKT.detail,detailMat,_L)}
   if(c.type==='rocket'&&c.mode!=='wreck'&&c.mode!=='parked'){const on=c.fly?1:c.mode==='player'?clamp(abs(c.vf||0)/30,.25,1):.15,fl=.8+Math.random()*.4;
     for(const sx of[-1,1]){const lx=sx*.48,ly=.5,lz=-c.s.L/2-.5,wx=_M[0]*lx+_M[4]*ly+_M[8]*lz+_M[12],wy=_M[1]*lx+_M[5]*ly+_M[9]*lz+_M[13],wz=_M[2]*lx+_M[6]*ly+_M[10]*lz+_M[14];
       bGlow.bill(wx,wy,wz,(1+on*1.6)*fl,[1,.55,.15,.5+on*.4]);bGlow.bill(wx,wy,wz,(.5+on*.6)*fl,[.6,.9,1,.7]);
@@ -4623,9 +4638,10 @@ function addChar(x,y,z,yaw,st,L){
   else if(st.pose==='hands'){aL=-2.85+Math.sin(st.ph*9)*.08;aR=-2.85-Math.sin(st.ph*9)*.08;lL=lR=0}
   else if(st.pose==='give'){aL=-1.35;aR=-1.35;lL=lR=0}
   else if(st.pose==='sit'){aL=-.95+Math.sin(st.ph*.8)*.05;aR=-.9;lL=lR=-1.5}
+  else if(st.pose==='ride'){aL=aR=-1.15;lL=lR=-1.05}
   // jambes + chaussures
   for(const s of[1,-1]){const a=s>0?lL:lR;mpart(_Pm,_B,.115*s,.92,0,a);
-    if(hi){const lp=st.ph+(s>0?0:PI),rs=clamp(st.sp||0,0,1.3),bend=kn?1.62:st.pose==='sit'?1.5:(st.pose||dn)?0:st.jump?.7:(box&&s<0&&kick)?.5*(1-kick):(box&&still)?.32:rs*(.12+.95*max(0,-Math.sin(lp+.65)))+clamp(-a,0,1.2)*.35,lc=L.shorts?sk:pa;if(MD){const j=s>0?0:2,H=MD.J[j],K=MD.J[j+1];mpart(_Pm,_B,H[0],H[1],H[2],a);dmAdd(MD.p[s>0?1:3],_Pm,MW[0],MW[1],MW[2]);mpart(_Pm2,_Pm,K[0],K[1],K[2],bend+RM*.6*max(0,-Math.sin(lp+.65)));dmAdd(MD.p[s>0?2:4],_Pm2,MW[0],MW[1],MW[2]);continue}dmAdd(G.thigh,_Pm,pa[0],pa[1],pa[2]);mpart(_Pm2,_Pm,0,-.42,0,bend);dmAdd(G.shin,_Pm2,lc[0],lc[1],lc[2]);dmAdd(G.shoeR,_Pm2,L.shoe[0],L.shoe[1],L.shoe[2]);continue}
+    if(hi){const lp=st.ph+(s>0?0:PI),rs=clamp(st.sp||0,0,1.3),bend=kn?1.62:st.pose==='sit'?1.5:st.pose==='ride'?1.35:(st.pose||dn)?0:st.jump?.7:(box&&s<0&&kick)?.5*(1-kick):(box&&still)?.32:rs*(.12+.95*max(0,-Math.sin(lp+.65)))+clamp(-a,0,1.2)*.35,lc=L.shorts?sk:pa;if(MD){const j=s>0?0:2,H=MD.J[j],K=MD.J[j+1];mpart(_Pm,_B,H[0],H[1],H[2],a);dmAdd(MD.p[s>0?1:3],_Pm,MW[0],MW[1],MW[2]);mpart(_Pm2,_Pm,K[0],K[1],K[2],bend+RM*.6*max(0,-Math.sin(lp+.65)));dmAdd(MD.p[s>0?2:4],_Pm2,MW[0],MW[1],MW[2]);continue}dmAdd(G.thigh,_Pm,pa[0],pa[1],pa[2]);mpart(_Pm2,_Pm,0,-.42,0,bend);dmAdd(G.shin,_Pm2,lc[0],lc[1],lc[2]);dmAdd(G.shoeR,_Pm2,L.shoe[0],L.shoe[1],L.shoe[2]);continue}
     dmAdd(G.leg,_Pm,pa[0],pa[1],pa[2]);dmAdd(G.shoe,_Pm,L.shoe[0],L.shoe[1],L.shoe[2])}
   // bras + mains (+ arme dans la main droite = x négatif)
   for(const s of[1,-1]){const a=s>0?aL:aR;mpart(_Pm,_B,(hi?.238:.295)*s,hi?1.41:1.44,0,a);
@@ -5101,6 +5117,7 @@ function drawPeds(){drawDoors();
   if(!P.car&&!P.hidden&&!CAM.fps)luxFx();
   if(!P.car&&!P.hidden&&!CAM.fps){addChar(P.x,P.y-(P.sit?.42:0),P.z,P.yaw,{swim:P.swim,rec:(P.recT||0)*(P.recK||.6),rl:P.reloadT>0&&P.wpn>0,ptype:P.ptype|0,twist:P.punchT>0?Math.sin((1-P.punchT/P.punchD)*PI)*[.35,-.35,.15,-.5][P.ptype|0]:0,lean:P.punchT>0?Math.sin((1-P.punchT/P.punchD)*PI)*[.12,.12,-.1,-.12][P.ptype|0]:0,guard:P.wpn===0&&!P.car&&!P.sit&&P.sp<.95&&((game.t-(P.lastPunch||-9))<4||P.aim>.5),pose:P.sit?'sit':0,acc:P.wpn>0?P.acc[P.wpn]:null,ph:P.ph,sp:P.sp,fall:P.fallT,aim:P.aim>.5?1:0,ap:P.aim>.5?clamp(CAM.aimP||0,-.8,.9):0,gun:(P.wpn>0&&!P.punchT&&!P.swim)?P.wpn:0,punch:P.punchT>0?1-P.punchT/(P.punchD||.28):0,jump:!P.ground&&P.vy!==0&&!P.ragdoll,flash:P.hitFlash>0?P.hitFlash*.8:0},plLook());
     bShadow.flat(P.x,P.y+.05,P.z,.55,.55,0,[0,0,0,.45])}
+  else if(P.car&&P.car.s.bike&&P.car.mode==='player'&&!CAM.fps){const c=P.car,fx=sin(c.yaw),fz=cos(c.yaw);addChar(c.x-fx*.42,c.y-.1,c.z-fz*.42,c.yaw,{pose:'ride',lean:.38,roll:c.roll||0,ph:0,sp:0},plLook())}
   for(const a of actors){if(a.gone)continue;if(abs(a.x-CAM.x)>110||abs(a.z-CAM.z)>110||!visSphere(a.x,a.y+1,a.z,1.5))continue;
     addChar(a.x,a.y,a.z,a.yaw,{ph:a.ph,sp:a.sp||0,fall:a.fall||0,dance:a.dance,pose:a.dead?'idle':a.pose,gun:a.dead?0:a.gun},a.look);if(a.flash>0)a.flash-=.016;bShadow.flat(a.x,a.y+.05,a.z,.5,.5,0,[0,0,0,.35])}
   if(MP.on)mpDrawChars();
@@ -5287,7 +5304,7 @@ function spawnParked(){
         if(x<10||z<10||x>SIZE-10||z>SIZE-10)continue;
         const c=mkCar(pickT(),x,z,yaw+rnd(-.03,.03),'parked');c.sleep=true;c.hasDriver=false;c.street=true}}}}
 // ---------- circulation ----------
-function carTypeRoll(){const r=Math.random();return r<.45?'suv':r<.72?'sport':r<.84?'cabrio':r<.88?'moto':r<.91?'motoS':r<.97?'super':'neon'}
+function carTypeRoll(){const r=Math.random();return r<.2?'suv':r<.37?'sedan':r<.46?'taxi':r<.58?'sport':r<.64?'van':r<.71?'pickup':r<.77?'cabrio':r<.79?'bus':r<.83?'moto':r<.86?'motoS':r<.96?'super':'neon'}
 function trafficSpawn(){
   const cx=P.x,cz=P.z;
   for(let tries=0;tries<8;tries++){
@@ -6371,7 +6388,7 @@ function drawApts(){const t=gtime.t;for(const a of APTS){if(abs(a.x-CAM.x)>90||a
 function drawHelis(){const night=ENV.night>.3,t=gtime.t;
   const HM=MODELS.__heli;for(const h of HELIS){if(!farOK(h.x,h.y+1,h.z,8,700))continue;mtrs(_M,h.x,h.y,h.z,h.yaw,h.pitch,h.roll);if(HM)drawMesh(HM.tex,h.flash>0?wreckMat:HM.mat,_M);else drawMesh(HELIMESH,h.flash>0?wreckMat:detailMat,_M);
     const lp=(lx,ly,lz)=>[_M[0]*lx+_M[4]*ly+_M[8]*lz+_M[12],_M[1]*lx+_M[5]*ly+_M[9]*lz+_M[13],_M[2]*lx+_M[6]*ly+_M[10]*lz+_M[14]];
-    const r=HM?lp(0,2.25,1.2):lp(0,2.62,.15);mtrs(_L,r[0],r[1],r[2],h.yaw+h.rot,h.pitch,h.roll);drawMesh(ROTORMESH,detailMat,_L);
+    const r=HM?lp(0,2.81,1.44):lp(0,2.62,.15);mtrs(_L,r[0],r[1],r[2],h.yaw+h.rot,h.pitch,h.roll);drawMesh(ROTORMESH,detailMat,_L);
     if(!HM){const tr=lp(.14,2.1,-5.3);mtrs(_L,tr[0],tr[1],tr[2],h.yaw,h.pitch,h.roll+h.rot*1.7);drawMesh(TROTMESH,detailMat,_L)}
     if(!h.down){const f=floor(t*4)%2,a=HM?lp(0,1.7,-3.3):lp(0,2.0,-5.2);bGlow.bill(a[0],a[1],a[2],.9,f?[1,.15,.1,.9]:[.2,.35,1,.9]);
       if(night&&!h.leave){const n=HM?lp(0,.6,3.2):lp(0,.45,2.1),gx=h.lx!==undefined?h.lx:tgPos().x,gz=h.lz!==undefined?h.lz:tgPos().z,gy=groundH(gx,gz)+.2;bPlain.beam(n[0],n[1],n[2],gx,gy,gz,2.6,[1,1,.85,.1]);bGlow.bill(gx,gy+.4,gz,7,[1,1,.85,.35]);bGlow.bill(n[0],n[1],n[2],1.2,[1,1,.9,.9])}}}}
@@ -10408,7 +10425,7 @@ function titleCam(dt){const a=game.t*.07,r=70;CAM.x=SPAWN.x+cos(a)*r;CAM.z=SPAWN
     catch(e){m.textContent='Impossible de joindre le serveur'}b.disabled=false}};
   document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go()})();
 // ---------- version du jeu + mise à jour obligatoire ----------
-const GAME_VER='1.1.73',GAME_DATE='10/12/2026';
+const GAME_VER='1.1.74',GAME_DATE='11/12/2026';
 (function(){const t=document.createElement('div');t.id='verTag';t.textContent='Ville Folle 3D · v'+GAME_VER+' · '+GAME_DATE;t.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(2px + env(safe-area-inset-bottom));z-index:9999;font:600 10.5px system-ui,sans-serif;color:#fff;opacity:.55;text-shadow:0 1px 2px #000;pointer-events:none;white-space:nowrap';(document.body?Promise.resolve():new Promise(r=>addEventListener('DOMContentLoaded',r))).then(()=>document.body.appendChild(t))})();
 const verNum=v=>String(v||'0').split('.').map(n=>parseInt(n,10)||0);
 function verNewer(a,b){const A=verNum(a),B=verNum(b);for(let i=0;i<Math.max(A.length,B.length);i++){if((A[i]||0)>(B[i]||0))return true;if((A[i]||0)<(B[i]||0))return false}return false}

@@ -116,6 +116,19 @@
   },
   "updates": [
     {
+      "t": "11/12/2026",
+      "title": "🎨 Version 1.1.74 : tout le jeu refait en 3D",
+      "items": [
+        "Nouvelles textures pour la route, les trottoirs, l'herbe, le sable, la terre, le bois, le métal, le carrelage et la roche des montagnes",
+        "Tous les véhicules refaits en 3D : voitures, motos, police, chasse-neige, tank, hélicos, avions, bateaux, yacht, sous-marin et soucoupe",
+        "Nouvelles voitures dans la circulation : berlines, taxis, fourgons, pick-up et bus",
+        "Nouvelles armes en 3D : pistolet, fusil à pompe, lance-roquettes, sniper et minigun",
+        "Tous les skins refaits en 3D : perso, cuir, costume, moto, cagoule, policier, militaire et alien",
+        "Sur la moto, c'est maintenant ton vrai perso avec ton skin qui conduit",
+        "Magasins refaits : rayons pleins de produits, frigos, comptoirs avec caisse, vitrines de bijoux, râteliers d'armes, tables de resto et caisses à outils"
+      ]
+    },
+    {
       "t": "10/12/2026",
       "title": "🛠️ Version 1.1.73 : grosse révision",
       "items": [

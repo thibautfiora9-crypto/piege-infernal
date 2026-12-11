@@ -106,7 +106,7 @@ function loadM(f,opt){toLoad++;prog();return Promise.all([fetch('modeles/'+f+'.b
  const m=new THREE.MeshStandardMaterial(Object.assign({map:t,side:THREE.DoubleSide,roughness:.5,metalness:.1},opt||{}));return{g,m}})}
 
 // ---------- voiture ----------
-const CARS=[{f:'muscle_bb',n:'Muscle',v:62},{f:'super_bb',n:'Supercar',v:80},{f:'suv_bb',n:'SUV',v:50},{f:'classique_bb',n:'Classique',v:55}];
+const CARS=[{f:'v_sport',n:'Muscle',v:62},{f:'v_super',n:'Supercar',v:80},{f:'v_suv',n:'SUV',v:50},{f:'v_cabrio',n:'Classique',v:55}];
 const carOpt={roughness:.28,metalness:.55,envMapIntensity:1.2};
 const car={x:roadsX[2],z:roadsZ[1]+40,yaw:Math.PI,spd:0,steer:0,obj:new THREE.Group(),k:0,lights:[]};scene.add(car.obj);
 const carMeshes=[];
