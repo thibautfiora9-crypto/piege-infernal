@@ -4,6 +4,11 @@
  "faites": [
   {
    "date": "2026-12-11",
+   "texte": "Ville Folle 3D : ponts et glissières au bord des routes plus stylés, et bâtiments plus stylés.",
+   "resultat": "Fait (version 1.1.75)."
+  },
+  {
+   "date": "2026-12-11",
    "texte": "Ville Folle 3D : refaire de zéro avec Meshy toutes les textures et modèles (voitures, voitures des PNJ, armes, montagnes, route, intérieurs de magasins, skins), sans textures 4K. Sur la moto, afficher le vrai perso stylé.",
    "resultat": "Fait (version 1.1.74)."
   },

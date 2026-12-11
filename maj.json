@@ -117,6 +117,16 @@
   "updates": [
     {
       "t": "11/12/2026",
+      "title": "🌉 Version 1.1.75 : ponts et immeubles stylés",
+      "items": [
+        "Ponts : vraies glissières (muret en béton, poteaux, double barrière en acier) avec une bande lumineuse cyan",
+        "Ponts : piliers ronds, lampadaires et liseré orange sur les côtés",
+        "Autoroute et route du Mont Folle : nouvelles glissières en acier",
+        "8 nouveaux immeubles en 3D : tour de verre, immeuble en briques, tour art déco, résidence avec balcons, immeuble avec boutiques, gratte-ciel futuriste, hôtel de luxe et immeuble rose style Miami"
+      ]
+    },
+    {
+      "t": "11/12/2026",
       "title": "🎨 Version 1.1.74 : tout le jeu refait en 3D",
       "items": [
         "Nouvelles textures pour la route, les trottoirs, l'herbe, le sable, la terre, le bois, le métal, le carrelage et la roche des montagnes",
