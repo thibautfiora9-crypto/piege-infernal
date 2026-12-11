@@ -3678,6 +3678,12 @@ const VT={
   van:{L:5.2,W:2.05,vmax:28,acc:6.5,brake:19,steer:.5,wb:3.3,cols:['#e5e7eb','#9ca3af','#4d7c0f','#b45309'],name:'Fourgon',price:9000},
   bus:{L:11,W:2.5,vmax:24,acc:4.5,brake:14,steer:.36,wb:6.4,cols:['#f2c14e','#1d6fd8','#e63946','#2a9d8f'],name:'Bus'},
   taxi:{L:4.5,W:1.85,vmax:34,acc:9.5,brake:24,steer:.55,wb:2.7,cols:['#ffd60a'],name:'Taxi'},
+  compact:{L:4.0,W:1.8,vmax:32,acc:8.5,brake:23,steer:.6,wb:2.5,cols:['#9bc49a'],name:'Citadine'},
+  wagon:{L:4.7,W:2.0,vmax:33,acc:8.5,brake:23,steer:.55,wb:2.8,cols:['#cdbf9e'],name:'Break'},
+  minivan:{L:5.0,W:2.2,vmax:31,acc:7.5,brake:22,steer:.52,wb:3,cols:['#a9adb3'],name:'Monospace'},
+  oldie:{L:4.8,W:1.9,vmax:29,acc:7,brake:20,steer:.52,wb:2.8,cols:['#7a5c45'],name:'Vieille berline'},
+  truck:{L:6.2,W:2.4,vmax:25,acc:5.5,brake:17,steer:.45,wb:3.8,cols:['#f1f1f1'],name:'Camion de livraison'},
+  elec:{L:3.4,W:1.9,vmax:30,acc:9,brake:24,steer:.65,wb:2.2,cols:['#bfe3ee'],name:'Mini électrique'},
   cop:{L:4.6,W:1.9,vmax:44,acc:12.5,brake:28,steer:.58,wb:2.75,cols:['#f4f4f6'],name:'Police'},
   mini:{L:3.7,W:1.7,vmax:30,acc:10.5,brake:23,steer:.62,wb:2.3,cols:['#ff6b35','#2ec4b6','#ffd166','#e63946','#8ecae6','#f8f9fa','#9b5de5'],name:'Mini',price:2500},
   pickup:{L:5.3,W:2.0,vmax:34,acc:9,brake:21,steer:.5,wb:3.3,cols:['#b23a48','#2d6a4f','#e9c46a','#1d3557','#d9d9d9','#6c584c'],name:'Pick-up',price:12000},
@@ -3716,8 +3722,8 @@ const HYPER={agent:{w:[.08,.08,.1],s:[.75,.6,.2]},hkoen:{w:[.1,.1,.12],s:[1,.42,
 const SHOPCARS=['suv','cabrio','sport','super','moto','motoS','neon','samsam','tank','helip','jet','pjet','boat','yacht','sub','plow','ufo'];
 // voitures dessinées par Claude enlevées (demande de BIGBOSS) : remplacées par ses modèles
 const CARMAP={sedan:'suv',taxi:'suv',van:'suv',bus:'suv',pickup:'suv',titan:'suv',suvlux:'suv',lux:'cabrio',limo:'cabrio',mini:'sport',muscle:'sport',agent:'sport',gt:'super',hfer:'super',hlam:'super',hkoen:'super',hbug:'super',rocket:'neon'};
-const NPCV={sedan:1,taxi:1,van:1,pickup:1,bus:1};
-function garMig(){const G=P.garage;for(const t in CARMAP)if(G[t]){const n=CARMAP[t];if(!G[n]){G[n]=G[t];delete G[n].hp}delete G[t]}}
+const NPCV={sedan:1,taxi:1,van:1,pickup:1,bus:1,rocket:1},NPCX={compact:'sedan',wagon:'sedan',minivan:'van',oldie:'sedan',truck:'van',elec:'sedan'};
+function garMig(){const G=P.garage;for(const t in CARMAP)if(G[t]&&!NPCV[t]){const n=CARMAP[t];if(!G[n]){G[n]=G[t];delete G[n].hp}delete G[t]}}
 const paintMats={};function paintMat(hex,fin){const k=hex+(fin||'');if(!paintMats[k]){const t=hexc(parseInt(hex.slice(1),16));paintMats[k]=fin==='mat'?mkMat({tint:t,spec:.08,shin:8,refl:.03}):fin==='chrome'?mkMat({tint:t.map(v=>min(1,v*.75+.25)),spec:2.2,shin:160,refl:.85}):mkMat({tint:t,spec:.95,shin:90,refl:.32})}return paintMats[k]}
 const wreckMat=mkMat({tint:[.1,.1,.1],spec:.02}),detailMat=mkMat({spec:.45,shin:60,refl:.22}),detailNC=mkMat({spec:.45,shin:60,refl:.22,cull:false});
 const copRedMat=mkMat({lit:false,tint:[1,.1,.1],fog:true}),copBlueMat=mkMat({lit:false,tint:[.1,.3,1],fog:true});
@@ -3732,7 +3738,7 @@ function loadModel(type,url){fetch(url).then(r=>r.ok?r.arrayBuffer():null).then(
 // voiture texturée (modèle Meshy tel quel) : active seulement quand la texture est prête
 function loadTexCar(type,f){fetch('modeles/'+f+'.bin').then(r=>r.ok?r.arrayBuffer():null).then(b=>{const m=b&&vfbMesh(b,1);if(!m)return;const im=new Image();im.onload=()=>{try{MODELS[type]={tex:m,mat:mkMat({tex:mkTex(im),cull:false,spec:.7,shin:70,refl:.2,nosnow:1}),two:true};stTex=null}catch(e){}};im.src='modeles/'+f+'.jpg'}).catch(()=>{})}
 // tous les véhicules refaits avec Meshy (texture 512 px)
-for(const t of['sport','suv','super','cabrio','sedan','taxi','van','pickup','bus','cop','moto','motoS','neon','samsam','plow','tank','helip','plane','jet','pjet','boat','boatS','boatcop','yacht','sub','ufo'])loadTexCar(t,'v_'+t);loadTexCar('__heli','v_heli');
+for(const t of['sport','suv','super','cabrio','sedan','taxi','van','pickup','bus','cop','moto','motoS','neon','samsam','plow','tank','helip','plane','jet','pjet','boat','boatS','boatcop','yacht','sub','ufo','rocket','compact','wagon','minivan','oldie','truck','elec'])loadTexCar(t,'v_'+t);loadTexCar('__heli','v_heli');
 // anneau « rectangle arrondi » (x,y) ; k pas par coin
 function rrRing(hw,yb,yt,rc,rcb,k){k=k||3;const pts=[],hh=(yt-yb)/2;rc=Math.max(.005,Math.min(rc,hw*.95,hh*.95));rcb=Math.max(.005,Math.min(rcb===undefined?rc*.5:rcb,hw*.95,hh*.95));
   const C=[[hw-rcb,yb+rcb,rcb,-PI/2],[hw-rc,yt-rc,rc,0],[-hw+rc,yt-rc,rc,PI/2],[-hw+rcb,yb+rcb,rcb,PI]];
@@ -3898,6 +3904,7 @@ function subGeo(){const s=VT.sub,hl=s.L/2,Pm=new MB(),D=new MB(),wh=[1,1,1],dk=[
   return carGeos.sub={paint:new GMesh(Pm),detail:new GMesh(D)}}
 function carGeo(type){
   if(carGeos[type])return carGeos[type];
+  if(NPCX[type])return carGeos[type]=carGeo(NPCX[type]); // voitures des PNJ : forme simple de loin, le vrai modèle 3D se charge à part
   if(type==='neon')return carGeos[type]=carGeo('super'); // de loin : forme de supercar (le vrai modèle 3D se charge à part)
   if(VT[type].heli)return heliGeo(type);
   if(VT[type].bike)return motoGeo(type);
@@ -4563,7 +4570,9 @@ function loadChar(id,url){fetch(url).then(r=>r.ok?r.arrayBuffer():null).then(buf
   CHM[id]={p:parts,J}}).catch(()=>{})}
 loadChar('perso','modeles/perso.bin');
 // skins de BIGBOSS chargés seulement quand quelqu'un les porte
-const CHF={skin1:'skin1',skin2:'skin2',skin3:'skin3',skin4:'skin4',police:'police',mil:'militaire',alien:'alien'},CHL={};
+const CHF={skin1:'skin1',skin2:'skin2',skin3:'skin3',skin4:'skin4',police:'police',mil:'militaire',alien:'alien',pman:'pman',pwom:'pwom',pbiz:'pbiz',pbizw:'pbizw',pold:'pold',poldw:'poldw',pjog:'pjog',pwork:'pwork'},CHL={};
+// piétons 3D (que des adultes) : couleurs proches du modèle pour quand ils sont loin
+const PEDM=[['pman',0x8a8d91,0x3b5a85,[.85,.65,.5]],['pwom',0xb8333a,0x2a3a5c,[.9,.72,.6]],['pbiz',0x1f2a44,0x1f2a44,[.8,.6,.47]],['pbizw',0x6b6e74,0x1b1b1f,[.93,.76,.64]],['pold',0xc2a878,0x5b4632,[.86,.68,.56],1],['poldw',0x7a5a8c,0x6e6e72,[.9,.75,.65],1],['pjog',0xff6b1a,0x18181b,[.6,.42,.3],0,1],['pwork',0xe8d21c,0x4d5235,[.72,.52,.38]]];
 function chm(id){if(!CHM[id]&&CHF[id]&&!CHL[id]){CHL[id]=1;loadChar(id,'modeles/'+CHF[id]+'.bin')}return CHM[id]}
 let DMT=null;function dmAdd(g,M,r,gc,b){const T=DMT||DM,d=T.d;if(T.n+g.k>T.cap)return;let o=T.n*11;const P=g.p,N=g.n,C=g.c;
   const m0=M[0],m1=M[1],m2=M[2],m4=M[4],m5=M[5],m6=M[6],m8=M[8],m9=M[9],m10=M[10],m12=M[12],m13=M[13],m14=M[14];
@@ -4592,6 +4601,7 @@ function pedLook(kind){const sk=pick(SKINS);
   else if(Math.random()<.1){L.jog=true;L.shirt=pick([hexc(0xff6b35),hexc(0x2ec4b6),hexc(0xffd166),hexc(0xe63946)])}
   L.style=pick([0,0,1,2,3]);if(Math.random()<.16)L.shades=1;if(!L.dress&&Math.random()<.08)L.chain=1;if(!L.hairLong&&!L.cap&&Math.random()<.07)L.dreads=1;
   if(Math.random()<.1){L.old=true;L.hair=pick([[.82,.82,.84],[.9,.9,.92],[.7,.7,.72]]);L.sc=rnd(.9,.98);L.jog=false;L.cap=Math.random()<.2?hexc(0x6b5a45):null;if(!L.dress){L.shirt=pick([hexc(0x8a8f7a),hexc(0x7d6a5a),hexc(0x5a6f86),hexc(0xb0a58e)]);L.pants=pick([hexc(0x4a4a50),hexc(0x5b4d3c)]);L.shorts=false;L.short=false}}L.short=Math.random()<.45;if(!L.dress){L.shorts=Math.random()<.12;L.beard=Math.random()<.14;if(Math.random()<.22){L.jacket=pick([hexc(0x2a2a33),hexc(0x6a4a2a),hexc(0x3a5a3a),hexc(0x7a2a2a),hexc(0x3a3a5a)]);L.hood=Math.random()<.3;L.short=false}if(Math.random()<.07){L.tie=pick([[.8,.1,.15],[.1,.2,.6],[.1,.1,.1]]);L.jacket=hexc(0x22232b);L.shirt=hexc(0xf2f2f2);L.pants=hexc(0x22232b);L.short=false}}
+  if(Math.random()<.85){const m=pick(PEDM);L.mdl=m[0];L.shirt=hexc(m[1]);L.pants=hexc(m[2]);L.skin=m[3];L.dress=null;L.hairLong=false;L.cap=null;L.shorts=false;L.short=false;L.old=!!m[4];L.jog=!!m[5];if(L.old)L.sc=rnd(.93,.98)}
   return L}
 // personnages décor (vendeurs, danseurs, DJ…) : tous habillés
 function mkLook(o){return Object.assign({skin:pick(SKINS),shirt:hexc(0xdddddd),pants:hexc(0x222226),hair:pick(HAIRS),shoe:[.1,.1,.12],cap:null,sc:1},o)}
@@ -4766,7 +4776,7 @@ const peds=[];const ZW={down:1,mid:.9,res:.62,park:.8,indus:.25,hosp:.9,pol:.7,g
 function mkPed(kind,x,z){
   const p={x,z,y:groundH(x,z),vx:0,vz:0,vy:0,yaw:rnd(0,TAU),hp:kind==='cop'?60:kind==='gang'?70:40,kind,look:pedLook(kind),ph:rnd(0,6),sp:0,state:'walk',node:0,path:[],wait:0,dir:Math.random()<.5?1:-1,ox:rnd(-.5,.5),oz:rnd(-.5,.5),spd:rnd(1.25,1.8),t:0,fall:0,ground:true,stT:0,fleeT:0,hitCar:0,flash:0,shootT:rnd(.4,1.4),life:0,alert:0,crossAxis:-1,gun:kind==='cop'||kind==='gang',aim:0,corpseT:0,rec:0};
   if(p.look.jog)p.spd=rnd(3.2,3.9);if(p.look.old)p.spd=rnd(.85,1.15);peds.push(p);return p}
-function makeKid(p){const L=p.look;p.kid=true;p.hp=1e9;L.sc=rnd(.58,.68);L.jog=false;L.old=false;L.cap=null;L.jacket=null;L.tie=null;L.hood=false;L.beard=false;L.hair=pick(HAIRS);if(L.dress){L.dressLen=0}else{L.shorts=Math.random()<.6;L.shirt=pick([hexc(0xff7a59),hexc(0x3fa7ff),hexc(0xffd23f),hexc(0x4ad66d),hexc(0xc77dff)])}L.short=true;p.spd=rnd(1.6,2.1)}
+function makeKid(p){const L=p.look;L.mdl=null;p.kid=true;p.hp=1e9;L.sc=rnd(.58,.68);L.jog=false;L.old=false;L.cap=null;L.jacket=null;L.tie=null;L.hood=false;L.beard=false;L.hair=pick(HAIRS);if(L.dress){L.dressLen=0}else{L.shorts=Math.random()<.6;L.shirt=pick([hexc(0xff7a59),hexc(0x3fa7ff),hexc(0xffd23f),hexc(0x4ad66d),hexc(0xc77dff)])}L.short=true;p.spd=rnd(1.6,2.1)}
 let _noKid=false;
 function pedGoNode(p,n){p.node=n;p.path.length=0;p.crossAxis=-1;
   const E=PCROSS[n];let e=null;
@@ -5315,7 +5325,7 @@ function worldPickups(){
 
 // ---------- création des voitures garées ----------
 function spawnParked(){
-  const R=mulb(777),types=[['suv',.45],['sport',.27],['cabrio',.13],['moto',.04],['motoS',.03],['super',.07],['neon',.02]];
+  const R=mulb(777),types=[['suv',.22],['sedan',.13],['compact',.14],['wagon',.11],['minivan',.1],['oldie',.08],['elec',.08],['pickup',.06],['cabrio',.04],['moto',.04]]; // garées : que des voitures normales (pas de voiture de triche)
   const pickT=()=>{let r=R(),a=0;for(const t of types){a+=t[1];if(r<a)return t[0]}return'suv'};
   for(let bz=0;bz<NB;bz++)for(let bx=0;bx<NB;bx++){const X0=bx*CELL+ROAD,Z0=bz*CELL+ROAD,X1=X0+BLOCK,Z1=Z0+BLOCK,zone=zoneOf(bx,bz);if(zone==='water')continue;
     for(let side=0;side<4;side++){
@@ -5326,7 +5336,8 @@ function spawnParked(){
         if(x<10||z<10||x>SIZE-10||z>SIZE-10)continue;
         const c=mkCar(pickT(),x,z,yaw+rnd(-.03,.03),'parked');c.sleep=true;c.hasDriver=false;c.street=true}}}}
 // ---------- circulation ----------
-function carTypeRoll(){const r=Math.random();return r<.2?'suv':r<.37?'sedan':r<.46?'taxi':r<.58?'sport':r<.64?'van':r<.71?'pickup':r<.77?'cabrio':r<.79?'bus':r<.83?'moto':r<.86?'motoS':r<.96?'super':'neon'}
+// circulation des PNJ : que des voitures normales (jamais néon, supercar, moto sport…)
+function carTypeRoll(){const r=Math.random();return r<.15?'suv':r<.28?'sedan':r<.37?'taxi':r<.48?'compact':r<.57?'wagon':r<.65?'minivan':r<.72?'oldie':r<.78?'elec':r<.83?'van':r<.88?'pickup':r<.92?'truck':r<.94?'bus':r<.96?'cabrio':'moto'}
 function trafficSpawn(){
   const cx=P.x,cz=P.z;
   for(let tries=0;tries<8;tries++){
@@ -10447,7 +10458,7 @@ function titleCam(dt){const a=game.t*.07,r=70;CAM.x=SPAWN.x+cos(a)*r;CAM.z=SPAWN
     catch(e){m.textContent='Impossible de joindre le serveur'}b.disabled=false}};
   document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go()})();
 // ---------- version du jeu + mise à jour obligatoire ----------
-const GAME_VER='1.1.75',GAME_DATE='11/12/2026';
+const GAME_VER='1.1.76',GAME_DATE='11/12/2026';
 (function(){const t=document.createElement('div');t.id='verTag';t.textContent='Ville Folle 3D · v'+GAME_VER+' · '+GAME_DATE;t.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(2px + env(safe-area-inset-bottom));z-index:9999;font:600 10.5px system-ui,sans-serif;color:#fff;opacity:.55;text-shadow:0 1px 2px #000;pointer-events:none;white-space:nowrap';(document.body?Promise.resolve():new Promise(r=>addEventListener('DOMContentLoaded',r))).then(()=>document.body.appendChild(t))})();
 const verNum=v=>String(v||'0').split('.').map(n=>parseInt(n,10)||0);
 function verNewer(a,b){const A=verNum(a),B=verNum(b);for(let i=0;i<Math.max(A.length,B.length);i++){if((A[i]||0)>(B[i]||0))return true;if((A[i]||0)<(B[i]||0))return false}return false}

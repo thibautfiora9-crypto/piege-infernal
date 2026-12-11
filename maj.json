@@ -117,6 +117,16 @@
   "updates": [
     {
       "t": "11/12/2026",
+      "title": "🚀 Version 1.1.76 : nouvelle fusée volante et nouveaux PNJ",
+      "items": [
+        "Fusée volante 🚀 : nouveau modèle 3D (supercar blanche et noire, bandes rouges, ailerons et réacteurs cyan), elle vole toujours",
+        "Les PNJ n'ont plus de voitures de triche : plus de néon, supercar ou moto sport dans la circulation et sur les parkings",
+        "6 nouvelles voitures pour les PNJ : citadine, break, monospace, vieille berline rouillée, camion de livraison et mini électrique",
+        "Nouveaux piétons en 3D : homme et femme en jean, homme et femme d'affaires, papi, mamie, joggeur et ouvrier de chantier"
+      ]
+    },
+    {
+      "t": "11/12/2026",
       "title": "🌉 Version 1.1.75 : ponts et immeubles stylés",
       "items": [
         "Ponts : vraies glissières (muret en béton, poteaux, double barrière en acier) avec une bande lumineuse cyan",
