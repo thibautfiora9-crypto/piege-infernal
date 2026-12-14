@@ -117,6 +117,16 @@
   "updates": [
     {
       "t": "14/12/2026",
+      "title": "🏃 Version 1.1.80 : déplacements plus réalistes",
+      "items": [
+        "Ton perso prend de l'élan quand il démarre et glisse un peu quand il s'arrête",
+        "En pleine course, il tourne plus large et penche dans les virages",
+        "Un demi-tour en courant le fait freiner d'abord",
+        "La caméra se replace toute seule derrière toi quand tu cours (sauf si tu la tournes toi-même)"
+      ]
+    },
+    {
+      "t": "14/12/2026",
       "title": "🇩🇪 Version 1.1.79 : objectifs de missions en allemand",
       "items": [
         "Ville Folle 3D : tous les objectifs des missions, de l'histoire et des coups légendaires ont été vérifiés en allemand",

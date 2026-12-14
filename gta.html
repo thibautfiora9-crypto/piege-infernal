@@ -5248,7 +5248,7 @@ function drawPeds(){drawDoors();
     const sc=p.look.sc||1;addChar(p.x,p.y,p.z,p.yaw,{stag:p.stag>0?p.stag/.45:0,lean:p.stag>0?-p.stag*.7:0,roll:p.stag>0?Math.sin(p.stag*20)*.08:0,guard:p.fight&&!p.pk,ptype:p.ptype|0,phone:p.calling?1:0,kneel:(p.crip&&p.state!=='dead'&&p.state!=='ko')?1:0,ph:p.ph,sp:p.sp,fall:p.fall,aim:p.aim,gun:p.gun?(p.gunK||1):0,flash:p.flash>0?p.flash*2:0,punch:p.pk>0?1-p.pk/.28:0},p.look);if(p.stag>0)p.stag=Math.max(0,p.stag-1/60);
     bShadow.flat(p.x,p.y+.05,p.z,.5,.5,0,[0,0,0,p.state==='dead'?.25:.4])}
   if(!P.car&&!P.hidden&&!CAM.fps)luxFx();
-  if(!P.car&&!P.hidden&&!CAM.fps){addChar(P.x,P.y-(P.sit?.42:0),P.z,P.yaw,{me:1,swim:P.swim,rec:(P.recT||0)*(P.recK||.6),rl:P.reloadT>0&&P.wpn>0,ptype:P.ptype|0,twist:P.punchT>0?Math.sin((1-P.punchT/P.punchD)*PI)*[.35,-.35,.15,-.5][P.ptype|0]:0,lean:P.punchT>0?Math.sin((1-P.punchT/P.punchD)*PI)*[.12,.12,-.1,-.12][P.ptype|0]:0,guard:P.wpn===0&&!P.car&&!P.sit&&P.sp<.95&&((game.t-(P.lastPunch||-9))<4||P.aim>.5),pose:P.sit?'sit':0,acc:P.wpn>0?P.acc[P.wpn]:null,ph:P.ph,sp:P.sp,fall:P.fallT,aim:P.aim>.5?1:0,ap:P.aim>.5?clamp(CAM.aimP||0,-.8,.9):0,gun:(P.wpn>0&&!P.punchT&&!P.swim)?P.wpn:0,punch:P.punchT>0?1-P.punchT/(P.punchD||.28):0,jump:!P.ground&&P.vy!==0&&!P.ragdoll,flash:P.hitFlash>0?P.hitFlash*.8:0},plLook());
+  if(!P.car&&!P.hidden&&!CAM.fps){addChar(P.x,P.y-(P.sit?.42:0),P.z,P.yaw,{me:1,swim:P.swim,rec:(P.recT||0)*(P.recK||.6),rl:P.reloadT>0&&P.wpn>0,ptype:P.ptype|0,twist:P.punchT>0?Math.sin((1-P.punchT/P.punchD)*PI)*[.35,-.35,.15,-.5][P.ptype|0]:0,lean:P.punchT>0?Math.sin((1-P.punchT/P.punchD)*PI)*[.12,.12,-.1,-.12][P.ptype|0]:0,guard:P.wpn===0&&!P.car&&!P.sit&&P.sp<.95&&((game.t-(P.lastPunch||-9))<4||P.aim>.5),pose:P.sit?'sit':0,acc:P.wpn>0?P.acc[P.wpn]:null,ph:P.ph,sp:P.sp,roll:(P.ground&&!P.swim&&!P.aim)?clamp(-(P.turnR||0)*P.sp*.035,-.16,.16):0,fall:P.fallT,aim:P.aim>.5?1:0,ap:P.aim>.5?clamp(CAM.aimP||0,-.8,.9):0,gun:(P.wpn>0&&!P.punchT&&!P.swim)?P.wpn:0,punch:P.punchT>0?1-P.punchT/(P.punchD||.28):0,jump:!P.ground&&P.vy!==0&&!P.ragdoll,flash:P.hitFlash>0?P.hitFlash*.8:0},plLook());
     bShadow.flat(P.x,P.y+.05,P.z,.55,.55,0,[0,0,0,.45])}
   else if(P.car&&P.car.s.bike&&P.car.mode==='player'&&!CAM.fps){const c=P.car,fx=sin(c.yaw),fz=cos(c.yaw);addChar(c.x-fx*.42,c.y-.1,c.z-fz*.42,c.yaw,{me:1,pose:'ride',lean:.38,roll:c.roll||0,ph:0,sp:0},plLook())}
   for(const a of actors){if(a.gone)continue;if(abs(a.x-CAM.x)>110||abs(a.z-CAM.z)>110||!visSphere(a.x,a.y+1,a.z,1.5))continue;
@@ -6046,10 +6046,15 @@ function playerUpdate(dt){
   P.wasAim=aiming;
   P.aim=lerp(P.aim,aiming?1:0,min(1,dt*12));
   let spd=0;if(mag>.05)spd=mag<.5?1.8:(IN.run?8.4:5.6);if(aiming&&P.wpn>0)spd=min(spd,3.4);if(P.swim)spd=mag>.05?(IN.run?3.6:2.5):0;
-  const tvx=mag>.05?wx/wl*spd:0,tvz=mag>.05?wz/wl*spd:0,k=min(1,dt*(P.ground?11:3));
+  const tvx=mag>.05?wx/wl*spd:0,tvz=mag>.05?wz/wl*spd:0,v0=hyp(P.vx,P.vz),pv=P.swim||!P.ground||aiming,turnBack=!pv&&mag>.05&&v0>4.5&&abs(angd(atan2(P.vx,P.vz),atan2(wx,wz)))>2.2;
+  const k=min(1,dt*(!P.ground?3:pv?11:turnBack?14:(spd>v0+.1?6.5:9.5)));
   P.vx+=(tvx-P.vx)*k;P.vz+=(tvz-P.vz)*k;
+  const y0=P.yaw;
   if(aiming&&P.wpn>0)P.yaw+=angd(P.yaw,CAM.yaw)*min(1,dt*14);
-  else if(mag>.05)P.yaw+=angd(P.yaw,atan2(wx,wz))*min(1,dt*13);
+  else if(mag>.05)P.yaw+=angd(P.yaw,atan2(wx,wz))*min(1,dt*(pv?13:clamp(15-v0*1.1,6.5,13)));
+  P.turnR=lerp(P.turnR||0,dt>0?clamp(angd(y0,P.yaw)/dt,-6,6):0,min(1,dt*8));
+  // la caméra se replace doucement derrière toi quand tu cours (sauf si tu la tournes toi-même)
+  if(CAM.free<=0&&!aiming&&!P.swim&&mag>.05&&v0>1.5&&!game.inside)CAM.yaw+=angd(CAM.yaw,P.yaw)*min(1,dt*clamp((v0-1.5)/5,0,1)*1.1);
   if(IN.jump){IN.jump=false;if(P.ground&&!P.car&&!(P.swim&&(P.dep||0)>.3)){P.vy=5.6;P.ground=false;sfx('jump')}else if(!P.car&&!P.ground&&P.para!==2&&P.y-groundH(P.x,P.z)>6&&P.vy<0){P.para=2;sfx('door');say('🪂 Parachute ouvert ! Dirige-toi avec les flèches',2.2)}}
   if(!P.car&&!P.ground&&!P.para&&P.vy<-9&&P.y-groundH(P.x,P.z)>16&&!game.paraHint){game.paraHint=1;say('🪂 Appuie sur SAUT pour ouvrir ton parachute !',2.5)}
   if(P.para===2&&!P.ground){P.vy=max(P.vy,-3.4);P.vx*=Math.exp(-.6*dt);P.vz*=Math.exp(-.6*dt)}
@@ -10756,7 +10761,7 @@ function titleCam(dt){const a=game.t*.07,r=70;CAM.x=SPAWN.x+cos(a)*r;CAM.z=SPAWN
     catch(e){m.textContent='Impossible de joindre le serveur'}b.disabled=false}};
   document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go()})();
 // ---------- version du jeu + mise à jour obligatoire ----------
-const GAME_VER='1.1.79',GAME_DATE='14/12/2026';
+const GAME_VER='1.1.80',GAME_DATE='14/12/2026';
 (function(){const t=document.createElement('div');t.id='verTag';t.textContent='Ville Folle 3D · v'+GAME_VER+' · '+GAME_DATE;t.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(2px + env(safe-area-inset-bottom));z-index:9999;font:600 10.5px system-ui,sans-serif;color:#fff;opacity:.55;text-shadow:0 1px 2px #000;pointer-events:none;white-space:nowrap';(document.body?Promise.resolve():new Promise(r=>addEventListener('DOMContentLoaded',r))).then(()=>document.body.appendChild(t))})();
 const verNum=v=>String(v||'0').split('.').map(n=>parseInt(n,10)||0);
 function verNewer(a,b){const A=verNum(a),B=verNum(b);for(let i=0;i<Math.max(A.length,B.length);i++){if((A[i]||0)>(B[i]||0))return true;if((A[i]||0)<(B[i]||0))return false}return false}
