@@ -117,6 +117,14 @@
   "updates": [
     {
       "t": "14/12/2026",
+      "title": "🇩🇪 Version 1.1.79 : objectifs de missions en allemand",
+      "items": [
+        "Ville Folle 3D : tous les objectifs des missions, de l'histoire et des coups légendaires ont été vérifiés en allemand",
+        "Les derniers bouts en français sont traduits : « sème la police », gardes, soldats, chef K.O., bonus du gang, équipement du coup du volcan"
+      ]
+    },
+    {
+      "t": "14/12/2026",
       "title": "🇩🇪 Version 1.1.78 : traduction allemande partout",
       "items": [
         "Ville Folle 3D : environ 800 textes qui restaient en français sont maintenant traduits en allemand (nouveautés, missions, histoire, métiers, zoo, Alcatraz, hôtel…)",
