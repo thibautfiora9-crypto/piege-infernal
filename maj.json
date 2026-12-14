@@ -117,6 +117,15 @@
   "updates": [
     {
       "t": "14/12/2026",
+      "title": "🛞 Version 1.1.82 : les roues tournent",
+      "items": [
+        "Les roues des voitures tournent maintenant quand elles roulent (plus vite quand tu vas vite, à l'envers en marche arrière)",
+        "Les roues avant braquent quand tu tournes le volant",
+        "Ça marche pour toutes les voitures, les camions et le bus (les tiennes, celles des passants et de la police)"
+      ]
+    },
+    {
+      "t": "14/12/2026",
       "title": "☀️ Version 1.1.81 : nouveau look ensoleillé",
       "items": [
         "Graphismes : en journée, lumière de soleil plus chaude, ciel bleu plus profond et brume dorée au loin",
