@@ -117,6 +117,16 @@
   "updates": [
     {
       "t": "14/12/2026",
+      "title": "☀️ Version 1.1.81 : nouveau look ensoleillé",
+      "items": [
+        "Graphismes : en journée, lumière de soleil plus chaude, ciel bleu plus profond et brume dorée au loin",
+        "Le mode graphique « Haut » a maintenant le rendu « cinéma » (couleurs plus riches et plus contrastées)",
+        "Carte : nouveau style moderne (océan bleu profond, routes claires, quartiers aux couleurs douces, noms des lieux plus élégants)",
+        "Ta flèche sur la carte a maintenant un halo pour la retrouver plus vite"
+      ]
+    },
+    {
+      "t": "14/12/2026",
       "title": "🏃 Version 1.1.80 : déplacements plus réalistes",
       "items": [
         "Ton perso prend de l'élan quand il démarre et glisse un peu quand il s'arrête",
