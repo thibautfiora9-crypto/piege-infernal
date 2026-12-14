@@ -116,6 +116,16 @@
   },
   "updates": [
     {
+      "t": "14/12/2026",
+      "title": "🇩🇪 Version 1.1.78 : traduction allemande partout",
+      "items": [
+        "Ville Folle 3D : environ 800 textes qui restaient en français sont maintenant traduits en allemand (nouveautés, missions, histoire, métiers, zoo, Alcatraz, hôtel…)",
+        "Piège Infernal : les skins, chapeaux, couleurs, boss et messages sont traduits",
+        "Les pages Boîte à idées et Mes potes ont maintenant le bouton 🇩🇪 Deutsch",
+        "Petits jeux (Blocs, Cubia, Opération Zéro, Beat, Galaxy, Nitro, Penalty, Snake.io, Stack, Zone…) : les derniers textes en français sont traduits"
+      ]
+    },
+    {
       "t": "11/12/2026",
       "title": "🦁 Version 1.1.77 : zoo, Afrique, Alcatraz, avions de ligne et plein de nouveautés",
       "items": [
