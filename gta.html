@@ -1060,6 +1060,8 @@ function beginFrame(cx,cy,cz,tx,ty,tz,fov,aspect,near){
 //  MONDE : constantes, collisions, textures, ville procédurale
 // =====================================================================
 const ROAD=22,BLOCK=56,CELL=78,NB=16,SIZE=NB*CELL+ROAD,HALF=ROAD/2,CURB=.14;
+const LANDP=[{x0:588,z0:-40,x1:720,z1:0,h:.3}]; // terre-plein de l'hôtel et du resto-route (avant ils flottaient sur l'eau)
+function landPad(x,z){for(const p of LANDP)if(x>p.x0&&x<p.x1&&z>p.z0&&z<p.z1)return p;return null}
 const LANE=[2.2,5.7],PARKOFF=9.2;
 const DX=[1,0,-1,0],DZ=[0,1,0,-1];
 // ---------- collisions ----------
@@ -1095,7 +1097,7 @@ function deckH(x,z){for(const D of DECKS){const u=D.ax==='x'?x:z,v=D.ax==='x'?z:
 const BUMPS=[];
 function bumpH(x,z){for(const b of BUMPS){if(x<b.x0||x>b.x1||z<b.z0||z>b.z1)continue;const d=b.ax?(x-(b.x0+b.x1)/2):(z-(b.z0+b.z1)/2),c=cos(clamp(d/1.6,-1,1)*PI/2);return .17*c*c}return 0}
 const IPLAT=[]; // sols en hauteur des intérieurs (étages, marches)
-function groundH(x,z,y){if(x>5900&&z>5900)return moonH(x,z);if(x>1320&&x<1420){const b=brgAt(x,z);if(b)return max(.02,b.h*clamp((b.x1-x)/12,0,1))}if(x>INTZ.x0&&x<INTZ.x1&&z>INTZ.z0&&z<INTZ.z1){if(y===undefined)return CURB;let g=CURB;for(let i=0;i<IPLAT.length;i++){const p=IPLAT[i];if(x>p.x0&&x<p.x1&&z>p.z0&&z<p.z1&&p.h<=y+.05&&p.h>g)g=p.h}return g}if(x<0&&x>-140&&pierAt(x,z))return .45;if(x<0||z<0||x>=SIZE||z>=SIZE){{const hh=hwH(x,z);if(hh>-1)return hh}const o=outerH(x,z);if(y!==undefined&&x<0){const d=deckH(x,z);if(d>0&&y>d-2.2)return max(o,d)}return o}
+function groundH(x,z,y){if(x>5900&&z>5900)return moonH(x,z);if(x>1320&&x<1420){const b=brgAt(x,z);if(b)return max(.02,b.h*clamp((b.x1-x)/12,0,1))}if(x>INTZ.x0&&x<INTZ.x1&&z>INTZ.z0&&z<INTZ.z1){if(y===undefined)return CURB;let g=CURB;for(let i=0;i<IPLAT.length;i++){const p=IPLAT[i];if(x>p.x0&&x<p.x1&&z>p.z0&&z<p.z1&&p.h<=y+.05&&p.h>g)g=p.h}return g}if(x<0&&x>-140&&pierAt(x,z))return .45;if(x<0||z<0||x>=SIZE||z>=SIZE){{const hh=hwH(x,z);if(hh>-1)return hh}{const lp=landPad(x,z);if(lp)return lp.h}const o=outerH(x,z);if(y!==undefined&&x<0){const d=deckH(x,z);if(d>0&&y>d-2.2)return max(o,d)}return o}
   const base=(inBlockCoord(x)&&inBlockCoord(z))?CURB:bumpH(x,z);
   if(y!==undefined){const d=deckH(x,z);if(d>0&&y>d-2.2)return max(base,d)}
   return base}
@@ -4340,7 +4342,7 @@ function deckRail(o,r){if(o===P&&!P.ground)return; // à pied, on peut sauter pa
 function collideStatic(c,dt){if(!c.s.air&&!c.s.boat&&!c.fly)deckRail(c,c.s.W*.5);
   const r=c.s.W*.52;circlesOf(c,_cc);
   for(let k=0;k<3;k++){let px=_cc[k*2],pz=_cc[k*2+1];const items=queryNear(px,pz,r+1);
-    for(let i=0;i<items.length;i++){const it=items[i];if(it.water&&!c.s.air&&!c.s.boat&&(c===P.car||hwH(px,pz)>-1))continue;if(c.s.air&&(c.s.heli?c.y>(it.h||0)-.8:c.y-groundH(px,pz)>(it.h||0)+1.5))continue;if(!c.s.air&&c.y>(it.h||0)+.4)continue;if(!circHit(it,px,pz,r))continue;
+    for(let i=0;i<items.length;i++){const it=items[i];if(it.water&&(c.s.air||c.s.boat||c.fly||c===P.car||hwH(px,pz)>-1))continue;if(c.s.air&&(c.s.heli?c.y>(it.h||0)-.8:c.y-groundH(px,pz)>(it.h||0)+1.5))continue;if(!c.s.air&&c.y>(it.h||0)+.4)continue;if(!circHit(it,px,pz,r))continue;
       if(it.frag){const sp=hyp(c.vx,c.vz);if(sp>2.5||c.type==='tank'){fragBreak(it.frag,c,sp);continue}}
       const nx=HIT.nx,nz=HIT.nz,pen=HIT.pen;c.x+=nx*pen;c.z+=nz*pen;px+=nx*pen;pz+=nz*pen;_cc[k*2]=px;_cc[k*2+1]=pz;
       const vn=c.vx*nx+c.vz*nz;
@@ -4461,7 +4463,7 @@ class DynMesh{
   constructor(cap){this.cap=cap;this.d=new Float32Array(cap*11);this.n=0;this.buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,this.buf);gl.bufferData(gl.ARRAY_BUFFER,this.d.byteLength,gl.DYNAMIC_DRAW)}
   upload(){if(!this.n)return;gl.bindBuffer(gl.ARRAY_BUFFER,this.buf);gl.bufferSubData(gl.ARRAY_BUFFER,0,this.d.subarray(0,this.n*11))}
 }
-const DM=new DynMesh(320000),charMat=mkMat({});
+const DM=new DynMesh(640000),charMat=mkMat({});
 function ellG(list,nl,nm){nl=nl||8;nm=nm||14;const m=new MB();
   for(const[cx,cy,cz,rx,ry,rz]of list){const P=(i,j)=>{const a=-PI/2+PI*i/nl,b=TAU*j/nm;return[cx+cos(a)*cos(b)*rx,cy+sin(a)*ry,cz+cos(a)*sin(b)*rz]},
     N=q=>{const nx=(q[0]-cx)/(rx*rx),ny=(q[1]-cy)/(ry*ry),nz=(q[2]-cz)/(rz*rz),l=hyp(nx,ny,nz)||1;return[nx/l,ny/l,nz/l]};
@@ -4742,7 +4744,7 @@ function addChar(x,y,z,yaw,st,L){
   if(k!==1){for(const i of[0,1,2,4,5,6,8,9,10])_B[i]*=k}
   const fl=st.flash||0,tr=(c)=>fl>0?[c[0]+fl,c[1]*(1-fl*.5),c[2]*(1-fl*.5)]:c;
   const sk=tr(L.skin),sh=tr(L.shirt),pa=tr(L.pants);
-  const MD=(hi||st.me)&&L.mdl&&(DMT||DM).n<(st.me?300000:200000)&&chm(L.mdl),MW=MD?tr([1,1,1]):null;
+  const MD=(hi||st.me)&&L.mdl&&(DMT||DM).n<(st.me?620000:520000)&&chm(L.mdl),MW=MD?tr([1,1,1]):null;
   if(MD)dmAdd(MD.p[0],_B,MW[0],MW[1],MW[2]);else{dmAdd(G.torso,_B,sh[0],sh[1],sh[2]);dmAdd(G.pelvis,_B,pa[0],pa[1],pa[2]);if(hi&&G.neck){dmAdd(G.neck,_B,sk[0]*.97,sk[1]*.95,sk[2]*.93);if(!L.dress){dmAdd(G.collar,_B,sh[0]*.82,sh[1]*.82,sh[2]*.82);dmAdd(G.belt,_B,.12,.1,.09)}}
   if(L.dress)dmAdd((L.dressLen||L.gown)?G.dress:G.skirt,_B,L.dress[0],L.dress[1],L.dress[2]);
   dmAdd(G.head,_B,sk[0],sk[1],sk[2]);if(hi){dmAdd(G.nose,_B,sk[0]*.95,sk[1]*.9,sk[2]*.88);dmAdd(G.eyeW,_B,.93,.92,.9);dmAdd(G.eyes,_B,.1,.07,.05);dmAdd(G.mouth,_B,sk[0]*.78,sk[1]*.5,sk[2]*.5);dmAdd(G.ears,_B,sk[0]*.96,sk[1]*.92,sk[2]*.9);dmAdd(G.brows,_B,L.hair[0]*.8,L.hair[1]*.8,L.hair[2]*.8);if(L.beard)dmAdd(G.beard,_B,L.hair[0],L.hair[1],L.hair[2])}
@@ -5590,7 +5592,7 @@ function playerWaterOld(){if(P.car||P.dead||game.state!=='play'||MP.ride)return;
   let best=null;out:for(let r=2;r<=60;r+=2)for(let k=0;k<24;k++){const a=k/24*TAU,x=P.x+cos(a)*r,z=P.z+sin(a)*r;if(isWaterAt(x,z)||queryNear(x,z,.6).some(it=>!it.water&&circHit(it,x,z,.5)))continue;best={x,z};break out}
   if(!best){respawnAt(HOSP,0,true);return}tpTo(best.x,best.z,P.yaw);P.hp=Math.max(5,P.hp-15);sfx('hit');say('🏊 Tu as nagé jusqu’au bord (−15 PV)',2.5)}
 function seaAt(x,z){return x<-40&&x<coastX(z)&&x>-1850&&z>-1850&&z<SIZE+1850&&!(x>INTZ.x0&&x<INTZ.x1&&z>INTZ.z0&&z<INTZ.z1)&&!islandLand(x,z)}
-function isWaterAt(x,z){if(hwH(x,z)>-1)return false;if(x>1320&&x<1420&&brgAt(x,z))return false;if(seaAt(x,z))return !pierAt(x,z);for(const r of WATER_RECTS)if(x>r.x0+.6&&x<r.x1-.6&&z>r.z0+.6&&z<r.z1-.6){if(ICE&&ICE.on&&r.x1-r.x0<61&&r.z1-r.z0<61)continue;return true}return false}
+function isWaterAt(x,z){if(hwH(x,z)>-1||landPad(x,z))return false;if(x>1320&&x<1420&&brgAt(x,z))return false;if(seaAt(x,z))return !pierAt(x,z);for(const r of WATER_RECTS)if(x>r.x0+.6&&x<r.x1-.6&&z>r.z0+.6&&z<r.z1-.6){if(ICE&&ICE.on&&r.x1-r.x0<61&&r.z1-r.z0<61)continue;return true}return false}
 var ICE={on:0,clr:new Map(),t:0,pay:0,hint:0,n:0};
 function frozenAt(x,z){if(!ICE||!ICE.on)return false;for(const r of WATER_RECTS)if(r.x1-r.x0<61&&r.z1-r.z0<61&&x>r.x0&&x<r.x1&&z>r.z0&&z<r.z1)return true;return false}
 function iceAt(x,z){if(!ICE.on||x<0||z<0||x>SIZE||z>SIZE)return 0;const mx=x%CELL,mz=z%CELL;if(mx>ROAD&&mz>ROAD)return 0;return ICE.clr.has(((x/4)|0)+','+((z/4)|0))?0:1}
@@ -5598,7 +5600,7 @@ function waterY(x,z){return seaAt(x,z)?-.12:.07}
 function boatBlocked(c){circlesOf(c,_pc);for(let k=0;k<3;k++){const x=_pc[k*2],z=_pc[k*2+1];if(!isWaterAt(x,z))return true;
     for(const it of queryNear(x,z,c.s.W*.5))if(!it.water&&it.h>.5&&circHit(it,x,z,c.s.W*.45))return true}return false}
 function stepBoat(c,inp,dt){const ox=c.x,oz=c.z,oy=c.yaw;stepCar(c,inp,dt);
-  if(boatBlocked(c)){const sp=hyp(c.vx,c.vz);c.x=ox;c.z=oz;c.yaw=oy;c.vx*=-.25;c.vz*=-.25;c.vf=(c.vf||0)*-.25;c.yawRate=0;if(sp>9&&c===P.car){shake=max(shake,.5);hurtCar(c,sp*4)}}
+  if(boatBlocked(c)){const sp=hyp(c.vx,c.vz);if(c===P.car&&(c.x<-1830||c.z<-1830||c.z>SIZE+1830)&&game.t>(game.edgeT||0)){game.edgeT=game.t+6;say('🛟 Les bouées marquent le bout de la carte : fais demi-tour !',2.6)}c.x=ox;c.z=oz;c.yaw=oy;c.vx*=-.25;c.vz*=-.25;c.vf=(c.vf||0)*-.25;c.yawRate=0;if(sp>9&&c===P.car){shake=max(shake,.5);hurtCar(c,sp*4)}}
   const t=gtime.t+c.id*1.7,sp=abs(c.vf||0);c.y=waterY(c.x,c.z)-.22+sin(t*1.6)*.05;
   if(c.s.sub){const wy=waterY(c.x,c.z),fl=groundH(c.x,c.z),mx=clamp(wy-fl-1.6,0,32);const pl=c.mode==='player';c.dep=clamp((c.dep||0)+(pl?((inp.down?1:0)-(inp.up?1:0))*dt*3.2:-dt*2),0,mx);
     if(c.dep>.05)c.y=wy-.22-c.dep;if(c.dep>.6){if(Math.random()<.35)PT.add(c.x+rnd(-1,1),c.y+.8,c.z+rnd(-1,1),0,rnd(.6,1.4),0,.8,.92,1,.7,.12,.05,rnd(.8,1.6),-.3,.3);if(pl&&!c.dHint){c.dHint=1;say('🌊 Tu plonges ! Les bateaux de police ne te voient plus sous l’eau',2.6)}}}
@@ -9181,9 +9183,9 @@ let PADM=null;function nasaPadMesh(){if(PADM)return PADM;const m=new MB();m.addM
 
 // ---------- Noël : marché, traîneau, neige (défauts 41, 42) ----------
 function xmasOut(){if(new Date().getMonth()!==11)return;const W=[.55,.35,.2],items=[['☕ Chocolat chaud (5 $)',5,15],['🥨 Bretzel géant (6 $)',6,20],['🍪 Pain d’épices (4 $)',4,12]];
-  [420,432,444].forEach((x,i)=>{const z=-33,f=S.flat.mb(x,z);f.box(x-4,0,z-2.5,x+4,3,z+2.5,W,{ao:.85});f.box(x-4.4,3,z-3,x+4.4,3.4,z+3,[.95,.95,.97],{ao:.9});for(let k=0;k<8;k++)f.box(x-4+k,2.6,z+2.5,x-3+k,3,z+3.2,k%2?[.85,.1,.12]:[.97,.97,.97],{ao:1});f.box(x-3,.9,z+2.5,x+3,1.1,z+3,[.4,.25,.12],{ao:1});addAABB(x-4,z-2.5,x+4,z+2.5,3.4);
+  [424,436,448].forEach((x,i)=>{const z=-14,f=S.flat.mb(x,z);f.box(x-4,0,z-2.5,x+4,3,z+2.5,W,{ao:.85});f.box(x-4.4,3,z-3,x+4.4,3.4,z+3,[.95,.95,.97],{ao:.9});for(let k=0;k<8;k++)f.box(x-4+k,2.6,z+2.5,x-3+k,3,z+3.2,k%2?[.85,.1,.12]:[.97,.97,.97],{ao:1});f.box(x-3,.9,z+2.5,x+3,1.1,z+3,[.4,.25,.12],{ao:1});addAABB(x-4,z-2.5,x+4,z+2.5,3.4);
     try{bannerPlane(items[i][0].split(' (')[0],'#5a0b0b','#fff',x,3.9,z+3.1,6,.9,0,1,'#ffd84a')}catch(e){}POIS.push({id:'xm'+i,x,z:z+4.4,r:2.2,y:1.4,l:-1,prompt:'🎄 Marché de Noël · '+items[i][0],act:()=>xEat(items[i][1],items[i][2],items[i][0].split(' (')[0])})});
-  try{bannerPlane('🎄 MARCHÉ DE NOËL','#0b3a1a','#ffffff',432,5.4,-27.4,12,1.6,0,1,'#ffd84a')}catch(e){}}
+  try{bannerPlane('🎄 MARCHÉ DE NOËL','#0b3a1a','#ffffff',436,5.4,-8.4,12,1.6,0,1,'#ffd84a')}catch(e){}}
 let SLM=null;function sleighMesh(){if(SLM)return SLM;const m=new MB();m.box(-1,0,-1.6,1,.9,1.6,[.8,.08,.1],{ao:.9});m.box(-1,.9,-1.6,1,1.6,-1,[.8,.08,.1],{ao:.9});m.box(-1.1,-.3,-1.8,-.9,-.1,2,[.85,.7,.2],{ao:1});m.box(.9,-.3,-1.8,1.1,-.1,2,[.85,.7,.2],{ao:1});m.box(-.6,.9,-.6,.6,1.3,.8,[.3,.15,.05],{ao:1});
   for(let k=0;k<4;k++){const z=3.5+(k>>1)*2.4,x=(k%2?.7:-.7);m.box(x-.25,.3,z-.7,x+.25,.9,z+.7,[.45,.28,.14],{ao:1});m.box(x-.15,.9,z+.4,x+.15,1.4,z+.8,[.45,.28,.14],{ao:1})}return SLM=new GMesh(m)}
 
@@ -9409,10 +9411,14 @@ function permisStart(){if(hasPermis()){say('🪪 Tu as déjà ton permis !',2);r
 
 // ===================== défauts 89-99 de samsam : constructions =====================
 function d85Out(){const f0=S.flat;
+  // bouées rouges et blanches au bout de la mer : la limite de la carte se voit (avant c'était un mur invisible)
+  {const E=1838,bu=(x,z)=>{const f=f0.mb(x,z);f.addMesh(cylMB(.7,.9,1.3,10),sMat(x,-.2,z,1,1,1),[.9,.12,.1]);f.addMesh(cylMB(.72,.72,.35,10),sMat(x,.55,z,1,1,1),[.97,.97,.95]);f.addMesh(coneMB(.6,1.1,10),sMat(x,1.1,z,1,1,1),[.9,.12,.1])};
+    for(let z=-E;z<=SIZE+E;z+=30)bu(-E,z);for(let x=-E+30;x<-60;x+=30){if(coastX(-E)>x)bu(x,-E);if(coastX(SIZE+E)>x)bu(x,SIZE+E)}}
+  for(const p of LANDP){const f=f0.mb((p.x0+p.x1)/2,(p.z0+p.z1)/2);f.box(p.x0,-1.2,p.z0,p.x1,p.h,p.z1,[.6,.59,.55],{ao:.9});f.box(p.x0-.25,p.h,p.z0-.25,p.x1+.25,p.h+.12,p.z0+.25,[.75,.74,.7],{ao:1})}
   // ----- hôtel + resto-route au bord de l'autoroute (défaut 97) -----
   try{const n0=BLDS.length;building(596,-34,640,-8,26,{kind:'apart',noModel:true,shop:false});for(let i=n0;i<BLDS.length;i++){BLDS[i].type='hotel';const q=POIS.find(p=>p.id==='door'&&p.bld===BLDS[i]);if(q)q.prompt='Entrer au Grand Hôtel'}
     bannerPlane('🏨 GRAND HÔTEL FOLLE','#3a1a0a','#ffd84a',618,20,-7.7,16,2.4,0,1,'#ffd84a')}catch(e){console.warn('hotel',e)}
-  {const x=690,z=-20,f=f0.mb(x,z);S.ground.mb(x,z).top(x-26,z-15,x+26,z+15,.03,[.3,.3,.32]);for(let k=0;k<8;k++)x12Mk(x-22+k*4,z+6,x-21.8+k*4,z+13,.05);
+  {const x=690,z=-20,f=f0.mb(x,z);S.ground.mb(x,z).top(x-26,z-15,x+26,z+15,.32,[.3,.3,.32]);for(let k=0;k<8;k++)x12Mk(x-22+k*4,z+6,x-21.8+k*4,z+13,.34);
     f.box(x-10,0,z-14,x+10,4.2,z-4,[.95,.9,.8],{ao:.85});f.box(x-10.5,4.2,z-14.5,x+10.5,4.6,z-3.5,[.85,.2,.15],{ao:.9});f.box(x-8,1,z-4.02,x+8,3,z-3.96,[.2,.35,.5],{ao:1});addAABB(x-10,z-14,x+10,z-4,4.6);
     f.addMesh(cylMB(.25,.25,9,8),sMat(x+14,0,z-10,1,1,1),[.6,.6,.62]);addCirc(x+14,z-10,.3,9);
     try{bannerPlane('🍔 RESTO-ROUTE · AIRE DE LA FOLIE','#c1121f','#fff',x,5.6,z-3.9,12,1.4,0,1,'#ffd84a');bannerPlane('🍔 RESTO','#c1121f','#fff',x+14,9.6,z-10,4,1.6,0,1,'#ffd84a')}catch(e){}
@@ -10782,7 +10788,7 @@ function titleCam(dt){const a=game.t*.07,r=70;CAM.x=SPAWN.x+cos(a)*r;CAM.z=SPAWN
     catch(e){m.textContent='Impossible de joindre le serveur'}b.disabled=false}};
   document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go()})();
 // ---------- version du jeu + mise à jour obligatoire ----------
-const GAME_VER='1.1.82',GAME_DATE='14/12/2026';
+const GAME_VER='1.1.83',GAME_DATE='16/12/2026';
 (function(){const t=document.createElement('div');t.id='verTag';t.textContent='Ville Folle 3D · v'+GAME_VER+' · '+GAME_DATE;t.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(2px + env(safe-area-inset-bottom));z-index:9999;font:600 10.5px system-ui,sans-serif;color:#fff;opacity:.55;text-shadow:0 1px 2px #000;pointer-events:none;white-space:nowrap';(document.body?Promise.resolve():new Promise(r=>addEventListener('DOMContentLoaded',r))).then(()=>document.body.appendChild(t))})();
 const verNum=v=>String(v||'0').split('.').map(n=>parseInt(n,10)||0);
 function verNewer(a,b){const A=verNum(a),B=verNum(b);for(let i=0;i<Math.max(A.length,B.length);i++){if((A[i]||0)>(B[i]||0))return true;if((A[i]||0)<(B[i]||0))return false}return false}

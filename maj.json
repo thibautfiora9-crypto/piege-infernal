@@ -116,6 +116,17 @@
   },
   "updates": [
     {
+      "t": "16/12/2026",
+      "title": "🔧 Version 1.1.83 : corrections de la carte et des skins",
+      "items": [
+        "Le marché de Noël ne bouche plus l'entrée d'autoroute nord : il est reculé vers la ville",
+        "Plus de mur invisible au-dessus de l'eau : les hélicos, avions et bateaux passent au-dessus de la mer et des lacs sans être bloqués",
+        "Au bout de la mer, des bouées rouges et blanches montrent la limite de la carte (avant c'était un mur invisible)",
+        "Le Grand Hôtel et le resto-route ne flottent plus sur l'eau : ils sont posés sur un vrai terre-plein",
+        "Skins : quand il y a beaucoup de monde, les persos ne redeviennent plus des vieux persos moches (ton skin reste toujours le bon)"
+      ]
+    },
+    {
       "t": "14/12/2026",
       "title": "🛞 Version 1.1.82 : les roues tournent",
       "items": [
