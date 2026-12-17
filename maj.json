@@ -116,6 +116,17 @@
   },
   "updates": [
     {
+      "t": "17/12/2026",
+      "title": "❄️ Version 1.1.84 : glace, auto-école et bunker",
+      "items": [
+        "Glace : les voitures ne coulent plus d'un coup quand elles touchent l'eau près de la glace (bug venu des roues qui tournent)",
+        "Lacs gelés : on roule bien SUR la glace, les voitures ne s'enfoncent plus dedans",
+        "Auto-école : un grand panneau jaune sur le trottoir près du départ (avant elle était invisible, au milieu de la route)",
+        "Bunker : un panneau « Vieux bunker » sur l'île du Volcan",
+        "Carte : nouveaux boutons « 🪪 Auto-école » et « ☠️ Bunker » pour les trouver direct"
+      ]
+    },
+    {
       "t": "16/12/2026",
       "title": "🔧 Version 1.1.83 : corrections de la carte et des skins",
       "items": [

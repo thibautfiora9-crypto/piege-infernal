@@ -1097,7 +1097,7 @@ function deckH(x,z){for(const D of DECKS){const u=D.ax==='x'?x:z,v=D.ax==='x'?z:
 const BUMPS=[];
 function bumpH(x,z){for(const b of BUMPS){if(x<b.x0||x>b.x1||z<b.z0||z>b.z1)continue;const d=b.ax?(x-(b.x0+b.x1)/2):(z-(b.z0+b.z1)/2),c=cos(clamp(d/1.6,-1,1)*PI/2);return .17*c*c}return 0}
 const IPLAT=[]; // sols en hauteur des intérieurs (étages, marches)
-function groundH(x,z,y){if(x>5900&&z>5900)return moonH(x,z);if(x>1320&&x<1420){const b=brgAt(x,z);if(b)return max(.02,b.h*clamp((b.x1-x)/12,0,1))}if(x>INTZ.x0&&x<INTZ.x1&&z>INTZ.z0&&z<INTZ.z1){if(y===undefined)return CURB;let g=CURB;for(let i=0;i<IPLAT.length;i++){const p=IPLAT[i];if(x>p.x0&&x<p.x1&&z>p.z0&&z<p.z1&&p.h<=y+.05&&p.h>g)g=p.h}return g}if(x<0&&x>-140&&pierAt(x,z))return .45;if(x<0||z<0||x>=SIZE||z>=SIZE){{const hh=hwH(x,z);if(hh>-1)return hh}{const lp=landPad(x,z);if(lp)return lp.h}const o=outerH(x,z);if(y!==undefined&&x<0){const d=deckH(x,z);if(d>0&&y>d-2.2)return max(o,d)}return o}
+function groundH(x,z,y){if(x>5900&&z>5900)return moonH(x,z);if(typeof ICE!=='undefined'&&ICE.on&&x>0&&z>0&&x<SIZE&&z<SIZE&&frozenAt(x,z))return .26; // lac gelé : on roule SUR la glaceif(x>1320&&x<1420){const b=brgAt(x,z);if(b)return max(.02,b.h*clamp((b.x1-x)/12,0,1))}if(x>INTZ.x0&&x<INTZ.x1&&z>INTZ.z0&&z<INTZ.z1){if(y===undefined)return CURB;let g=CURB;for(let i=0;i<IPLAT.length;i++){const p=IPLAT[i];if(x>p.x0&&x<p.x1&&z>p.z0&&z<p.z1&&p.h<=y+.05&&p.h>g)g=p.h}return g}if(x<0&&x>-140&&pierAt(x,z))return .45;if(x<0||z<0||x>=SIZE||z>=SIZE){{const hh=hwH(x,z);if(hh>-1)return hh}{const lp=landPad(x,z);if(lp)return lp.h}const o=outerH(x,z);if(y!==undefined&&x<0){const d=deckH(x,z);if(d>0&&y>d-2.2)return max(o,d)}return o}
   const base=(inBlockCoord(x)&&inBlockCoord(z))?CURB:bumpH(x,z);
   if(y!==undefined){const d=deckH(x,z);if(d>0&&y>d-2.2)return max(base,d)}
   return base}
@@ -3858,7 +3858,7 @@ function vfbWheels(buf,w){try{const dv=new DataView(buf);if(buf.byteLength<20||d
 const _W=new Float32Array(16),_WM=new Float32Array(16);
 // dessine une voiture texturée ; si elle a des roues séparées, elles tournent (et celles de devant braquent)
 function drawTexCar(g,mat,M,c){drawMesh(g.tex,mat,M);if(!g.wh)return;let sp=0,st=0;
-  if(c){const now=game.t,dt=clamp(now-(c.wt===undefined?now:c.wt),0,.1);c.wt=now;const fw=c.vx*sin(c.yaw)+c.vz*cos(c.yaw);c.wa=((c.wa||0)+fw*dt/g.wh[0].r)%TAU;sp=c.wa;st=-(c.steerV||0)*.5}
+  if(c){const now=game.t,dt=clamp(now-(c.wht===undefined?now:c.wht),0,.1);c.wht=now;const fw=c.vx*sin(c.yaw)+c.vz*cos(c.yaw);c.wa=((c.wa||0)+fw*dt/g.wh[0].r)%TAU;sp=c.wa;st=-(c.steerV||0)*.5}
   for(const w of g.wh){mtrs(_W,w.x,w.y,w.z,w.front?st:0,sp*g.wh[0].r/w.r,0);mmul(_WM,M,_W);drawMesh(w.m,mat,_WM)}}
 function loadTexCar(type,f){fetch('modeles/'+f+'.bin').then(r=>r.ok?r.arrayBuffer():null).then(b=>{const sp=b&&WHL[type]?vfbWheels(b,WHL[type]):null,m=sp?sp.body:b&&vfbMesh(b,1);if(!m)return;const roof=vfbRoof(b),im=new Image();im.onload=()=>{try{MODELS[type]={roof,tex:m,wh:sp?sp.wheels:null,mat:mkMat({tex:mkTex(im),cull:false,spec:.7,shin:70,refl:.2,nosnow:1}),two:true};stTex=null}catch(e){}};im.src='modeles/'+f+'.jpg'}).catch(()=>{})}
 // tous les véhicules refaits avec Meshy (texture 512 px)
@@ -5594,7 +5594,9 @@ function playerWaterOld(){if(P.car||P.dead||game.state!=='play'||MP.ride)return;
 function seaAt(x,z){return x<-40&&x<coastX(z)&&x>-1850&&z>-1850&&z<SIZE+1850&&!(x>INTZ.x0&&x<INTZ.x1&&z>INTZ.z0&&z<INTZ.z1)&&!islandLand(x,z)}
 function isWaterAt(x,z){if(hwH(x,z)>-1||landPad(x,z))return false;if(x>1320&&x<1420&&brgAt(x,z))return false;if(seaAt(x,z))return !pierAt(x,z);for(const r of WATER_RECTS)if(x>r.x0+.6&&x<r.x1-.6&&z>r.z0+.6&&z<r.z1-.6){if(ICE&&ICE.on&&r.x1-r.x0<61&&r.z1-r.z0<61)continue;return true}return false}
 var ICE={on:0,clr:new Map(),t:0,pay:0,hint:0,n:0};
-function frozenAt(x,z){if(!ICE||!ICE.on)return false;for(const r of WATER_RECTS)if(r.x1-r.x0<61&&r.z1-r.z0<61&&x>r.x0&&x<r.x1&&z>r.z0&&z<r.z1)return true;return false}
+let FRZG=null; // grille des petits plans d'eau (ceux qui gèlent en décembre) pour trouver vite la glace
+function frozenAt(x,z){if(!ICE||!ICE.on)return false;if(!FRZG){FRZG=new Map();for(const r of WATER_RECTS)if(r.x1-r.x0<61&&r.z1-r.z0<61)for(let i=Math.floor(r.x0/40);i<=Math.floor(r.x1/40);i++)for(let j=Math.floor(r.z0/40);j<=Math.floor(r.z1/40);j++){const k=i*4096+j;let a=FRZG.get(k);if(!a)FRZG.set(k,a=[]);a.push(r)}}
+  const a=FRZG.get(Math.floor(x/40)*4096+Math.floor(z/40));if(a)for(const r of a)if(x>r.x0&&x<r.x1&&z>r.z0&&z<r.z1)return true;return false}
 function iceAt(x,z){if(!ICE.on||x<0||z<0||x>SIZE||z>SIZE)return 0;const mx=x%CELL,mz=z%CELL;if(mx>ROAD&&mz>ROAD)return 0;return ICE.clr.has(((x/4)|0)+','+((z/4)|0))?0:1}
 function waterY(x,z){return seaAt(x,z)?-.12:.07}
 function boatBlocked(c){circlesOf(c,_pc);for(let k=0;k<3;k++){const x=_pc[k*2],z=_pc[k*2+1];if(!isWaterAt(x,z))return true;
@@ -9394,6 +9396,7 @@ function jxRun(k,J,d,m,dt,px,pz){const done=(v,msg)=>{game.money+=v;sfx('cash');
   if(d>7||P.car){mHud(J.nm+' · '+m+' m'+(d<=7?' (descends du véhicule)':''));return}
   J.t+=dt;mHud(J.txt+' · '+Math.min(100,Math.round(J.t/J.T*100))+' %');if(J.t>=J.T)done(J.pay,k==='hotesse'?'🧳 Vol terminé, passagers contents !':k==='conducteur'?'🚆 Train arrivé à l’heure !':'📰 Ton article fait la une !')}
 
+const AUTOEC={x:0,z:0};
 // ---------- défaut 92 de samsam : permis de conduire obligatoire (auto-école ou faux permis au marché noir) ----------
 const PERM={t:0,test:null,warnT:0};
 function hasPermis(){return !!X2().permis}
@@ -9451,9 +9454,11 @@ function d85Out(){const f0=S.flat;
   {const L=ISL.find(q=>q.id==='pha'),g=islandH(L.x,L.z);f0.mb(L.x,L.z).box(L.x-.9,g,L.z-2.75,L.x+.9,g+2.3,L.z-2.55,[.35,.22,.12],{ao:1});D85.ph={x:L.x,y:g+21.8,z:L.z};
     POIS.push({id:'ph_door',x:L.x,z:L.z-3.6,r:2.4,y:1.4,l:-1,prompt:'🚪 Entrer dans le phare',act:()=>freeEnter('phare',{x:L.x,z:L.z-4,yaw:PI},'💡 Tu es dans le phare : la salle des machines est au fond')})}
   // ----- bunker du volcan : l'entrée de l'énorme bunker (défaut 105) -----
-  {const V=ISL.find(q=>q.id==='vol'),bx=V.x+175,bz=V.z+40;BUNK.door={x:bx-8,z:bz,yaw:-PI/2};POIS.push({id:'bk_door',x:bx-7,z:bz,r:2.4,y:1.4,l:-1,prompt:'☠️ Descendre dans le vieux bunker (armée de morts-vivants)',act:()=>bunkEnter()})}
+  {const V=ISL.find(q=>q.id==='vol'),bx=V.x+175,bz=V.z+40;BUNK.door={x:bx-8,z:bz,yaw:-PI/2};try{bannerPlane('☠️ VIEUX BUNKER\nMORTS-VIVANTS · TRÉSOR','#2a2a1a','#d4ff4a',bx-6.2,islandH(bx,bz)+4.6,bz,6.4,2,-1,0,'#d4ff4a')}catch(e){}POIS.push({id:'bk_door',x:bx-7,z:bz,r:2.4,y:1.4,l:-1,prompt:'☠️ Descendre dans le vieux bunker (armée de morts-vivants)',act:()=>bunkEnter()})}
   // ----- auto-école (défaut 92) -----
-  POIS.push({id:'autoecole',r:3,y:2.2,l:-1,get x(){return SPAWN.x-4},get z(){return SPAWN.z+11},prompt:()=>hasPermis()?'🪪 Auto-école : tu as ton permis ✔':'🪪 Auto-école : passer le permis de conduire (500 $)',act:()=>permisStart()});
+  {const x=6*CELL+ROAD+2.5,z=6*CELL+ROAD+31,f=f0.mb(x,z);for(const dz of[-2.6,2.6]){f.addMesh(cylMB(.09,.09,3.6,6),sMat(x+.6,0,z+dz,1,1,1),[.75,.75,.78]);addCirc(x+.6,z+dz,.12,3.6)}
+    try{bannerPlane('🪪 AUTO-ÉCOLE\nPERMIS DE CONDUIRE','#ffb703','#1a1a1a',x+.55,3,z,5.6,1.8,-1,0,'#1a1a1a')}catch(e){}AUTOEC.x=x-.6;AUTOEC.z=z}
+  POIS.push({id:'autoecole',r:3,y:2.2,l:-1,get x(){return AUTOEC.x},get z(){return AUTOEC.z},prompt:()=>hasPermis()?'🪪 Auto-école : tu as ton permis ✔':'🪪 Auto-école : passer le permis de conduire (500 $)',act:()=>permisStart()});
   // ----- parcours de terre : virages, tremplins et looping (défaut 91) -----
   {const N=360,W=5;for(let i=0;i<N;i++){const a0=i/N*TAU,a1=(i+1)/N*TAU,p=dirtPt(a0),q=dirtPt(a1),m=S.dirt.mb(p.x,p.z),A=[],B=[];
       for(const[o,a,arr]of[[-W,a0,A],[W,a0,A],[-W,a1,B],[W,a1,B]]){const pp=dirtPt(a),n=hyp(cos(a)/DIRT.rx,sin(a)/DIRT.rz),nx=cos(a)/DIRT.rx/n,nz=sin(a)/DIRT.rz/n,x=pp.x+nx*o,z=pp.z+nz*o;arr.push([x,groundH(x,z)+.06,z])}
@@ -10440,10 +10445,10 @@ function mapView(W,H){const z=MAPV.z,hw=MAPW/(2*z),hh=EXTH/(2*z);MAPV.cx=clamp(M
 function mapZoomAt(f,px,py){const cv=$('bigmap'),W=cv.width,H=cv.height;if(px===undefined){px=W/2;py=H/2}const v=mapView(W,H),wx=(px-v.ox)/v.k,wz=(py-v.oy)/v.k;
   MAPV.z=clamp(MAPV.z*f,1,7);const k=W/MAPW*MAPV.z;MAPV.cx=(W/2-(px-wx*k))/k;MAPV.cz=(H/2-(py-wz*k))/k;drawBigMap()}
 // ---------- recherche sur la grande carte ----------
-let MAPQ='';const MAPCAT={loisir:['stade','foot','circuit','course','ski','patinoire','arene','hockey','golf','folleville','loisir','sport'],trans:['bus','train','gare','arret','telecabine','transport'],mission:['mission','missions','contrat','job'],gas:['essence','station','carburant','pompe','plein'],style:['coiffeur','vetement','habit','look','style','fringue','coupe'],rob:['magasin','braquer','braquage','superette','epicerie','commerce','boutique'],
+let MAPQ='';const MAPCAT={ecole:['auto','ecole','permis','conduire'],bunker:['bunker','zombie','morts','tresor'],loisir:['stade','foot','circuit','course','ski','patinoire','arene','hockey','golf','folleville','loisir','sport'],trans:['bus','train','gare','arret','telecabine','transport'],mission:['mission','missions','contrat','job'],gas:['essence','station','carburant','pompe','plein'],style:['coiffeur','vetement','habit','look','style','fringue','coupe'],rob:['magasin','braquer','braquage','superette','epicerie','commerce','boutique'],
   resto:['resto','restaurant','manger','bouffe','food','faim'],apt:['appart','appartement','maison','loft','penthouse','studio','logement','immobilier'],bank:['banque','bank','coffre'],turf:['territoire','gang','turf'],hide:['cachette','cacher','buisson','planque'],
   hosp:['hopital','soin','medecin','sante'],pol:['police','commissariat','flic'],casino:['casino','roulette','machine a sous'],isl:['ile','iles','island','plage','archipel'],gun:['armurerie','arme','flingue','munition','gun'],garage:['garage','voiture','concession','tuning','peinture','auto','moto'],club:['cabaret','club','boite','danse']};
-const MAPCHIPS=[['bank','🏦 Banques'],['rob','💰 Magasins'],['gun','🔫 Armurerie'],['garage','🚗 Garages'],['gas','⛽ Essence'],['apt','🏠 Apparts'],['resto','🍔 Restos'],['style','💇 Look'],['mission','🎯 Missions'],['isl','🏝️ Îles'],['turf','☠ Territoires'],['hide','🌿 Cachettes'],['hosp','🏥 Hôpital'],['pol','🚓 Police'],['casino','🎰 Casino'],['loisir','🎡 Loisirs'],['trans','🚆 Transports']];
+const MAPCHIPS=[['ecole','🪪 Auto-école'],['bunker','☠️ Bunker'],['bank','🏦 Banques'],['rob','💰 Magasins'],['gun','🔫 Armurerie'],['garage','🚗 Garages'],['gas','⛽ Essence'],['apt','🏠 Apparts'],['resto','🍔 Restos'],['style','💇 Look'],['mission','🎯 Missions'],['isl','🏝️ Îles'],['turf','☠ Territoires'],['hide','🌿 Cachettes'],['hosp','🏥 Hôpital'],['pol','🚓 Police'],['casino','🎰 Casino'],['loisir','🎡 Loisirs'],['trans','🚆 Transports']];
 const nrm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]/g,' ').trim();
 function mapItems(){const L=[],add=(cat,n,x,z,col,t)=>{if(isFinite(x)&&isFinite(z))L.push({cat,n,x,z,col,t})};
   for(const m of markers)add('mission',m.name||'Mission','x' in m?m.x:0,m.z,'rgb('+(m.c[0]*255|0)+','+(m.c[1]*255|0)+','+(m.c[2]*255|0)+')',MLET[m.l]);
@@ -10456,6 +10461,7 @@ function mapItems(){const L=[],add=(cat,n,x,z,col,t)=>{if(isFinite(x)&&isFinite(
   add('hosp','Hôpital',HOSP.x,HOSP.z,'#e33','+');add('pol','Commissariat',POLS.x,POLS.z,'#3a6ae0','★');if(CASINO.ok)add('casino','Casino Fortuna',CASINO.x,CASINO.z,'#c026d3','🎰');
   for(const I of ISL)add('isl',I.n,I.x,I.z,'#4aa3ff','🏝');
   for(const q of GUIDES)add(q.l===GUN_L?'gun':q.l===CLUB_L?'club':'garage',q.l===GUN_L?'Armurerie':q.l===GAR_L?'Concession auto':q.l===CLUB_L?'Cabaret Le Néon':'Garage & peinture','x' in q?q.x:0,q.z,'rgb('+(q.c[0]*255|0)+','+(q.c[1]*255|0)+','+(q.c[2]*255|0)+')',MLET[q.l])
+  if(AUTOEC.x)add('ecole','🪪 Auto-école (permis de conduire)',AUTOEC.x,AUTOEC.z,'#ffb703','P');if(BUNK.door)add('bunker','☠️ Vieux bunker (île du Volcan)',BUNK.door.x,BUNK.door.z,'#7a8a3a','☠');
   try{x11Items(add)}catch(e){}try{x12Items(add)}catch(e){}
   return L}
 function mapMatch(it,q){if(!q)return false;if(q.startsWith('cat:'))return it.cat===q.slice(4);const n=nrm(it.n);if(n.includes(q))return true;return(MAPCAT[it.cat]||[]).some(w=>w.startsWith(q)||(q.length>=4&&q.startsWith(w)))}
@@ -10788,7 +10794,7 @@ function titleCam(dt){const a=game.t*.07,r=70;CAM.x=SPAWN.x+cos(a)*r;CAM.z=SPAWN
     catch(e){m.textContent='Impossible de joindre le serveur'}b.disabled=false}};
   document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go()})();
 // ---------- version du jeu + mise à jour obligatoire ----------
-const GAME_VER='1.1.83',GAME_DATE='16/12/2026';
+const GAME_VER='1.1.84',GAME_DATE='17/12/2026';
 (function(){const t=document.createElement('div');t.id='verTag';t.textContent='Ville Folle 3D · v'+GAME_VER+' · '+GAME_DATE;t.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(2px + env(safe-area-inset-bottom));z-index:9999;font:600 10.5px system-ui,sans-serif;color:#fff;opacity:.55;text-shadow:0 1px 2px #000;pointer-events:none;white-space:nowrap';(document.body?Promise.resolve():new Promise(r=>addEventListener('DOMContentLoaded',r))).then(()=>document.body.appendChild(t))})();
 const verNum=v=>String(v||'0').split('.').map(n=>parseInt(n,10)||0);
 function verNewer(a,b){const A=verNum(a),B=verNum(b);for(let i=0;i<Math.max(A.length,B.length);i++){if((A[i]||0)>(B[i]||0))return true;if((A[i]||0)<(B[i]||0))return false}return false}
