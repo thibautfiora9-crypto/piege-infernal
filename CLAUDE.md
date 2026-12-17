@@ -32,7 +32,7 @@ Pousser sur `main` = publier : il n'y a pas d'étape de build.
 - Ne publie jamais de secret, de token ou de mot de passe.
 
 ## Fichiers importants
-- `gta.html` : Ville Folle 3D, un seul énorme fichier (~8000 lignes, WebGL maison).
+- `gta.html` : Ville Folle de la Hess, un seul énorme fichier (~8000 lignes, WebGL maison).
   - Modifie-le uniquement par remplacements exacts (Python avec un assert sur le nombre d'occurrences), jamais en le réécrivant.
   - La ligne 232 est le dictionnaire allemand `window.__DICT` (énorme) : exclus-la de tes grep (`grep -v "^23[0-9]:"`).
   - Fonctions utiles :

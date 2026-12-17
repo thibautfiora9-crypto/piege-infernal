@@ -117,6 +117,13 @@
   "updates": [
     {
       "t": "17/12/2026",
+      "title": "🏷️ Version 1.1.90 : le jeu s’appelle maintenant Ville Folle de la Hess",
+      "items": [
+        "🏷️ Nouveau nom : Ville Folle de la Hess (écran titre, site, menus)"
+      ]
+    },
+    {
+      "t": "17/12/2026",
       "title": "🎯 Version 1.1.89 : le lance-missiles verrouille les joueurs",
       "items": [
         "🎯 Camion lance-missiles : vise un joueur et tire, le missile le verrouille et le suit (jusqu’à 450 m)",

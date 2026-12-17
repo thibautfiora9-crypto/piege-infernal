@@ -11,7 +11,7 @@
 "Blocs, survie, multijoueur":"Blöcke, Überleben, Mehrspieler","Plateforme infernale":"Höllisches Jump'n'Run","Ville ouverte en 3D : voitures, police, missions":"Offene 3D-Stadt: Autos, Polizei, Missionen",
 "Version légère vue du dessus":"Leichte Version aus der Vogelperspektive","Serpent":"Schlange","Mange et grandis":"Fressen und wachsen","Oiseau":"Vogel","Passe entre les tuyaux":"Flieg zwischen den Röhren durch",
 "Casse-briques":"Ziegelbrecher","Détruis tous les blocs":"Zerstöre alle Blöcke","Fusionne les tuiles":"Verschmelze die Kacheln","Mémoire":"Memory","Trouve les paires":"Finde die Paare","Morpion":"Tic-Tac-Toe","Contre l'ordinateur":"Gegen den Computer",
-"Ville Folle 3D":"Verrückte Stadt 3D","Ville Folle 2D":"Verrückte Stadt 2D","Piège Infernal":"Piège Infernal",
+"Ville Folle de la Hess":"Verrückte Stadt 3D","Ville Folle 2D":"Verrückte Stadt 2D","Piège Infernal":"Piège Infernal",
 // --- cubia menu ---
 "Cubia, menu principal":"Cubia – Hauptmenü","Cubia — jeu de blocs original":"Cubia – originelles Blockspiel","Piège Infernal Games":"Piège Infernal Games",
 "Compte Cubia":"Cubia-Konto","Connexion":"Anmelden","Déconnexion":"Abmelden","Pseudo":"Spielername","Créer":"Erstellen","Créer et jouer":"Erstellen und spielen","Créer un serveur":"Server erstellen","Création…":"Wird erstellt …",
@@ -277,7 +277,7 @@ try{var P=CanvasRenderingContext2D.prototype;['fillText','strokeText','measureTe
 </script><!--/I18N--><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#0b0a1e"><title>Ville Folle 3D</title>
+<meta name="theme-color" content="#0b0a1e"><title>Ville Folle de la Hess</title>
 <link rel="icon" type="image/png" href="icon-192.png">
 <script src="cbcloud.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&display=swap">
@@ -495,7 +495,7 @@ body.touchui.play #langbtn{right:auto!important;bottom:auto!important;left:calc(
  <div id="expB" style="position:fixed;right:calc(70px + env(safe-area-inset-right));top:calc(12px + env(safe-area-inset-top));display:none;gap:4px;z-index:21;background:#000a;color:#fff;border:1px solid #fff4;border-radius:14px;padding:6px 12px;font:700 18px system-ui,sans-serif;cursor:pointer;user-select:none"></div><div class="tb" id="bPause">⏸</div><div class="tb" id="bView">📷</div><div class="tb" id="bRadio">📻</div><div class="tb" id="bPhone">📱</div><div class="tb" id="bChat">💬</div><div class="tb" id="bLock">🔒</div><div class="tb" id="bVanish">💨</div><div class="bt" id="bBomb">💣<small>BOMBE</small></div><div class="bt" id="bFly">🚀<small>VOL</small></div><div class="bt" id="bMis">🚀<small>MISSILE</small></div><div class="bt" id="bRob">💰<small>BRAQUER</small></div><div class="tb" id="bVig">🚨</div><div class="bt" id="bG">🔫<small>TIRER</small></div><div class="bt" id="bPlate">🔧<small>PLAQUE</small></div><div class="bt" id="bPay">💵<small>PAYER</small></div>
 </div>
 <div class="ov" id="title">
- <h1>VILLE<br><span>FOLLE</span></h1>
+ <h1>VILLE<br><span>FOLLE</span><br><small style="font-size:.36em;letter-spacing:.12em">DE LA HESS</small></h1>
  <p>Une ville ouverte en 3D : vole des voitures, fais des missions, évite la police… ou affronte-la !</p>
  <p class="help"><b>Tablette</b> : joystick à gauche · glisse à droite pour tourner la caméra · boutons à droite<br>
  <b>Clavier</b> : <kbd>WASD</kbd> bouger / conduire · <kbd>←↑↓→</kbd> caméra · <kbd>Maj gauche</kbd> courir à pied / freiner en voiture · <kbd>Espace</kbd> saut / frein à main (drift) · <kbd>Clic droit</kbd> ou <kbd>V</kbd> viser · <kbd>Entrée</kbd> ou <kbd>Maj droit</kbd> tirer · <kbd>X</kbd> recharger · <kbd>Entrée</kbd> en voiture : tirer par la fenêtre · <kbd>B</kbd> braquer un commerce / payer un racket · <kbd>K</kbd> échanger tes plaques avec une voiture garée · <kbd>J</kbd> missions (en voiture de police : mode justicier) · <kbd>L</kbd> faire venir ta voiture favorite · bateaux amarrés à la plage et aux quais · <kbd>F</kbd> monter/descendre · <kbd>H</kbd> klaxon · <kbd>C</kbd> caméra · <kbd>R</kbd> radio · <kbd>Tab</kbd> roue des armes (ou clic sur le nom de l’arme) · <kbd>Q</kbd> ou <kbd>1</kbd>–<kbd>9</kbd> armes · <kbd>F</kbd> acheter / entrer dans les boutiques · <kbd>M</kbd> grande carte (ou touche le radar) · <kbd>T</kbd> téléphone (faire apparaître tes voitures) · <kbd>Y</kbd> chat (multijoueur)</p>
@@ -10905,7 +10905,7 @@ function titleCam(dt){const a=game.t*.07,r=70;CAM.x=SPAWN.x+cos(a)*r;CAM.z=SPAWN
   t.addEventListener('keydown',e=>e.stopPropagation());t.addEventListener('keyup',e=>e.stopPropagation());
   b.onclick=async()=>{const s=t.value.trim();if(s.length<8){m.textContent='Ton idée doit faire au moins 8 caractères';return}if(/\b(pute|putain|connard|connasse|encul|salope|fdp|ntm|nique|batard|bâtard|pd)\b/i.test(s)){m.textContent='Pas d’insultes s’il te plaît 🙏';return}
     let did='';try{did=localStorage.getItem('pi-did')||''}catch(e){}if(did.length<12){did='';const c='abcdefghijkmnpqrstuvwxyz23456789';for(let i=0;i<16;i++)did+=c[Math.floor(Math.random()*c.length)];try{localStorage.setItem('pi-did',did)}catch(e){}}
-    b.disabled=true;m.textContent='Envoi…';try{const a=ACC(),r=await (await fetch('https://sbnkndyvmhmfyijilmqd.supabase.co/rest/v1/rpc/idea_add',{method:'POST',headers:{apikey:MP_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_did:did,p_pseudo:a&&a.p||null,p_game:'Ville Folle 3D',p_body:s})})).json();
+    b.disabled=true;m.textContent='Envoi…';try{const a=ACC(),r=await (await fetch('https://sbnkndyvmhmfyijilmqd.supabase.co/rest/v1/rpc/idea_add',{method:'POST',headers:{apikey:MP_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_did:did,p_pseudo:a&&a.p||null,p_game:'Ville Folle de la Hess',p_body:s})})).json();
       m.textContent=r&&r.ok?'✅ Merci ! Ton idée sera étudiée à la prochaine mise à jour.':({len:'Ton idée doit faire entre 8 et 400 caractères',slow:'Attends 10 secondes entre deux idées 😉',dup:'Tu as déjà envoyé cette idée',ban:'Tu ne peux pas envoyer d’idées'}[r&&r.err]||'Erreur, réessaie');if(r&&r.ok)t.value=''}catch(e){m.textContent='Le serveur ne répond pas, réessaie plus tard.'}b.disabled=false}};
   document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go()})();
 // boîte « défauts du jeu » : seulement pour samsam et prepus (le serveur vérifie pseudo + PIN)
@@ -10917,8 +10917,8 @@ function titleCam(dt){const a=game.t*.07,r=70;CAM.x=SPAWN.x+cos(a)*r;CAM.z=SPAWN
     catch(e){m.textContent='Impossible de joindre le serveur'}b.disabled=false}};
   document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go()})();
 // ---------- version du jeu + mise à jour obligatoire ----------
-const GAME_VER='1.1.89',GAME_DATE='17/12/2026';
-(function(){const t=document.createElement('div');t.id='verTag';t.textContent='Ville Folle 3D · v'+GAME_VER+' · '+GAME_DATE;t.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(2px + env(safe-area-inset-bottom));z-index:9999;font:600 10.5px system-ui,sans-serif;color:#fff;opacity:.55;text-shadow:0 1px 2px #000;pointer-events:none;white-space:nowrap';(document.body?Promise.resolve():new Promise(r=>addEventListener('DOMContentLoaded',r))).then(()=>document.body.appendChild(t))})();
+const GAME_VER='1.1.90',GAME_DATE='17/12/2026';
+(function(){const t=document.createElement('div');t.id='verTag';t.textContent='Ville Folle de la Hess · v'+GAME_VER+' · '+GAME_DATE;t.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(2px + env(safe-area-inset-bottom));z-index:9999;font:600 10.5px system-ui,sans-serif;color:#fff;opacity:.55;text-shadow:0 1px 2px #000;pointer-events:none;white-space:nowrap';(document.body?Promise.resolve():new Promise(r=>addEventListener('DOMContentLoaded',r))).then(()=>document.body.appendChild(t))})();
 const verNum=v=>String(v||'0').split('.').map(n=>parseInt(n,10)||0);
 function verNewer(a,b){const A=verNum(a),B=verNum(b);for(let i=0;i<Math.max(A.length,B.length);i++){if((A[i]||0)>(B[i]||0))return true;if((A[i]||0)<(B[i]||0))return false}return false}
 let verBlocked=false;
