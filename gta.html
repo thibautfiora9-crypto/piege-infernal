@@ -3844,16 +3844,17 @@ function vfbRoof(b){try{const dv=new DataView(b),n=dv.getUint32(4,true),sx=dv.ge
   for(let i=0;i<n*3;i++){const o=20+i*6,x=dv.getInt16(o,true)*sx,y=dv.getInt16(o+2,true)*sy;if(Math.abs(x)<.45&&y>my-.06)zs.push(dv.getInt16(o+4,true)*sz)}
   zs.sort((a,b)=>a-b);return[my,zs.length?zs[zs.length>>1]:-.1]}catch(e){return null}}
 // roues des voitures : [z avant, rayon avant, z arrière, rayon arrière] (mesurées sur les modèles) -> on les découpe pour les faire tourner
-const WHL={suv:[1.465,0.394,-1.367,0.374],sport:[1.47,0.365,-1.363,0.364],sedan:[1.212,0.317,-1.208,0.314],super:[1.28,0.33,-1.32,0.34],cabrio:[1.662,0.321,-1.216,0.273],taxi:[1.361,0.319,-1.25,0.318],van:[1.699,0.482,-1.466,0.456],pickup:[1.904,0.431,-1.508,0.432],bus:[3.274,0.632,-3.16,0.527],cop:[1.303,0.336,-1.276,0.334],neon:[1.22,0.265,-1.386,0.266],samsam:[1.199,0.261,-1.289,0.258],compact:[1.166,0.358,-1.375,0.363],wagon:[1.383,0.354,-1.312,0.341],minivan:[1.448,0.46,-1.6,0.36],oldie:[1.386,0.344,-1.151,0.345],truck:[1.65,0.42,-1.621,0.43],elec:[1.122,0.388,-1.196,0.366]};
+const WHL={moto:[.725,.33,-.71,.34,1],motoS:[.76,.31,-.8,.3,1],suv:[1.465,0.394,-1.367,0.374],sport:[1.47,0.365,-1.363,0.364],sedan:[1.212,0.317,-1.208,0.314],super:[1.28,0.33,-1.32,0.34],cabrio:[1.662,0.321,-1.216,0.273],taxi:[1.361,0.319,-1.25,0.318],van:[1.699,0.482,-1.466,0.456],pickup:[1.904,0.431,-1.508,0.432],bus:[3.274,0.632,-3.16,0.527],cop:[1.303,0.336,-1.276,0.334],neon:[1.22,0.265,-1.386,0.266],samsam:[1.199,0.261,-1.289,0.258],compact:[1.166,0.358,-1.375,0.363],wagon:[1.383,0.354,-1.312,0.341],minivan:[1.448,0.46,-1.6,0.36],oldie:[1.386,0.344,-1.151,0.345],truck:[1.65,0.42,-1.621,0.43],elec:[1.122,0.388,-1.196,0.366]};
 function vfbWheels(buf,w){try{const dv=new DataView(buf);if(buf.byteLength<20||dv.getUint32(0,true)!==0x31424656)return null;const n=dv.getUint32(4,true);if(buf.byteLength!==20+n*39)return null;
   const P=new Int16Array(buf.slice(20,20+n*18)),N=new Int8Array(buf.slice(20+n*18,20+n*27)),U=new Uint16Array(buf.slice(20+n*27,20+n*39)),sx=dv.getFloat32(8,true)/32767,sy=dv.getFloat32(12,true)/32767,sz=dv.getFloat32(16,true)/32767;
   let X=0,y0=1e9;for(let i=0;i<n*3;i++){X=max(X,abs(P[i*3]*sx));y0=min(y0,P[i*3+1]*sy)}
   const A=[[w[0],w[1]],[w[2],w[3]]],body=new MB(),wb=[[],[],[],[]],c=[1,1,1];
-  for(let t=0;t<n;t++){let wi=-1;for(let a=0;a<2&&wi<0;a++){const[zc,R]=A[a];let ok=true,sxs=0;for(let k=0;k<3;k++){const i=t*3+k,x=P[i*3]*sx,y=P[i*3+1]*sy,z=P[i*3+2]*sz;if(abs(x)<X*.5||hyp(y-y0-R,z-zc)>R*1.05){ok=false;break}sxs+=x}if(ok)wi=a*2+(sxs>0?0:1)}
+  const bk=!!w[4],NW2=bk?2:4; // moto : 2 roues au milieu
+  for(let t=0;t<n;t++){let wi=-1;for(let a=0;a<2&&wi<0;a++){const[zc,R]=A[a];let ok=true,sxs=0;for(let k=0;k<3;k++){const i=t*3+k,x=P[i*3]*sx,y=P[i*3+1]*sy,z=P[i*3+2]*sz;if((bk?abs(x)>.2:abs(x)<X*.5)||hyp(y-y0-R,z-zc)>R*1.05){ok=false;break}sxs+=x}if(ok)wi=bk?a:a*2+(sxs>0?0:1)}
     if(wi<0){for(let k=0;k<3;k++){const i=t*3+k;body.v(P[i*3]*sx,P[i*3+1]*sy,P[i*3+2]*sz,N[i*3]/127,N[i*3+1]/127,N[i*3+2]/127,c,U[i*2]/65535,U[i*2+1]/65535)}}else wb[wi].push(t)}
-  const wheels=[];for(let q=0;q<4;q++){const L=wb[q];if(L.length<8)return null;const[zc,R]=A[q>>1];let cx=0;for(const t of L)for(let k=0;k<3;k++)cx+=P[(t*3+k)*3]*sx;cx/=L.length*3;
+  const wheels=[];for(let q=0;q<NW2;q++){const L=wb[q];if(L.length<8)return null;const[zc,R]=A[bk?q:q>>1];let cx=0;for(const t of L)for(let k=0;k<3;k++)cx+=P[(t*3+k)*3]*sx;cx/=L.length*3;
     const mb=new MB();for(const t of L)for(let k=0;k<3;k++){const i=t*3+k;mb.v(P[i*3]*sx-cx,P[i*3+1]*sy-y0-R,P[i*3+2]*sz-zc,N[i*3]/127,N[i*3+1]/127,N[i*3+2]/127,c,U[i*2]/65535,U[i*2+1]/65535)}
-    wheels.push({m:new GMesh(mb),x:cx,y:y0+R,z:zc,r:R,front:q<2})}
+    wheels.push({m:new GMesh(mb),x:cx,y:y0+R,z:zc,r:R,front:bk?q===0:q<2})}
   return{body:new GMesh(body),wheels}}catch(e){return null}}
 const _W=new Float32Array(16),_WM=new Float32Array(16);
 // dessine une voiture texturée ; si elle a des roues séparées, elles tournent (et celles de devant braquent)
@@ -5267,13 +5268,14 @@ function drawDoors(){for(const D of DOORS_A){if(D.a<=.01||!farOK(D.cx,1,D.cz,3,2
   if(MH.on&&farOK(MH.on.x,0,MH.on.z,2,180)){const g=groundH(MH.on.x,MH.on.z);mtrs(_L,MH.on.x,g+.005,MH.on.z,0,0,0);drawMesh(MHHOLE,holeMat,_L);mtrs(_L,MH.on.x+MH.open*1.25,g+.01,MH.on.z+MH.open*.2,MH.open*.9,0,0);drawMesh(MHM,mhMat,_L)}}
 function drawPeds(){drawDoors();
   DM.n=0;
-  for(const p of peds){if(!farOK(p.x,p.y+1,p.z,1.4,230*LOD)||!visSphere(p.x,p.y+1,p.z,1.4))continue;
-    const sc=p.look.sc||1;addChar(p.x,p.y,p.z,p.yaw,{stag:p.stag>0?p.stag/.45:0,lean:p.stag>0?-p.stag*.7:0,roll:p.stag>0?Math.sin(p.stag*20)*.08:0,guard:p.fight&&!p.pk,ptype:p.ptype|0,phone:p.calling?1:0,kneel:(p.crip&&p.state!=='dead'&&p.state!=='ko')?1:0,ph:p.ph,sp:p.sp,fall:p.fall,aim:p.aim,gun:p.gun?(p.gunK||1):0,flash:p.flash>0?p.flash*2:0,punch:p.pk>0?1-p.pk/.28:0},p.look);if(p.stag>0)p.stag=Math.max(0,p.stag-1/60);
-    bShadow.flat(p.x,p.y+.05,p.z,.5,.5,0,[0,0,0,p.state==='dead'?.25:.4])}
   if(!P.car&&!P.hidden&&!CAM.fps)luxFx();
   if(!P.car&&!P.hidden&&!CAM.fps){addChar(P.x,P.y-(P.sit?.42:0),P.z,P.yaw,{me:1,swim:P.swim,rec:(P.recT||0)*(P.recK||.6),rl:P.reloadT>0&&P.wpn>0,ptype:P.ptype|0,twist:P.punchT>0?Math.sin((1-P.punchT/P.punchD)*PI)*[.35,-.35,.15,-.5][P.ptype|0]:0,lean:P.punchT>0?Math.sin((1-P.punchT/P.punchD)*PI)*[.12,.12,-.1,-.12][P.ptype|0]:0,guard:P.wpn===0&&!P.car&&!P.sit&&P.sp<.95&&((game.t-(P.lastPunch||-9))<4||P.aim>.5),pose:P.sit?'sit':0,acc:P.wpn>0?P.acc[P.wpn]:null,ph:P.ph,sp:P.sp,roll:(P.ground&&!P.swim&&!P.aim)?clamp(-(P.turnR||0)*P.sp*.035,-.16,.16):0,fall:P.fallT,aim:P.aim>.5?1:0,ap:P.aim>.5?clamp(CAM.aimP||0,-.8,.9):0,gun:(P.wpn>0&&!P.punchT&&!P.swim)?P.wpn:0,punch:P.punchT>0?1-P.punchT/(P.punchD||.28):0,jump:!P.ground&&P.vy!==0&&!P.ragdoll,flash:P.hitFlash>0?P.hitFlash*.8:0},plLook());
     bShadow.flat(P.x,P.y+.05,P.z,.55,.55,0,[0,0,0,.45])}
   else if(P.car&&P.car.s.bike&&P.car.mode==='player'&&!CAM.fps){const c=P.car,fx=sin(c.yaw),fz=cos(c.yaw);addChar(c.x-fx*.42,c.y-.1,c.z-fz*.42,c.yaw,{me:1,pose:'ride',lean:.38,roll:c.roll||0,ph:0,sp:0},plLook())}
+  // passants dessinés APRÈS ton perso : même avec une foule énorme, ton skin reste le bon
+  for(const p of peds){if(!farOK(p.x,p.y+1,p.z,1.4,230*LOD)||!visSphere(p.x,p.y+1,p.z,1.4))continue;
+    const sc=p.look.sc||1;addChar(p.x,p.y,p.z,p.yaw,{stag:p.stag>0?p.stag/.45:0,lean:p.stag>0?-p.stag*.7:0,roll:p.stag>0?Math.sin(p.stag*20)*.08:0,guard:p.fight&&!p.pk,ptype:p.ptype|0,phone:p.calling?1:0,kneel:(p.crip&&p.state!=='dead'&&p.state!=='ko')?1:0,ph:p.ph,sp:p.sp,fall:p.fall,aim:p.aim,gun:p.gun?(p.gunK||1):0,flash:p.flash>0?p.flash*2:0,punch:p.pk>0?1-p.pk/.28:0},p.look);if(p.stag>0)p.stag=Math.max(0,p.stag-1/60);
+    bShadow.flat(p.x,p.y+.05,p.z,.5,.5,0,[0,0,0,p.state==='dead'?.25:.4])}
   for(const a of actors){if(a.gone)continue;if(abs(a.x-CAM.x)>110||abs(a.z-CAM.z)>110||!visSphere(a.x,a.y+1,a.z,1.5))continue;
     addChar(a.x,a.y,a.z,a.yaw,{ph:a.ph,sp:a.sp||0,fall:a.fall||0,dance:a.dance,pose:a.dead?'idle':a.pose,gun:a.dead?0:a.gun},a.look);if(a.flash>0)a.flash-=.016;bShadow.flat(a.x,a.y+.05,a.z,.5,.5,0,[0,0,0,.35])}
   if(MP.on)mpDrawChars();
@@ -10794,7 +10796,7 @@ function titleCam(dt){const a=game.t*.07,r=70;CAM.x=SPAWN.x+cos(a)*r;CAM.z=SPAWN
     catch(e){m.textContent='Impossible de joindre le serveur'}b.disabled=false}};
   document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go()})();
 // ---------- version du jeu + mise à jour obligatoire ----------
-const GAME_VER='1.1.84',GAME_DATE='17/12/2026';
+const GAME_VER='1.1.85',GAME_DATE='17/12/2026';
 (function(){const t=document.createElement('div');t.id='verTag';t.textContent='Ville Folle 3D · v'+GAME_VER+' · '+GAME_DATE;t.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(2px + env(safe-area-inset-bottom));z-index:9999;font:600 10.5px system-ui,sans-serif;color:#fff;opacity:.55;text-shadow:0 1px 2px #000;pointer-events:none;white-space:nowrap';(document.body?Promise.resolve():new Promise(r=>addEventListener('DOMContentLoaded',r))).then(()=>document.body.appendChild(t))})();
 const verNum=v=>String(v||'0').split('.').map(n=>parseInt(n,10)||0);
 function verNewer(a,b){const A=verNum(a),B=verNum(b);for(let i=0;i<Math.max(A.length,B.length);i++){if((A[i]||0)>(B[i]||0))return true;if((A[i]||0)<(B[i]||0))return false}return false}

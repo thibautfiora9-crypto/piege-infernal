@@ -117,6 +117,14 @@
   "updates": [
     {
       "t": "17/12/2026",
+      "title": "🏍️ Version 1.1.85 : roues des motos et skins réparés",
+      "items": [
+        "Les roues des motos tournent aussi, et la roue avant braque",
+        "Skins : ton perso est maintenant dessiné en premier, donc même avec une foule énorme il garde toujours ton vrai skin"
+      ]
+    },
+    {
+      "t": "17/12/2026",
       "title": "❄️ Version 1.1.84 : glace, auto-école et bunker",
       "items": [
         "Glace : les voitures ne coulent plus d'un coup quand elles touchent l'eau près de la glace (bug venu des roues qui tournent)",
