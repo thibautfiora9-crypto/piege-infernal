@@ -117,6 +117,14 @@
   "updates": [
     {
       "t": "17/12/2026",
+      "title": "🚫 Bannissement instantané",
+      "items": [
+        "🚫 Quand BIGBOSS bannit un joueur, il est éjecté en moins de 5 secondes, même en pleine partie (et sorti du multijoueur)",
+        "⏳ L’écran « Tu es banni » affiche un chrono avec le temps qui reste avant la fin du ban (et le jeu se rouvre tout seul à la fin)"
+      ]
+    },
+    {
+      "t": "17/12/2026",
       "title": "🏷️ Version 1.1.90 : le jeu s’appelle maintenant Ville Folle de la Hess",
       "items": [
         "🏷️ Nouveau nom : Ville Folle de la Hess (écran titre, site, menus)"
