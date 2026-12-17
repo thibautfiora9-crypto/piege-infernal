@@ -117,6 +117,17 @@
   "updates": [
     {
       "t": "17/12/2026",
+      "title": "🏰 Version 1.1.88 : Île des Gangs et camion lance-missiles",
+      "items": [
+        "🏰 Nouvelle Île des Gangs (bateau-taxi) : le chef qui a créé le gang peut acheter le château pour 500 000 $",
+        "👑 Trône réservé au chef, et la porte du château s’ouvre seulement pour le chef et les membres de son gang",
+        "🚫 Dans un même gang, on ne peut plus emprunter les véhicules des autres (entre potes, c’est toujours possible)",
+        "🚀 Nouveau Camion lance-missiles chez le concessionnaire (3 500 000 $) : ses missiles foncent sur le joueur que tu traques (téléphone → 📍 Traquer)",
+        "🏒 Les maillots de l’arène restent bien à toi après avoir rechargé la partie"
+      ]
+    },
+    {
+      "t": "17/12/2026",
       "title": "🌉 Version 1.1.87 : vrais échangeurs d’autoroute (comme à Conthey)",
       "items": [
         "🌉 Chaque sortie d’autoroute est un vrai échangeur : la route cantonale passe sur un pont au-dessus de l’autoroute",
@@ -1418,6 +1429,14 @@
     "109": {
       "s": "fait",
       "n": "Zoo avec 100 animaux et île Afrique Sauvage pour la chasse (piste d’avion) (v1.1.77)"
+    },
+    "110": {
+      "s": "fait",
+      "n": "Île des Gangs : château à 500 000 $ pour le chef qui a créé le gang, trône du chef, porte ouverte au gang ; plus d’emprunt de véhicules entre membres du même gang (v1.1.88)"
+    },
+    "111": {
+      "s": "fait",
+      "n": "Camion lance-missiles (3 500 000 $) : missiles à tête chercheuse sur le joueur traqué (v1.1.88)"
     }
   }
 }
