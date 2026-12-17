@@ -2665,7 +2665,7 @@ function islandGen(){const R=mulb(4242);
     {const lx=x-14,lz=z+10;f.addMesh(cylMB(1.4,1.1,14,10),sMat(lx,g,lz,1,1,1),[.92,.92,.9]);f.addMesh(cylMB(1.3,1.3,1.6,10),sMat(lx,g+14,lz,1,1,1),[1,.95,.6]);f.addMesh(coneMB(1.6,1.4,10),sMat(lx,g+15.6,lz,1,1,1),[.2,.2,.22]);addCirc(lx,lz,1.4,17)}
     f.box(x-6,g+.27,z+2,x+12,g+.3,z+12,[.42,.42,.4],{ao:1}); // cour
     {const px=x+W+3,f2=S.wood.mb(px,z);f2.topUV(px,z-2,px+22,z+2,.5,[1,1,1],0,0,1,8);const bx=px+14,bz=z+5.5;f.box(bx-6,-.6,bz-1.8,bx+6,1.2,bz+1.8,[.95,.95,.97],{ao:.9});f.box(bx-3,1.2,bz-1.4,bx+3,3.2,bz+1.4,[.85,.25,.2],{ao:.9});f.box(bx-3.1,3.2,bz-1.5,bx+3.1,3.4,bz+1.5,[.2,.2,.22],{ao:1});
-      POIS.push({id:'alc_ferry',x:px+12,z:z+2.6,r:3,y:1.4,l:-1,prompt:'⛴️ Ferry d’Alcatraz : rentrer en ville (gratuit)',act:()=>{if(P.car)return;tpTo(POLS.x,POLS.z,POLS.yaw);sfx('door');say('⛴️ Le ferry t’a ramené en ville. Tiens-toi à carreau !',3)}})}
+      POIS.push({id:'alc_ferry',x:px+12,z:z+.8,r:3,y:1.4,l:-1,prompt:'⛴️ Ferry d’Alcatraz : rentrer en ville (gratuit)',act:()=>{if(P.car)return;tpTo(POLS.x,POLS.z,POLS.yaw);sfx('door');say('⛴️ Le ferry t’a ramené en ville. Tiens-toi à carreau !',3)}})}
     try{bannerPlane('⛓️ ALCATRAZ','#1a1a1a','#ffd84a',x+W+.7,g+6.5,z,9,1.6,1,0,'#ffd84a')}catch(e){}}
   // Afrique sauvage (défaut 109) : savane, acacias, piste d'atterrissage, camp de safari
   {const V=ISL.find(q=>q.id==='afr'),f=S.flat.mb(AFR.rx,AFR.z);f.box(AFR.rx-8,1.6,AFR.z-95,AFR.rx+8,1.66,AFR.z+95,[.24,.24,.26],{ao:1});for(let k=-90;k<90;k+=10)f.box(AFR.rx-.25,1.66,AFR.z+k,AFR.rx+.25,1.68,AFR.z+k+5,[.95,.95,.92],{ao:1});
@@ -3291,7 +3291,7 @@ function luxBuild(){const X=game.lux||{},nm=String((typeof ACC==='function'&&ACC
 function buyMed(k){const M=(t,bad)=>{if(game.shopOpen){shopMsg(t,bad);shopRender()}else say(t,2.2)};if(!P.med)P.med={b:0,k:0,v:0};const pr=k==='b'?60:150,cap=MED_CAP[k];
   if((P.med[k]|0)>=cap){M('Tu en as déjà '+cap+' (maximum)',1);return}if(game.money<pr){M('Pas assez d’argent ('+pr+' $)',1);sfx('fail');return}
   game.money-=pr;P.med[k]=min(cap,(P.med[k]|0)+(k==='b'?3:1));sfx('cash');M(k==='b'?'🩹 +3 pansements ('+P.med.b+'/'+cap+') · H pour te soigner':'🧰 +1 trousse de soin ('+P.med.k+'/'+cap+') · H pour te soigner');medUI();saveGame()}
-function useMed(){if(!P.med||P.dead||game.state!=='play')return;if(P.car&&useKit())return;if(P.hp>=100){say('Ta vie est déjà au max',1.4);return}if(game.medT&&game.t-game.medT<2.5)return;
+function useMed(){if(!P.med||P.dead||game.state!=='play')return;if(P.car&&useKit())return;if(P.hp>=100){say('Ta vie est déjà au max',1.4);return}if(game.medT&&game.t-game.medT<.35)return;
   const need=100-P.hp,k=(need>=45&&P.med.k>0)||P.med.b<=0?'k':'b';if(P.med[k]<=0){say('Plus de soins ! Achètes-en à la pharmacie ou à la supérette',2.2);sfx('fail');return}
   P.med[k]--;game.medT=game.t;const g=k==='k'?60:25;P.hp=min(100,P.hp+g);sfx('pick');say((k==='k'?'🧰 Trousse de soin':'🩹 Pansement')+' : +'+g+' de vie',1.8);medUI()}
 function medPos(){const el=document.getElementById('medB'),b=document.getElementById('bars');if(!el||!b)return;const y=b.getBoundingClientRect().bottom;if(y>0)el.style.top=Math.round(y+8)+'px'}
@@ -3821,9 +3821,9 @@ const VT={
   yacht:{L:24,W:6.6,vmax:34,acc:7.5,brake:7,steer:.4,wb:13,boat:1,price:750000,cols:['#f8f9fa','#111827','#1d3fbf'],name:'Yacht'}
 };
 const HYPER={agent:{w:[.08,.08,.1],s:[.75,.6,.2]},hkoen:{w:[.1,.1,.12],s:[1,.42,0]},hbug:{w:[.1,.1,.12],s:[.1,.2,.6]},hlam:{w:[.05,.05,.05],s:[.55,.8,.1]},hfer:{w:[.6,.05,.05],s:[.95,.8,.1]}};
-const SHOPCARS=['suv','cabrio','sport','super','moto','motoS','neon','samsam','tank','helip','jet','pjet','boat','yacht','sub','plow','ufo'];
+const SHOPCARS=['suv','cabrio','sport','super','moto','motoS','neon','rocket','samsam','tank','helip','jet','pjet','boat','yacht','sub','plow','ufo'];
 // voitures dessinées par Claude enlevées (demande de BIGBOSS) : remplacées par ses modèles
-const CARMAP={sedan:'suv',taxi:'suv',van:'suv',bus:'suv',pickup:'suv',titan:'suv',suvlux:'suv',lux:'cabrio',limo:'cabrio',mini:'sport',muscle:'sport',agent:'sport',gt:'super',hfer:'super',hlam:'super',hkoen:'super',hbug:'super',rocket:'neon'};
+const CARMAP={sedan:'suv',taxi:'suv',van:'suv',bus:'suv',pickup:'suv',titan:'suv',suvlux:'suv',lux:'cabrio',limo:'cabrio',mini:'sport',muscle:'sport',agent:'sport',gt:'super',hfer:'super',hlam:'super',hkoen:'super',hbug:'super'};
 const NPCV={sedan:1,taxi:1,van:1,pickup:1,bus:1,rocket:1},NPCX={liner:'pjet',af1:'pjet',compact:'sedan',wagon:'sedan',minivan:'van',oldie:'sedan',truck:'van',elec:'sedan'};
 function garMig(){const G=P.garage;for(const t in CARMAP)if(G[t]&&!NPCV[t]){const n=CARMAP[t];if(!G[n]){G[n]=G[t];delete G[n].hp}delete G[t]}}
 const paintMats={};function paintMat(hex,fin){const k=hex+(fin||'');if(!paintMats[k]){const t=hexc(parseInt(hex.slice(1),16));paintMats[k]=fin==='mat'?mkMat({tint:t,spec:.08,shin:8,refl:.03}):fin==='chrome'?mkMat({tint:t.map(v=>min(1,v*.75+.25)),spec:2.2,shin:160,refl:.85}):mkMat({tint:t,spec:.95,shin:90,refl:.32})}return paintMats[k]}
@@ -6755,7 +6755,7 @@ function shopRender(){
         (own&&ACCP[i]?'<div class="st" style="flex-wrap:wrap;gap:4px"><span style="width:100%">Accessoires</span>'+Object.keys(ACCS).filter(k=>accOK(i,k)).map(k=>{const h2=hasAcc(i,k),pr=accPrice(i,k);
           return'<button title="'+accInfo(i,k)+'" style="flex:1 1 45%;background:'+(h2?'#2d6a3e':'#3a3a5c')+';color:#fff;border:0;border-radius:6px;padding:6px;font:600 12px Oswald,Impact,sans-serif" data-a="acc" data-i="'+i+'" data-t="'+k+'"'+(h2||game.money<pr?' disabled':'')+'>'+accName(i,k)+(h2?' ✓':' · '+fmt$(pr))+'<br><small style="font:400 10px sans-serif;opacity:.8">'+accInfo(i,k)+'</small></button>'}).join('')+'</div>':'')+
         '<div class="bt2">'+(own
-          ?'<button data-a="ammo" data-i="'+i+'"'+(game.money<w.packPrice?' disabled':'')+'>+'+w.pack+' munitions · '+fmt$(w.packPrice)+'</button>'+
+          ?'<button data-a="ammo" data-i="'+i+'"'+(game.money<w.packPrice?' disabled':'')+'>+'+w.pack+' munitions · '+fmt$(w.packPrice)+'</button>'+(()=>{const n=ammoBulkN(i);return'<button data-a="ammo20" data-i="'+i+'"'+(n<2?' disabled':'')+'>💰 20 % de ton argent : +'+(n*w.pack).toLocaleString('fr-FR')+' munitions · '+fmt$(n*w.packPrice)+'</button>'})()+
            '<button class="g2" data-a="eq" data-i="'+i+'"'+(P.wpn===i?' disabled':'')+'>'+(P.wpn===i?'Équipé ✓':'Équiper')+'</button>'
           :'<button data-a="buy" data-i="'+i+'"'+(game.money<w.price?' disabled':'')+'>Acheter · '+fmt$(w.price)+'</button>')+'</div></div>'}
     h+='<div class="it"><div class="ih"><span class="wi vest"><svg viewBox="0 0 120 50"><path d="M34 6h16l10 8 10-8h16l8 10v26H26V16z" fill="#2f6fd1"/><path d="M44 14l16 12 16-12" stroke="#10286a" stroke-width="3" fill="none"/><rect x="44" y="30" width="32" height="8" fill="#1d4fa0"/></svg></span><div class="tx"><b>Gilet pare-balles</b><small>Absorbe une partie des dégâts</small></div></div>'+
@@ -6976,7 +6976,7 @@ $('shop').addEventListener('click',e=>{
     if(a==='cpaint'){if(g.col===v)return;g.col=v}else if(a==='cfin'){if((g.fin||'gloss')===v)return;g.fin=v==='gloss'?null:v}else{if((g.neon||'')===v)return;g.neon=v||null}
     game.money-=pr;custApply(ty);shopMsg(VT[ty].name+' : '+(a==='cpaint'?'nouvelle peinture':a==='cfin'?'nouvelle finition':v?'néons installés':'néons retirés')+' !');sfx('cash');shopRender();saveGame();return}
   if(a==='tune'){const l=P.tune[ty]|0,pr=TUNE[ty][3][l];if(l>=3||game.money<pr){sfx('fail');return}game.money-=pr;P.tune[ty]=l+1;shopMsg(TUNE[ty][0]+' niveau '+(l+1)+' installé sur toutes tes voitures !');sfx('cash');shopRender();return}
-  if(a==='buy')buyWeapon(i);else if(a==='ammo')buyAmmo(i);else if(a==='eq'){P.wpn=i;shopMsg(WEAPONS[i].n+' équipé');sfx('pick');shopRender()}
+  if(a==='buy')buyWeapon(i);else if(a==='ammo')buyAmmo(i);else if(a==='ammo20')buyAmmo20(i);else if(a==='eq'){P.wpn=i;shopMsg(WEAPONS[i].n+' équipé');sfx('pick');shopRender()}
   else if(a==='vest'){const v=VESTS[i|0]||VESTS[1];if(game.money<v.p||P.armor>=v.ar)return;game.money-=v.p;P.armor=v.ar;shopMsg(v.n+' enfilé ! (−'+v.p+' $)');sfx('cash');saveGame();shopRender()}
   else if(a==='vestx'){if(!P.med)P.med={b:0,k:0,v:0};if(game.money<300||(P.med.v|0)>=MED_CAP.v)return;game.money-=300;P.med.v=(P.med.v|0)+1;if(P.armor<=0){P.med.v--;P.armor=100;shopMsg('🦺 Gilet enfilé direct (tu n’en portais pas)')}else shopMsg('🦺 Gilet de rechange dans ton sac · pour l’enfiler : touche I, ou touche l’icône 🦺 en haut à gauche');sfx('cash');saveGame();medUI();shopRender()}
   else if(a==='mgo')missionGo(i);else if(a==='mwp')missionWp(i);
@@ -6986,6 +6986,10 @@ $('shop').addEventListener('click',e=>{
 function buyWeapon(i){const w=WEAPONS[i];if(P.own[i]||w.gone)return;
   if(game.money<w.price){shopMsg('Pas assez d’argent ('+fmt$(w.price)+')',1);sfx('fail');return}
   game.money-=w.price;P.own[i]=1;addAmmo(i,w.pack);P.wpn=i;shopMsg('Achat réussi : '+w.n+' (+'+w.pack+' munitions)');sfx('cash');shopRender()}
+function ammoBulkN(i){const w=WEAPONS[i];if(!w||!w.packPrice||!w.pack)return 0;const room=Math.ceil((9999999-(P.ammo[i]|0))/w.pack);return Math.max(0,Math.min(room,Math.floor(game.money*.2/w.packPrice)))}
+function buyAmmo20(i){const w=WEAPONS[i];if(!P.own[i]||w.gone)return;const n=ammoBulkN(i);
+  if(n<1){shopMsg('Pas assez d’argent ('+fmt$(w.packPrice)+')',1);sfx('fail');return}
+  game.money-=n*w.packPrice;addAmmo(i,n*w.pack);shopMsg('+'+(n*w.pack).toLocaleString('fr-FR')+' munitions pour le '+w.n.toLowerCase()+' (−'+fmt$(n*w.packPrice)+')');sfx('cash');shopRender()}
 function buyAmmo(i){const w=WEAPONS[i];if(!P.own[i]||w.gone)return;
   if(game.money<w.packPrice){shopMsg('Pas assez d’argent ('+fmt$(w.packPrice)+')',1);sfx('fail');return}
   game.money-=w.packPrice;addAmmo(i,w.pack);shopMsg('+'+w.pack+' munitions pour le '+w.n.toLowerCase());sfx('cash');shopRender()}
@@ -8132,9 +8136,9 @@ function mpCanHurt(){return MP.pvp==='all'||(MP.pvp==='boss'&&isBoss())}
 function mpShield(){if(!staffName())return;MP.shield=!MP.shield;try{localStorage.setItem('vf-shield',MP.shield?'1':'0')}catch(e){}if(isBoss())mpSend('pvp',{i:MP.id,m:MP.pvp,ts:MP.pvpT||Date.now(),sh:MP.shield});else mpSend('shd',{i:MP.id,sh:MP.shield?1:0});say(MP.shield?'🛡️ Tu es protégé : personne ne peut te blesser':'⚔️ Tu participes au PvP : les joueurs peuvent te blesser',2.8);pvpLabel()}
 function mpSetPvp(m){if(!isBoss())return;MP.pvp=m;MP.pvpT=Date.now();mpSend('pvp',{i:MP.id,m,ts:MP.pvpT,sh:!!MP.shield});say(PVP_TXT[m],2.5);pvpLabel()}
 function pvpLabel(){const bo=MP.on&&isBoss(),b=document.getElementById('pvpBtn'),sb=document.getElementById('shBtn');if(sb){sb.style.display=MP.on&&staffName()?'':'none';sb.textContent=MP.shield?'🛡️ Protégé (touche pour participer au PvP)':'⚔️ Je participe au PvP (touche pour être protégé)'}document.body.classList.toggle('boss',bo);if(b){b.style.display=bo?'':'none';b.textContent=PVP_TXT[MP.pvp]}const c=document.getElementById('pvpChip');if(c)c.textContent=PVP_TXT[MP.pvp]+' · changer'}
-function mpHit(p,d,zone){if(!MP.on||!p||d<=0||p.id===MP.ride)return;if((p.boss||p.staff)&&p.shield){if(!game.pvpMsgT||game.t-game.pvpMsgT>4){game.pvpMsgT=game.t;say('🛡️ '+(p.boss?'BIGBOSS':pN(p))+' est protégé : tu ne peux pas le blesser',2)}return}if(MP.crew&&p.crew===MP.crew){if(!game.pvpMsgT||game.t-game.pvpMsgT>4){game.pvpMsgT=game.t;say('🤝 '+pN(p)+' est dans ton gang : tir ami désactivé',2)}return}if(!mpCanHurt()){if(!game.pvpMsgT||game.t-game.pvpMsgT>5){game.pvpMsgT=game.t;say(MP.pvp==='off'?'🕊️ Le PvP est désactivé par BIGBOSS':'👑 Seul BIGBOSS peut blesser les joueurs',2)}return}d=Math.min(300,Math.round(d));p.flash=.3;mpSend('hit',{i:MP.id,t:p.id,d,z:zone||'torso'});
+function mpHit(p,d,zone){if(!MP.on||!p||d<=0||p.id===MP.ride)return;if((p.boss||p.staff)&&p.shield&&!isBoss()){if(!game.pvpMsgT||game.t-game.pvpMsgT>4){game.pvpMsgT=game.t;say('🛡️ '+(p.boss?'BIGBOSS':pN(p))+' est protégé : tu ne peux pas le blesser',2)}return}if(MP.crew&&p.crew===MP.crew){if(!game.pvpMsgT||game.t-game.pvpMsgT>4){game.pvpMsgT=game.t;say('🤝 '+pN(p)+' est dans ton gang : tir ami désactivé',2)}return}if(!mpCanHurt()){if(!game.pvpMsgT||game.t-game.pvpMsgT>5){game.pvpMsgT=game.t;say(MP.pvp==='off'?'🕊️ Le PvP est désactivé par BIGBOSS':'👑 Seul BIGBOSS peut blesser les joueurs',2)}return}d=Math.min(300,Math.round(d));p.flash=.3;mpSend('hit',{i:MP.id,t:p.id,d,z:zone||'torso'});
   if(!game.hmT||game.t-game.hmT>.15){game.hmT=game.t;sfx('hit')}}
-function mpOnHit(p,d){if(!(MP.pvp==='all'||(MP.pvp==='boss'&&p.boss)))return;if(staffName()&&MP.shield)return;if(MP.crew&&p.crew===MP.crew)return;const dmg=clamp(d.d|0,0,300);if(P.dead||game.state!=='play'||P.x<-1000)return;const was=P.dead;
+function mpOnHit(p,d){if(!(MP.pvp==='all'||(MP.pvp==='boss'&&p.boss)))return;if(staffName()&&MP.shield&&!p.boss)return;if(MP.crew&&p.crew===MP.crew)return;const dmg=clamp(d.d|0,0,300);if(P.dead||game.state!=='play'||P.x<-1000)return;const was=P.dead;
   if(P.car&&!P.car.s.air){hurtCar(P.car,dmg*(P.car.s.bike?1.4:1.75));if(P.car.s.bike){P.hp-=dmg*.15;if(P.hp<=0&&!P.dead)killPlayer()}P.hitFlash=.6}else hurtPlayer(dmg*(d.z==='head'?1.6:1));
   if(!was&&P.dead){const st=!!staffName();let v=Math.floor(max(0,game.money)*.05);if(st)v=min(v,STAFF_KILL_MAX);game.money-=v;mpSend('kill',{i:MP.id,k:p.id,v});say('💀 '+pN(p)+' t’a éliminé et t’a pris '+(st?'':'5 % de ta fortune ')+'('+fmt$(v)+(st?', maximum 5 000 $ pour le staff':'')+') !',4);saveGame()}}
 function mpOnKill(p,d){const victim=p,killer=d.k===MP.id?null:MP.players.get(d.k);
@@ -8770,7 +8774,11 @@ function x11Arena(R){if(!R)return;const I=R.I;
   {const p=R.pt(-36,52);POIS.push({id:'ar_vest',x:p.x,z:p.z,r:2.2,prompt:'🚿 Vestiaires des Flammes',act:()=>say(pick(['🏒 « Ce soir on gagne, les gars ! »','🏒 « Le coach dit : on attaque à fond ! »','🏒 « Tu veux un autographe ? ✍️ »','🏒 « Mes patins sont aiguisés comme jamais ! »']),2.6),y:1.2,l:-1})}
   for(let v=44;v<70;v+=8)for(const s of[-1,1])R.solid(s*22-.6,v,s*22+.6,v+.6,.15,.45,[.4,.25,.15]);
   RINKX.ok=1}
-XSH.x_arena={t:'🛍️ BOUTIQUE DE L’ARÈNE',r:()=>'<div class="it"><div class="tx"><b>Rien à vendre pour le moment</b><small>Reviens plus tard !</small></div></div>',a:v=>{}};
+const ARJ=[['fl','🔥 Maillot des Flammes',[.9,.22,.1],150],['rq','🦈 Maillot des Requins',[.12,.35,.85],150],['or','🏆 Maillot doré des champions',[.95,.75,.2],1500]];
+XSH.x_arena={t:'🛍️ BOUTIQUE DE L’ARÈNE',r:()=>{const X=X2();X.arj=X.arj||{};return xIt('🏒 Maillots officiels','Achète un maillot, il est à toi pour toujours. Tu peux le remettre quand tu veux ici.',null,'#ffd84a')+ARJ.map(([id,n,c,p])=>xIt(n,X.arj[id]?'À toi':'Porte les couleurs de ton équipe',X.arj[id]?xBtn('x_arena','w_'+id,'👕 Mettre'):xBtn('x_arena','b_'+id,'Acheter · '+fmt$(p),game.money<p))).join('')},
+  a:v=>{const X=X2();X.arj=X.arj||{};const j=ARJ.find(q=>q[0]===v.slice(2));if(!j)return;
+    if(v[0]==='b'&&!X.arj[j[0]]){if(game.money<j[3]){shopMsg('Pas assez d’argent',1);return}game.money-=j[3];X.arj[j[0]]=1;sfx('cash')}
+    if(X.arj[j[0]]){P.look.shirt=j[2].slice();sfx('pick');shopMsg(j[1]+' : tu le portes !');saveGame()}}};
 
 // ---------- stade de foot (idée 11) ----------
 const SX=125,SZ=1500,FOOT={on:false,sc:[0,0],b:null,pl:[],cheer:0};
@@ -10796,7 +10804,7 @@ function titleCam(dt){const a=game.t*.07,r=70;CAM.x=SPAWN.x+cos(a)*r;CAM.z=SPAWN
     catch(e){m.textContent='Impossible de joindre le serveur'}b.disabled=false}};
   document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go()})();
 // ---------- version du jeu + mise à jour obligatoire ----------
-const GAME_VER='1.1.85',GAME_DATE='17/12/2026';
+const GAME_VER='1.1.86',GAME_DATE='17/12/2026';
 (function(){const t=document.createElement('div');t.id='verTag';t.textContent='Ville Folle 3D · v'+GAME_VER+' · '+GAME_DATE;t.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(2px + env(safe-area-inset-bottom));z-index:9999;font:600 10.5px system-ui,sans-serif;color:#fff;opacity:.55;text-shadow:0 1px 2px #000;pointer-events:none;white-space:nowrap';(document.body?Promise.resolve():new Promise(r=>addEventListener('DOMContentLoaded',r))).then(()=>document.body.appendChild(t))})();
 const verNum=v=>String(v||'0').split('.').map(n=>parseInt(n,10)||0);
 function verNewer(a,b){const A=verNum(a),B=verNum(b);for(let i=0;i<Math.max(A.length,B.length);i++){if((A[i]||0)>(B[i]||0))return true;if((A[i]||0)<(B[i]||0))return false}return false}

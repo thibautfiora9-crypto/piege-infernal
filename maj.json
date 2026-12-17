@@ -117,6 +117,19 @@
   "updates": [
     {
       "t": "17/12/2026",
+      "title": "🚀 Version 1.1.86 : la voiture volante revient + gros contrôle du jeu",
+      "items": [
+        "🚀 La Fusée volante est de retour chez le concessionnaire (touche V pour voler)",
+        "💰 Armurerie : nouveau bouton pour acheter des munitions avec 20 % de ton argent d’un coup",
+        "👑 Les balles de BIGBOSS passent à travers les protections des joueurs",
+        "🩹 Soins : plus d’attente de 2,5 secondes, tu peux enchaîner les pansements et trousses",
+        "🛍️ La boutique de l’arène vend enfin des maillots : Flammes, Requins et maillot doré",
+        "⛴️ Le ferry d’Alcatraz est bien sur le ponton (il était dans l’eau)",
+        "✅ Tout le jeu vérifié : 909 activités, toutes les missions, les 5 coups légendaires, tous les véhicules et tous les menus marchent"
+      ]
+    },
+    {
+      "t": "17/12/2026",
       "title": "🏍️ Version 1.1.85 : roues des motos et skins réparés",
       "items": [
         "Les roues des motos tournent aussi, et la roue avant braque",
