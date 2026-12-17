@@ -117,6 +117,15 @@
   "updates": [
     {
       "t": "17/12/2026",
+      "title": "🎯 Version 1.1.89 : le lance-missiles verrouille les joueurs",
+      "items": [
+        "🎯 Camion lance-missiles : vise un joueur et tire, le missile le verrouille et le suit (jusqu’à 450 m)",
+        "💰 Camion lance-missiles : 1 milliard $",
+        "🏰 Château de l’Île des Gangs : 5 milliards $"
+      ]
+    },
+    {
+      "t": "17/12/2026",
       "title": "🏰 Version 1.1.88 : Île des Gangs et camion lance-missiles",
       "items": [
         "🏰 Nouvelle Île des Gangs (bateau-taxi) : le chef qui a créé le gang peut acheter le château pour 500 000 $",
@@ -1432,11 +1441,11 @@
     },
     "110": {
       "s": "fait",
-      "n": "Île des Gangs : château à 500 000 $ pour le chef qui a créé le gang, trône du chef, porte ouverte au gang ; plus d’emprunt de véhicules entre membres du même gang (v1.1.88)"
+      "n": "Île des Gangs : château à 5 milliards $ pour le chef qui a créé le gang, trône du chef, porte ouverte au gang ; plus d’emprunt de véhicules entre membres du même gang (v1.1.88)"
     },
     "111": {
       "s": "fait",
-      "n": "Camion lance-missiles (3 500 000 $) : missiles à tête chercheuse sur le joueur traqué (v1.1.88)"
+      "n": "Camion lance-missiles (1 milliard $) : missiles à tête chercheuse qui verrouillent un joueur (v1.1.89)"
     }
   }
 }

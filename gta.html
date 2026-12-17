@@ -2708,7 +2708,7 @@ function islandGen(){const R=mulb(4242);
     for(const s of[-1,0,1])f.box(k0+1.5,g+3.8,z+s*.75-.15,k0+1.9,g+4.4,z+s*.75+.15,GO,{ao:1});
     for(const s of[-1,1])f.box(k0+2,g+.22,min(z+s*1.1,z+s*1.35),k0+3.5,g+1.6,max(z+s*1.1,z+s*1.35),GO,{ao:.85});
     try{bannerPlane('🏰 CHÂTEAU DES GANGS','#2a0a0a','#ffd84a',x+R+1.25,g+6.1,z,9,1.5,1,0,'#ffd84a');bannerPlane('👑 TRÔNE DU CHEF','#3a0008','#ffd84a',k0+1.25,g+7,z,6,1.4,1,0,'#ffd84a')}catch(e){}
-    POIS.push({id:'gng_gate',x:x+R+4,z,r:3.2,y:1.4,l:-1,prompt:()=>{const a=gngAccess();return gngMine()?'🏰 Ton château du gang ['+MP.crew+'] : la porte s’ouvre pour toi et ton gang':a?'🏰 Château de ton gang ['+a+'] : entre !':!MP.crew?'🏰 Château des gangs à vendre (500 000 $) : crée d’abord un gang':!gngChief()?'🏰 Château des gangs : seul le chef qui a créé le gang peut l’acheter':'🏰 Acheter le château pour ton gang ['+MP.crew+'] (500 000 $)'},act:()=>gngBuy()});
+    POIS.push({id:'gng_gate',x:x+R+4,z,r:3.2,y:1.4,l:-1,prompt:()=>{const a=gngAccess();return gngMine()?'🏰 Ton château du gang ['+MP.crew+'] : la porte s’ouvre pour toi et ton gang':a?'🏰 Château de ton gang ['+a+'] : entre !':!MP.crew?'🏰 Château des gangs à vendre (5 milliards $) : crée d’abord un gang':!gngChief()?'🏰 Château des gangs : seul le chef qui a créé le gang peut l’acheter':'🏰 Acheter le château pour ton gang ['+MP.crew+'] (5 milliards $)'},act:()=>gngBuy()});
     POIS.push({id:'gng_throne',x:k0+4.2,z,r:2.2,y:1.4,l:-1,prompt:()=>gngMine()?'👑 S’asseoir sur ton trône de chef':'👑 Trône réservé au chef du gang propriétaire',act:()=>{if(!gngMine()){say('👑 Seul le chef du gang propriétaire peut s’asseoir ici',2.4);sfx('fail');return}sitAt({x:GNG.tx,z:GNG.tz},PI/2,()=>{sfx('win');bigMsg('👑 CHEF DU GANG ['+MP.crew+']','<small>Tu règnes sur l’Île des Gangs</small>',3,'#ffd84a')})}})}
   {const V=ISL.find(q=>q.id==='priv'),x=V.x,z=V.z,g=islandH(x,z)+.05,f=S.flat.mb(x,z),W=[.97,.97,.95],GL=[.12,.2,.3],GD=[.79,.64,.16],WD=[.55,.38,.22];
     f.box(x-16,g-1,z-9,x+16,g+.35,z+11,[.85,.83,.78],{ao:.9}); // terrasse
@@ -2776,8 +2776,8 @@ function gngChief(){try{return!!MP.crew&&localStorage.getItem('vf-gchief')===MP.
 function gngMine(){return!!X2().gIsle&&gngChief()}
 function gngAccess(){if(gngMine())return MP.crew;if(MP.on&&MP.crew)for(const p of MP.players.values())if(p.crew===MP.crew&&p.gi)return MP.crew;return null}
 function gngBuy(){if(P.car||gngAccess())return;if(!MP.crew){say('👥 Crée d’abord ton gang (téléphone → 👥 Gang)',2.8);sfx('fail');return}if(!gngChief()){say('🏰 Seul le chef qui a créé le gang ['+MP.crew+'] peut acheter le château',3);sfx('fail');return}
-  if(X2().gIsle)return;if(game.money<500000){say('Il te faut 500 000 $',2.4);sfx('fail');return}if(!confirm('Acheter le château de l’Île des Gangs pour ton gang ['+MP.crew+'] ?\n\nPrix : 500 000 $\nLa porte s’ouvre pour toi et les membres de ton gang, et le trône est pour toi, le chef.'))return;
-  game.money-=500000;X2().gIsle=1;saveGame();sfx('cash');sfx('win');bigMsg('🏰 CHÂTEAU ACHETÉ !','<small>L’Île des Gangs est à ton gang ['+MP.crew+'] · assieds-toi sur ton trône 👑</small>',4,'#ffd84a')}
+  if(X2().gIsle)return;if(game.money<5e9){say('Il te faut 5 milliards $ (5 000 000 000 $)',2.6);sfx('fail');return}if(!confirm('Acheter le château de l’Île des Gangs pour ton gang ['+MP.crew+'] ?\n\nPrix : 5 000 000 000 $ (5 milliards)\nLa porte s’ouvre pour toi et les membres de ton gang, et le trône est pour toi, le chef.'))return;
+  game.money-=5e9;X2().gIsle=1;saveGame();sfx('cash');sfx('win');bigMsg('🏰 CHÂTEAU ACHETÉ !','<small>L’Île des Gangs est à ton gang ['+MP.crew+'] · assieds-toi sur ton trône 👑</small>',4,'#ffd84a')}
 function gngDraw(){if(!GNG.gate||gngAccess()||hyp(P.x-GNG.gx,P.z-GNG.gz)>160)return;const x=GNG.gx,z=GNG.gz,g=GNG.g;
   for(let k=-3;k<=3;k+=.6)bPlain.beam(x,g,z+k,x,g+5.2,z+k,.09,[.15,.15,.16,1]);for(const h of[1.2,2.8,4.4])bPlain.beam(x,g+h,z-3.2,x,g+h,z+3.2,.09,[.15,.15,.16,1])}
 function islandUpdate(dt){if(game.state!=='play'||P.x>-60)return;if(GNG.gate)GNG.gate.h=gngAccess()?-20:GNG.g+5.2;
@@ -3851,7 +3851,7 @@ const VT={
   pjet:{L:17,W:2.6,span:14,air:true,price:6000000,vmax:112,acc:17,brake:18,steer:.45,wb:6,vs:24,vr:33,climb:13,turn:.62,cols:['#f8f9fa','#111827','#c9a227','#1d3fbf'],name:'Jet privé',lux:1},
   helip:{L:9,W:2.6,span:2.6,air:true,heli:true,vmax:30,acc:10,brake:10,steer:.5,wb:4,price:350000,cols:['#f1f1f4','#111216','#c1121f','#ffd000','#1d3fbf'],name:'Hélicoptère'},
   tank:{L:6.6,W:3.2,vmax:17,acc:7,brake:24,steer:.42,wb:4,tank:1,cols:['#4b5320','#6b705c','#8a7f5a','#2f3a2a','#c2b280'],name:'Tank 🪖',price:4500000,ded:'Blindé (5 fois plus solide) · tourelle qui suit la caméra · canon : clic ou bouton 🔫 · écrase les voitures'},
-  kat:{L:6.2,W:2.4,vmax:22,acc:5,brake:18,steer:.45,wb:3.8,ms:1,cols:['#4b5320'],name:'Camion lance-missiles 🚀',price:3500000,ded:'Camion militaire blindé · missiles à tête chercheuse : clic ou bouton 🔫 · ils foncent sur le joueur que tu traques (téléphone → 📍 Traquer un joueur)'},
+  kat:{L:6.2,W:2.4,vmax:22,acc:5,brake:18,steer:.45,wb:3.8,ms:1,cols:['#4b5320'],name:'Camion lance-missiles 🚀',price:1000000000,ded:'Camion militaire blindé · missiles à tête chercheuse : clic ou bouton 🔫 · verrouille le joueur devant toi (ou celui que tu traques avec 📍 Traquer un joueur)'},
   agent:{L:4.5,W:1.95,vmax:62,acc:19,brake:32,steer:.6,wb:2.7,cols:['#b8bcc2','#1b1b1e','#0b3d2e','#7a0a12'],name:'Agent 00-Folle 🕶️',price:2000000,ded:'Voiture d’agent secret · gadgets : 💨 fumée, 🛢️ huile, 🚀 missiles (clic ou bouton 🔫), 🪂 siège éjectable'},
   sub:{L:9,W:2.4,vmax:22,acc:6,brake:8,steer:.42,wb:5,boat:1,sub:1,price:3500000,cols:['#2b2d42','#f2c14e','#1d3557','#e63946'],name:'Sous-marin 🌊',ded:'Plonge : Ctrl (ou bouton A) · remonte : Espace (ou bouton B) · torpilles : clic ou bouton 🔫'},
   yacht:{L:24,W:6.6,vmax:34,acc:7.5,brake:7,steer:.4,wb:13,boat:1,price:750000,cols:['#f8f9fa','#111827','#1d3fbf'],name:'Yacht'}
@@ -4226,12 +4226,15 @@ let KATMESH=null;function katMesh(){if(KATMESH)return KATMESH;const B=new MB(),G
   for(let i=0;i<3;i++)for(let k=0;k<2;k++){const x=-.68+i*.68,yy=y+.95+k*.55;B.box(x-.24,yy-.2,-.32,x+.24,yy+.2,-.24,D,{ao:1});B.box(x-.1,yy-.08,-.36,x+.1,yy+.08,-.3,R,{ao:1})}
   return KATMESH=new GMesh(B)}
 function katGun(dt){const c=P.car;if(!c||!c.s.ms)return;c.gunT=(c.gunT||0)-dt;
-  if(!c.hint){c.hint=1;say('🚀 Camion lance-missiles : clic ou bouton 🔫 pour tirer · les missiles foncent sur le joueur que tu traques (téléphone → 📍 Traquer)',4)}
+  if(!c.hint){c.hint=1;say('🚀 Camion lance-missiles : vise un joueur et tire (clic ou 🔫) : le missile le verrouille et le suit partout',4)}
   if(!(IN.fire||BT.G)||c.gunT>0)return;c.gunT=2.2;
   let T=null,msg='';const tr=game.track&&MP.on?MP.players.get(game.track.id):null;
   if(tr&&tr.x>-1000&&hyp(tr.x-c.x,tr.z-c.z)<450){T=tr;msg='🎯 Missile lancé sur '+pN(tr)+' !'}
-  else{let bd=1e9;const fx=sin(CAM.yaw+PI),fz=cos(CAM.yaw+PI);for(const o of cars){if(o===c||o.mode==='wreck'||o.dead)continue;const dx=o.x-c.x,dz=o.z-c.z,d=hyp(dx,dz);if(d<8||d>260||(dx*fx+dz*fz)/d<.8)continue;if(d<bd){bd=d;T=o}}
-    msg=T?'🎯 Missile verrouillé sur un véhicule':'🚀 Missile tiré (traque un joueur pour le verrouiller)'}
+  else{const fx=sin(CAM.yaw+PI),fz=cos(CAM.yaw+PI);let bd=1e9;
+    if(MP.on)for(const p of MP.players.values()){if(!(p.x>-1000)||p.ride)continue;const dx=p.x-c.x,dz=p.z-c.z,d=hyp(dx,dz);if(d<6||d>450||(dx*fx+dz*fz)/d<.75)continue;if(d<bd){bd=d;T=p}}
+    if(T){msg='🎯 Joueur verrouillé : '+pN(T)+' !';try{game.track={id:T.id,n:pN(T)};game.trackT=0}catch(e){}}
+    else for(const o of cars){if(o===c||o.mode==='wreck'||o.dead)continue;const dx=o.x-c.x,dz=o.z-c.z,d=hyp(dx,dz);if(d<8||d>260||(dx*fx+dz*fz)/d<.8)continue;if(d<bd){bd=d;T=o}}
+    if(!msg)msg=T?'🎯 Missile verrouillé sur un véhicule':'🚀 Missile tiré (vise un joueur pour le verrouiller)'}
   const a=T?Math.atan2(T.x-c.x,T.z-c.z):CAM.yaw+PI,fx=sin(a),fz=cos(a),mx=c.x-sin(c.yaw)*1.2,my=c.y+5.2,mz=c.z-cos(c.yaw)*1.2,dy=.45,l=hyp(fx,dy,fz);
   rockets.push({x:mx,y:my,z:mz,vx:fx/l*70,vy:dy/l*70,vz:fz/l*70,t:0,dx:fx/l,dy:dy/l,dz:fz/l,tgt:T,sp:70,own:c});
   for(let i=0;i<4;i++)fxSmoke(mx+rnd(-.4,.4),my,mz+rnd(-.4,.4),1.6);fxSpark(mx,my,mz,6);gunSound(c.x,c.z,1.4);sfx('hit');game.lastShot=game.t;onCrime(.3,c.x,c.z,false);say(msg,2)}
@@ -10914,7 +10917,7 @@ function titleCam(dt){const a=game.t*.07,r=70;CAM.x=SPAWN.x+cos(a)*r;CAM.z=SPAWN
     catch(e){m.textContent='Impossible de joindre le serveur'}b.disabled=false}};
   document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go()})();
 // ---------- version du jeu + mise à jour obligatoire ----------
-const GAME_VER='1.1.88',GAME_DATE='17/12/2026';
+const GAME_VER='1.1.89',GAME_DATE='17/12/2026';
 (function(){const t=document.createElement('div');t.id='verTag';t.textContent='Ville Folle 3D · v'+GAME_VER+' · '+GAME_DATE;t.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(2px + env(safe-area-inset-bottom));z-index:9999;font:600 10.5px system-ui,sans-serif;color:#fff;opacity:.55;text-shadow:0 1px 2px #000;pointer-events:none;white-space:nowrap';(document.body?Promise.resolve():new Promise(r=>addEventListener('DOMContentLoaded',r))).then(()=>document.body.appendChild(t))})();
 const verNum=v=>String(v||'0').split('.').map(n=>parseInt(n,10)||0);
 function verNewer(a,b){const A=verNum(a),B=verNum(b);for(let i=0;i<Math.max(A.length,B.length);i++){if((A[i]||0)>(B[i]||0))return true;if((A[i]||0)<(B[i]||0))return false}return false}
