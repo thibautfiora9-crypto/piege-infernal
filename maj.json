@@ -117,6 +117,18 @@
   "updates": [
     {
       "t": "17/12/2026",
+      "title": "🌉 Version 1.1.87 : vrais échangeurs d’autoroute (comme à Conthey)",
+      "items": [
+        "🌉 Chaque sortie d’autoroute est un vrai échangeur : la route cantonale passe sur un pont au-dessus de l’autoroute",
+        "↗️ 4 bretelles par sortie montent rejoindre le pont, des deux côtés : tu peux partir dans les deux sens",
+        "🚧 Glissières sur les ponts et les bretelles : on ne tombe plus dans le vide, et des panneaux « SORTIE » sur l’autoroute",
+        "🛣️ Bug réparé : la hauteur de l’autoroute, des ponts, des montagnes et des étages était cassée depuis la 1.1.84",
+        "🧟 Les zombies du bunker meurent pour de vrai (avant ils tombaient mais restaient « vivants »)",
+        "🏦 Casse de la banque de Folleville : 30 000 $ au lieu de 150 000 $"
+      ]
+    },
+    {
+      "t": "17/12/2026",
       "title": "🚀 Version 1.1.86 : la voiture volante revient + gros contrôle du jeu",
       "items": [
         "🚀 La Fusée volante est de retour chez le concessionnaire (touche V pour voler)",
