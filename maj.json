@@ -116,6 +116,18 @@
   },
   "updates": [
     {
+      "t": "18/12/2026",
+      "title": "🐍 Serpent.io : mode Simple + bonus",
+      "items": [
+        "😊 Nouveau choix SIMPLE ou 😈 DIFFICILE avant de jouer (un record pour chaque mode)",
+        "😊 En Simple : moins de serpents, ils sont plus petits et ne te chassent plus, tu rebondis sur le mur rouge, tu commences plus long et avec 4 s de bouclier",
+        "🧲 Bonus Aimant : attire toutes les boules autour de toi",
+        "🛡️ Bonus Bouclier : tu traverses les autres serpents sans mourir",
+        "⚡ Bonus Turbo : accélère gratuitement sans perdre de longueur",
+        "✖️2 Bonus Boules x2 : chaque boule compte double"
+      ]
+    },
+    {
       "t": "17/12/2026",
       "title": "🚫 Bannissement instantané",
       "items": [
