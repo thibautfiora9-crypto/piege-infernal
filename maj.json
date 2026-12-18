@@ -117,6 +117,14 @@
   "updates": [
     {
       "t": "18/12/2026",
+      "title": "💸 Plus de limite d’argent",
+      "items": [
+        "💸 Envoyer de l’argent à un joueur (/pay ou menu) : plus de maximum de 5 000 000 $ par envoi (tu envoies ce que tu as)",
+        "💰 Ton argent n’est plus bloqué à 1 million de milliards $ quand tu recharges le jeu"
+      ]
+    },
+    {
+      "t": "18/12/2026",
       "title": "💎 La Prepus et 🍔 La Klaudio",
       "items": [
         "💎 La Prepus (100 milliards $) : en l’honneur de prepus, le premier milliardaire de Ville Folle",

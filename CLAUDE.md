@@ -52,7 +52,7 @@ Pousser sur `main` = publier : il n'y a pas d'étape de build.
 - `index.html` : accueil et création de compte. Un compte est obligatoire pour jouer, via `guard.js`.
 - `admin.html` : panel admin de BIGBOSS, en onglets.
 - `guard.js` : chargé sur toutes les pages. Statistiques, écran « banni », écran « crée ton compte ».
-- `supabaseNN.sql` : scripts SQL déjà appliqués. Le suivant à créer est `supabase25.sql`.
+- `supabaseNN.sql` : scripts SQL déjà appliqués. Le suivant à créer est `supabase26.sql`.
 
 ## Données publiques (lecture seule)
 - Défauts de samsam :

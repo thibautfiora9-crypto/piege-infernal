@@ -8191,7 +8191,7 @@ function mpRecv(ev,d){
   if(ev==='hit'){if(d.t===MP.id)mpOnHit(p,d);return}
   if(ev==='kill'){if(typeof d.k==='string')mpOnKill(p,d);return}
   if(ev==='aimw'){if(d.t!==MP.id)return;bannerPop('🎯 <span style="color:#ffd166">'+hx(pN(p))+'</span> te vise !','#7a1010ee',2600);sfx('fail');return}
-  if(ev==='pay'){if(d.t!==MP.id)return;const v=clamp(Math.floor(+d.v||0),0,1e15);if(!v)return;game.money+=v;sfx('cash');sfx('win');bigMsg('💸 Argent reçu !','<small>'+pN(p)+' t’a envoyé '+fmt$(v)+'</small>',3.2,'#39d98a');chatShow(pN(p),'💸 t’a envoyé '+fmt$(v));saveGame();return}
+  if(ev==='pay'){if(d.t!==MP.id)return;const v=Math.floor(+d.v||0);if(!(v>0)||!isFinite(v))return;game.money+=v;sfx('cash');sfx('win');bigMsg('💸 Argent reçu !','<small>'+pN(p)+' t’a envoyé '+fmt$(v)+'</small>',3.2,'#39d98a');chatShow(pN(p),'💸 t’a envoyé '+fmt$(v));saveGame();return}
   if(ev==='turf'){const i=d.id|0,g=crewClean(d.g);if(g&&TURFS[i]&&p.crew===g)twSet(i,g);return}
   if(ev==='tatk'){const i=d.id|0,t=TURFS[i],g=crewClean(d.g);if(t&&g&&MP.crew&&t.owner===MP.crew&&g!==MP.crew){sfx('fail');say('🚨 Le gang ['+g+'] attaque ton '+twName(t)+' ! Va le défendre',4);game.wp={x:t.x,z:t.z};ROUTE.wk=''}return}
   if(ev==='ginv'){if(d.t!==MP.id)return;const g=crewClean(d.g);if(!g||g===MP.crew)return;game.gInv={g,from:p.id,name:pN(p)};sfx('pick');say('👥 '+pN(p)+' t’invite dans le gang ['+g+'] · ouvre le téléphone → Gang',5);if(!game.shopOpen)openShopForce('gang');return}
@@ -8333,7 +8333,7 @@ function payCmd(raw){const s=String(raw).trim().replace(/^\/pay\s*/i,''),m=s.mat
   if(!MP.on){say('💸 /pay marche seulement en multijoueur',2.5);return true}
   if(!m){say('💸 Écris : /pay Pseudo Montant (ex : /pay Kevin 5000)',3.2);return true}
   const name=m[1].trim().replace(/^\[[A-Z0-9]{2,5}\]\s*/,'').toLowerCase(),v=Math.floor(+m[2].replace(/[\s.]/g,''));
-  if(!(v>0)){say('💸 Montant invalide',2);return true}if(v>game.money){say('💸 T’as pas assez d’argent ('+fmt$(game.money)+')',2.5);sfx('fail');return true}if(v>5000000){say('💸 Maximum 5 000 000 $ par envoi',2.5);return true}
+  if(!(v>0)){say('💸 Montant invalide',2);return true}if(v>game.money){say('💸 T’as pas assez d’argent ('+fmt$(game.money)+')',2.5);sfx('fail');return true}
   const all=[...MP.players.values()],nm=p=>String(p.n||mpNameOf(p.a|0,p.b|0)).toLowerCase();let L=all.filter(p=>nm(p)===name);if(!L.length)L=all.filter(p=>nm(p).startsWith(name));
   if(!L.length){say('💸 Aucun joueur en ligne nommé « '+m[1].trim()+' »',2.8);sfx('fail');return true}if(L.length>1){say('💸 Plusieurs joueurs correspondent : écris le pseudo en entier',2.8);return true}
   payTo(L[0],v);return true}
@@ -10926,7 +10926,7 @@ function titleCam(dt){const a=game.t*.07,r=70;CAM.x=SPAWN.x+cos(a)*r;CAM.z=SPAWN
     catch(e){m.textContent='Impossible de joindre le serveur'}b.disabled=false}};
   document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go()})();
 // ---------- version du jeu + mise à jour obligatoire ----------
-const GAME_VER='1.1.91',GAME_DATE='18/12/2026';
+const GAME_VER='1.1.92',GAME_DATE='18/12/2026';
 (function(){const t=document.createElement('div');t.id='verTag';t.textContent='Ville Folle de la Hess · v'+GAME_VER+' · '+GAME_DATE;t.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(2px + env(safe-area-inset-bottom));z-index:9999;font:600 10.5px system-ui,sans-serif;color:#fff;opacity:.55;text-shadow:0 1px 2px #000;pointer-events:none;white-space:nowrap';(document.body?Promise.resolve():new Promise(r=>addEventListener('DOMContentLoaded',r))).then(()=>document.body.appendChild(t))})();
 const verNum=v=>String(v||'0').split('.').map(n=>parseInt(n,10)||0);
 function verNewer(a,b){const A=verNum(a),B=verNum(b);for(let i=0;i<Math.max(A.length,B.length);i++){if((A[i]||0)>(B[i]||0))return true;if((A[i]||0)<(B[i]||0))return false}return false}
@@ -11080,7 +11080,7 @@ function loadGame(){try{const s=JSON.parse(localStorage.getItem(curKey())||'null
   if(Array.isArray(s.pk))P.pkgs=s.pk.filter(v=>Number.isInteger(v)&&v>=0&&v<PKG_N).slice(0,PKG_N);
   if(Array.isArray(s.bz))P.biz=s.bz.filter(v=>Number.isInteger(v)&&v>=0&&v<STORES.length).slice(0,20);
   for(const k of pickups)if(k.type==='pkg'&&P.pkgs.includes(k.val)){k.gone=true;k.respawn=1e9}
-  if(s.tu)P.tune={eng:L3(s.tu.eng),arm:L3(s.tu.arm),brk:L3(s.tu.brk)};game.money=(typeof s.m==='number'&&isFinite(s.m))?Math.min(1e15,Math.max(-1e15,Math.floor(s.m))):300;game.done=s.d|0;game.kills=s.k|0;
+  if(s.tu)P.tune={eng:L3(s.tu.eng),arm:L3(s.tu.arm),brk:L3(s.tu.brk)};game.money=(typeof s.m==='number'&&isFinite(s.m))?Math.floor(s.m):300;game.done=s.d|0;game.kills=s.k|0;
   if(Array.isArray(s.a))for(let i=1;i<NW;i++)P.ammo[i]=Math.max(0,Math.min(9999999,(s.a[i]|0)));
   if(Array.isArray(s.o)){for(let i=2;i<NW;i++)P.own[i]=s.o[i]?1:0}else if(Array.isArray(s.a)&&(s.a[2]|0)>0)P.own[2]=1;
   P.own[0]=1;P.own[1]=1;wpnMig();
@@ -11088,7 +11088,7 @@ function loadGame(){try{const s=JSON.parse(localStorage.getItem(curKey())||'null
   if(s.g&&typeof s.g==='object')for(const t of SHOPCARS){const g=s.g[t],hx=v=>typeof v==='string'&&/^#[0-9a-fA-F]{6}$/.test(v);if(g&&hx(g.col))P.garage[t]={col:g.col,lost:!!g.lost,neon:hx(g.neon)?g.neon:null,xm:g.xm?1:0,fin:g.fin==='mat'||g.fin==='chrome'?g.fin:null,hp:clamp(+g.hp||1000,1,1000)}}
   if(!(s.mg>=1)){let ref=0;const what=[],OLD=[25000,60000,120000,250000],NM=['Studio','Appartement','Loft','Penthouse'];
     if(P.garage.yacht){ref+=300000;delete P.garage.yacht;what.push('yacht')}for(const id of P.homes){ref+=OLD[id]||0;what.push(NM[id]||'appartement')}P.homes=[];P.home=undefined;
-    if(ref){game.money=Math.min(1e15,game.money+ref);game.migMsg={ref,what:what.join(', ')}}}
+    if(ref){game.money=game.money+ref;game.migMsg={ref,what:what.join(', ')}}}
   P.wpn=clamp(s.w|0,0,NW-1);if(P.wpn>0&&(!P.own[P.wpn]||P.ammo[P.wpn]<=0))P.wpn=P.ammo[1]>0?1:altWeapon();
   if(typeof s.t==='number'&&isFinite(s.t))TIME=((s.t%24)+24)%24}catch(e){}}
 setInterval(()=>{if(game.state==='play'&&!game.paused)saveGame()},8000);
