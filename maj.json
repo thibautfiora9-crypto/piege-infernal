@@ -116,6 +116,18 @@
   },
   "updates": [
     {
+      "t": "20/12/2026",
+      "title": "✨ Le jeu version « triple A »",
+      "items": [
+        "⚡ Chargement 2 fois plus rapide : les modèles 3D sont compressés (18 Mo → 8,5 Mo)",
+        "💥 Explosions refaites : flash, boule de feu qui monte, onde de poussière au sol, débris et colonne de fumée",
+        "🤸 Les passants projetés par une explosion ou une voiture volent en tournant comme des pantins, puis rebondissent au sol",
+        "📦 36 piles de caisses en ville : pousse-les à pied, fonce dedans en voiture ou fais-les sauter",
+        "🏔️ Montagnes plus naturelles, avec des crêtes et des ravins",
+        "🚶 Les passants ne se rentrent plus dedans : ils gardent leurs distances, se décalent pour se croiser et contournent les obstacles"
+      ]
+    },
+    {
       "t": "18/12/2026",
       "title": "💸 Plus de limite d’argent",
       "items": [

@@ -41,6 +41,8 @@ Pousser sur `main` = publier : il n'y a pas d'étape de build.
     - multijoueur : `MP`, `mpSend`/`mpRecv`, `mpLinked` (gang et potes) ;
     - îles : `ISL` et `islandUpdate` ;
     - tirs des bots : `cowShoot` et `shotBlocked`.
+- `modeles/*.bin` : modèles 3D. Le jeu charge la version compressée `*.bin.gz`.
+  Après chaque modèle ajouté ou modifié, lance `python3 tools/gz.py` (le test smoke vérifie que les `.gz` sont à jour).
 - `version.json` : à chaque modif de `gta.html`, monte `GAME_VER`/`GAME_DATE` dans `gta.html` ET `v`/`date` dans `version.json`.
   Les deux valeurs doivent être identiques, sinon le jeu bloque les joueurs.
 - `maj.json` : journal des mises à jour affiché sur le site.

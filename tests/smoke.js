@@ -7,6 +7,8 @@ const BASE=process.env.BASE||'http://localhost:8765/';
 (async()=>{
   const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
   const errs=[],ok=[];const fail=(w,e)=>errs.push(w+' : '+String(e&&e.message||e).slice(0,200));
+  // 0. modèles compressés : chaque modeles/*.bin.gz doit être identique à son .bin (sinon : python3 tools/gz.py)
+  {const fs=require('fs'),zl=require('zlib');let bad=0;for(const f of fs.readdirSync('modeles').filter(f=>f.endsWith('.bin'))){const g='modeles/'+f+'.gz';if(!fs.existsSync(g)||!zl.gunzipSync(fs.readFileSync(g)).equals(fs.readFileSync('modeles/'+f))){bad++;fail('modeles','pas à jour : '+g+' (lance python3 tools/gz.py)')}}if(!bad)ok.push('modèles compressés')}
   const page=async()=>{const pg=await b.newPage({viewport:{width:1000,height:600}});pg.on('pageerror',e=>fail(pg.url().split('/').pop(),e));pg.on('dialog',d=>d.accept());
     await pg.addInitScript(()=>{try{if(!localStorage.getItem('piege-cu'))localStorage.setItem('piege-cu',JSON.stringify({p:'testeur',pin:'1234'}))}catch(e){}});
     await pg.route(/supabase|fonts\.g/,r=>{const u=r.request().url();if(/rpc\/(idea_list|rate_list|gp_social|adm_)/.test(u))return r.fulfill({status:200,contentType:'application/json',body:'{"ok":true,"ideas":[],"updates":[],"friends":[],"incoming":[],"outgoing":[],"now":[],"recent":[],"days":[],"ua":[],"pages":[],"bans":[],"list":[]}'});r.abort()});return pg};
